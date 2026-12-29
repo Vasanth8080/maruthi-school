@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+---
+
+<BaseLayout title="Page not found" description="This page could not be found on the Maruthi School website." noindex>
+  <PageHero title="We couldn’t find that page" lede="The link may be old, or the page may have moved. These are the pages parents look for most." />
+  <Section tight srTitle="Pages parents look for">
+    <ul class="link-list">
+      <li><a class="link-arrow" href="/">Home</a></li>
+      <li><a class="link-arrow" href="/admissions/">Admissions</a></li>
+      <li><a class="link-arrow" href="/kindergarten/">Kindergarten (Pre-KG, LKG, UKG)</a></li>
+      <li><a class="link-arrow" href="/transport/">School transport</a></li>
+      <li><a class="link-arrow" href="/contact/">Contact and directions</a></li>
+    </ul>
+  </Section>
+</BaseLayout>
+
+<style>
+  .link-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+</style>

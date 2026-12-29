@@ -27,7 +27,7 @@ export const generalInformation: DisclosureRow[] = [
   { label: 'Year of Establishment (School)', value: '2001 (as Maruthi Higher Secondary School; Matriculation since 2020)', status: 'VERIFIED' },
   { label: 'Complete Address', value: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
-  { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'VERIFIED' },
+  { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'PENDING', note: 'Medium for each stage to be confirmed by the school office (needs: school-medium).' },
   { label: 'Affiliating / Recognising Authority', value: 'Directorate of Matriculation Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
   { label: 'School Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
   { label: 'Official Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
@@ -39,8 +39,8 @@ export const statutoryDocuments: StatutoryDocument[] = [
   {
     title: 'Trust Deed / Registration Certificate',
     authority: 'Maruthi Educational Trust (est. 1996)',
-    reference: 'Office-verified record',
-    status: 'VERIFIED',
+    reference: 'Registration number and date awaiting office upload',
+    status: 'PENDING',
     availability: 'Available for inspection at the school / Trust office',
   },
   {
@@ -74,7 +74,7 @@ export const statutoryDocuments: StatutoryDocument[] = [
   {
     title: 'Fee Structure (Class-wise)',
     authority: 'School Management / Tamil Nadu Fee Regulation',
-    reference: 'Issued in writing by the school office (not published online per Trust policy)',
+    reference: 'Class-wise fees are given in writing by the school office',
     status: 'VERIFIED',
     availability: 'Provided in writing at the school admissions office',
   },
@@ -117,7 +117,7 @@ export const academicOverview: DisclosureRow[] = [
   },
   {
     label: 'Teaching Staff & Qualification Summary',
-    value: 'Qualified Kindergarten, Primary, BT/B.Ed and PG/M.Ed teachers; exact sanctioned/in-position faculty count awaiting office confirmation.',
+    value: 'Number of teachers by stage and their qualifications — awaiting office confirmation.',
     status: 'PENDING',
   },
 ];
@@ -140,8 +140,8 @@ export const infrastructureAndSafety: InfrastructureItem[] = [
   },
   {
     facility: 'Science & Computer Laboratories, Library',
-    details: 'Subject laboratories and library facilities supporting Matriculation and Higher Secondary study (exact room dimensions and book counts maintained at the office).',
-    status: 'VERIFIED',
+    details: 'Subject laboratories and library facilities supporting Matriculation and Higher Secondary study (list, room details and book counts awaiting office confirmation).',
+    status: 'PENDING',
   },
   {
     facility: 'Playground & Sports',
@@ -160,7 +160,7 @@ export const infrastructureAndSafety: InfrastructureItem[] = [
   },
   {
     facility: 'Drinking Water & Sanitation',
-    details: 'Safe drinking water and separate sanitation facilities for boys and girls (periodic statutory inspection certificates maintained at the school office).',
-    status: 'VERIFIED',
+    details: 'Safe drinking water and separate sanitation facilities for boys and girls (inspection certificate details awaiting office upload).',
+    status: 'PENDING',
   },
 ];

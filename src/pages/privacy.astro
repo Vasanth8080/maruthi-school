@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Section from '../components/Section.astro';
+import { site } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description="How Maruthi School handles information submitted through this website and through linked communication services."
+  crumbs={[{ label: 'Privacy Policy' }]}
+>
+  <PageHero
+    title="Privacy Policy"
+    lede="This page explains what information the Maruthi School website handles, why it is used and the choices available to you."
+  />
+
+  <Section variant="alt">
+    <div class="prose legal">
+      <p><strong>Last updated:</strong> 29 December 2026</p>
+
+      <h2>Information you choose to share</h2>
+      <p>When you contact Maruthi School about admissions, a campus visit or another enquiry, you may provide information such as your name, phone number, current class or qualification, the class you are considering and the details of your question.</p>
+
+      <h2>How the current enquiry form works</h2>
+      <p>The website’s enquiry flow currently prepares your message and opens WhatsApp. The website itself does not currently submit that enquiry to a Maruthi database or CRM. If you continue in WhatsApp, the information you send is processed through WhatsApp and is also received by the Maruthi admissions contact handling the conversation.</p>
+
+      <h2>How we use enquiry information</h2>
+      <p>Information you send directly to Maruthi may be used to answer your enquiry, explain eligibility or admission steps, arrange a visit, follow up on an application.</p>
+
+      <h2>Information collected automatically</h2>
+      <p>The website may receive standard technical information required to deliver a web page, such as IP address, browser type and request information through the hosting and network services that operate the site. We do not ask you to provide sensitive personal information through ordinary website forms.</p>
+
+      <h2>External services and links</h2>
+      <p>This website links to services and websites operated by other organisations, including WhatsApp and social-media platforms. Their own privacy policies apply when you use those services.</p>
+
+      <h2>Sharing and retention</h2>
+      <p>Maruthi School does not publish enquiry information as part of the website. Information may be shared internally only with staff who need it to respond to your request or support the admission process. Retention depends on the purpose of the enquiry and any applicable administrative or legal requirements.</p>
+
+      <h2>Children and student information</h2>
+      <p>Parents or guardians should provide enquiry information for younger students where appropriate. Do not send unnecessary identity documents, financial details or other sensitive records through a general website or WhatsApp enquiry unless an authorised Maruthi representative specifically requests them for an official process.</p>
+
+      <h2>Your questions or requests</h2>
+      <p>If you want to ask how information you provided is being used, correct contact information, or request deletion where applicable, contact the school office using the details on the <a href="/contact/">Contact page</a>.</p>
+
+      <h2>Changes to this policy</h2>
+      <p>If the website later adds a database-backed application form, analytics platform, payment service or CRM, this policy should be updated to describe that processing before the new feature is used for admissions.</p>
+
+      <p class="contact-note"><strong>Website contact:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .legal {
+    max-width: 52rem;
+  }
+  .legal h2 {
+    margin-top: 2rem;
+    font-size: var(--fs-xl);
+  }
+  .contact-note {
+    margin-top: 2rem;
+    padding: 1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+</style>
