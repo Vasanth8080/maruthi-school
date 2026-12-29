@@ -21,16 +21,24 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
+  /* The one place the vest check shows: the closing band of each page. */
   .cta-band {
-    background: var(--navy);
+    background: var(--check);
     color: var(--lc-text);
-    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+    padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem);
   }
+
+  /* A solid navy panel sits on the check, so the words never sit on threads. */
   .inner {
     display: grid;
-    gap: 1.5rem;
+    gap: 1.75rem;
     align-items: center;
+    width: min(100% - 2 * var(--gutter), var(--max) - 2 * var(--gutter));
+    padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
+    border-radius: var(--r-lg);
+    background: var(--vest);
   }
+
   @media (min-width: 900px) {
     .inner {
       grid-template-columns: 1fr auto;
@@ -38,8 +46,8 @@ const { headline, text, primary, secondary } = Astro.props;
   }
   h2 {
     color: #fff;
-    font-size: var(--fs-xl);
-    margin-bottom: 0.4rem;
+    font-size: var(--fs-2xl);
+    margin-bottom: 0.6rem;
   }
   p {
     margin: 0;

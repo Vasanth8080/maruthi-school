@@ -7,7 +7,7 @@ import { site, whatsappUrl } from '../data/site';
   <section class="lost">
     <div class="container lost-grid">
       <div>
-        <h1>This step isn’t here.</h1>
+        <h1>This page isn’t here.</h1>
         <p>The link may be old, or the page may have moved. These are the pages parents look for most.</p>
         <ul class="lost-links">
           <li><a href="/">Home</a></li>
@@ -18,10 +18,6 @@ import { site, whatsappUrl } from '../data/site';
         </ul>
         <p class="lost-ask">Still stuck? Call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a> or <a href={whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.')} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
       </div>
-      <svg class="lost-stair" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
-        <path d="M0 200V160h60v-40h60V80h0" class="tread" />
-        <path d="M150 80h30V40h60" class="gap" />
-      </svg>
     </div>
   </section>
 </BaseLayout>
@@ -35,17 +31,12 @@ import { site, whatsappUrl } from '../data/site';
     gap: 2.5rem;
     align-items: center;
   }
-  @media (min-width: 860px) {
-    .lost-grid {
-      grid-template-columns: 1.3fr 0.7fr;
-    }
-  }
   h1 {
     font-size: var(--fs-4xl);
-    font-weight: 800;
-    line-height: 0.95;
-    letter-spacing: -0.035em;
-    color: var(--crest-deep);
+    font-weight: 750;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    color: var(--ink);
     max-width: 10ch;
   }
   .lost-links {
@@ -58,27 +49,10 @@ import { site, whatsappUrl } from '../data/site';
   .lost-links a {
     display: inline-block;
     padding-block: 0.35rem;
-    font: 700 var(--fs-lg) / 1.3 var(--f-display);
-    color: var(--crest);
+    font: 600 var(--fs-lg) / 1.3 var(--f-sans);
+    color: var(--vest);
   }
   .lost-ask {
     color: var(--ink-2);
-  }
-  /* Three steps, then a gap where the page should be. */
-  .lost-stair {
-    width: min(100%, 18rem);
-    justify-self: center;
-  }
-  .lost-stair .tread {
-    fill: none;
-    stroke: var(--step);
-    stroke-width: 16;
-    stroke-linejoin: round;
-  }
-  .lost-stair .gap {
-    fill: none;
-    stroke: var(--line-2);
-    stroke-width: 6;
-    stroke-dasharray: 6 10;
   }
 </style>

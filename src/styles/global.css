@@ -1,68 +1,72 @@
-@import '@fontsource-variable/baloo-thambi-2';
-@import '@fontsource/mukta-malar/400.css';
-@import '@fontsource/mukta-malar/500.css';
-@import '@fontsource/mukta-malar/600.css';
-@import '@fontsource/mukta-malar/700.css';
+@import '@fontsource-variable/anek-tamil/standard.css';
 
 /*
- * Maruthi School design system, taken from the school crest:
- * crest blue (the shield), ribbon red (the motto band) and step amber
- * (the staircase the child climbs "for better tomorrow"), on chalk white.
- * Type: Baloo Thambi 2 for headings and Mukta Malar for text, both by Ek Type,
- * both with Tamil letters, so Tamil lines can share the same voice later.
+ * Maruthi School design system, taken from the school uniform:
+ * the navy check vest, the mint shirt and white. The crest keeps its own
+ * red and amber inside the logo and nowhere else.
+ * Type: Anek Tamil (Ek Type), one variable family with Tamil letters.
+ * Headings are set narrow and heavy, text at normal width.
  */
 :root {
   /* Palette */
-  --ink: #111a33;
-  --ink-2: #3a4566;
-  --ink-3: #4f5a7a; /* 6:1 on chalk */
-  --paper: #f5f7fc; /* chalk white */
-  --paper-2: #e8ecf7;
+  --ink: #111a2e;
+  --ink-2: #39435c;
+  --ink-3: #4d5770; /* 7:1 on white */
+  --paper: #ffffff;
+  --paper-2: #eef6f3; /* mint mist */
   --surface: #ffffff;
-  --line: #d9dfee;
-  --line-2: #bfc8df;
-  --line-input: #6f7a99;
-  --focus: var(--lc-ink);
+  --line: #dde4e8;
+  --line-2: #c2cbd4;
+  --line-input: #6b7590;
+  --focus: var(--vest);
 
-  /* Crest colours */
-  --crest: #18307a;
-  --crest-2: #223e96;
-  --crest-deep: #0f1f52;
-  --ribbon: #c2283a;
-  --ribbon-deep: #8f1726;
-  --step: #f2a93b;
-  --step-deep: #c97f12;
-  --step-tint: #fdf0da;
+  /* Uniform colours */
+  --vest: #1b2550;
+  --vest-2: #273569;
+  --vest-deep: #111939;
+  --thread: #3b5799;
+  --mint: #8fd3c1;
+  --mint-2: #b5e4d7;
+  --mint-ink: #1d6f60; /* mint for text on white, 5.6:1 */
+  --mint-tint: #eef6f3;
 
-  /* Older names that the components use, mapped onto the crest. */
-  --navy: var(--crest);
-  --navy-2: var(--crest-2);
-  --navy-ink: var(--crest-deep);
-  --marigold: var(--step);
-  --marigold-hover: #f6bb62;
+  /* Older names that the components use, mapped onto the uniform. */
+  --crest: var(--vest);
+  --crest-2: var(--vest-2);
+  --crest-deep: var(--vest-deep);
+  --ribbon: var(--vest);
+  --ribbon-deep: var(--vest-deep);
+  --step: var(--mint);
+  --step-deep: var(--mint-ink);
+  --step-tint: var(--mint-tint);
+  --navy: var(--vest);
+  --navy-2: var(--vest-2);
+  --navy-ink: var(--vest-deep);
+  --marigold: var(--mint);
+  --marigold-hover: var(--mint-2);
   --error: #b3261e;
 
-  --c-school: var(--ribbon);
+  --c-school: var(--vest);
   --c-poly: #1f5ea8;
   --c-edu: #74418f;
   --c-hotel: #a64b26;
-  --accent: #1f43b0;
+  --accent: var(--vest-2);
 
-  --lc-ink: var(--crest);
-  --lc-ink-2: var(--crest-2);
-  --lc-ink-3: var(--crest-deep);
-  --lc-gold: var(--step);
-  --lc-text: #e6ebfa;
-  --lc-text-2: #cbd4f0;
-  --lc-muted: #b7c3ea;
-  --frame-rgb: 24 48 122;
-  --shade-rgb: 15 31 82;
-  --gold-rgb: 242 169 59;
-  --brand-green: var(--step);
-  --brand-green-ink: var(--accent);
-  --brand-green-on-dark: var(--step);
-  --brand-green-tint: #e3e9fa;
-  --c-school-on-dark: #ffb3bc;
+  --lc-ink: var(--vest);
+  --lc-ink-2: var(--vest-2);
+  --lc-ink-3: var(--vest-deep);
+  --lc-gold: var(--mint);
+  --lc-text: #e4e9f5;
+  --lc-text-2: #c9d1e6;
+  --lc-muted: #b4bfda;
+  --frame-rgb: 27 37 80;
+  --shade-rgb: 17 25 57;
+  --gold-rgb: 143 211 193;
+  --brand-green: var(--mint);
+  --brand-green-ink: var(--mint-ink);
+  --brand-green-on-dark: var(--mint);
+  --brand-green-tint: var(--mint-tint);
+  --c-school-on-dark: var(--mint);
   --c-poly-on-dark: #9cc3f2;
   --c-edu-on-dark: #d2b2e6;
   --c-hotel-on-dark: #f2ad8a;
@@ -70,28 +74,37 @@
   --pending-bg: #fff4d6;
   --pending-ink: #7a5300;
 
-  /* Type */
-  --f-display: 'Baloo Thambi 2 Variable', 'Mukta Malar', system-ui, sans-serif;
-  --f-sans: 'Mukta Malar', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Type: one family, two widths */
+  --f-display: 'Anek Tamil Variable', system-ui, sans-serif;
+  --f-sans: 'Anek Tamil Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-serif: var(--f-display);
+  --w-display: 78%;
   --fs-xs: 0.875rem;
   --fs-sm: 1rem;
   --fs-base: 1.125rem;
   --fs-lg: 1.3125rem;
-  --fs-xl: clamp(1.625rem, 1.3rem + 1.1vw, 2rem);
-  --fs-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
-  --fs-3xl: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
-  --fs-4xl: clamp(3rem, 1.2rem + 7.5vw, 7rem);
+  --fs-xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --fs-2xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  --fs-3xl: clamp(2.75rem, 1.4rem + 5.6vw, 5.75rem);
+  --fs-4xl: clamp(3.5rem, 1.2rem + 9.2vw, 9rem);
 
-  /* Space & shape: soft corners and a tread under each button, like a step */
+  /* Space & shape */
   --gutter: clamp(1.125rem, 0.5rem + 2.5vw, 2.75rem);
-  --max: 78rem;
-  --r-sm: 8px;
-  --r: 16px;
-  --r-lg: 28px;
-  --shadow: 0 1px 0 rgba(15, 31, 82, 0.06), 0 14px 28px -18px rgba(15, 31, 82, 0.35);
+  --max: 80rem;
+  --r-sm: 6px;
+  --r: 14px;
+  --r-lg: 22px;
+  --shadow: 0 1px 2px rgba(17, 25, 57, 0.06), 0 12px 32px -20px rgba(17, 25, 57, 0.3);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 76px;
+  --header-h: 72px;
+
+  /* The vest check: navy ground, blue threads both ways, one mint thread. */
+  --check:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgb(143 211 193 / 55%) 46px 48px, transparent 48px 96px),
+    repeating-linear-gradient(0deg, transparent 0 46px, rgb(143 211 193 / 40%) 46px 48px, transparent 48px 96px),
+    repeating-linear-gradient(90deg, transparent 0 14px, rgb(59 87 153 / 70%) 14px 30px, transparent 30px 48px),
+    repeating-linear-gradient(0deg, transparent 0 14px, rgb(59 87 153 / 55%) 14px 30px, transparent 30px 48px),
+    #1b2550;
 }
 
 *,
@@ -144,11 +157,12 @@ h2,
 h3,
 h4 {
   font-family: var(--f-display);
+  font-stretch: var(--w-display);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.015em;
+  line-height: 1;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5em;
-  color: var(--navy-ink);
+  color: var(--ink);
   text-wrap: balance;
 }
 h1 {
@@ -159,6 +173,7 @@ h2 {
 }
 h3 {
   font-size: var(--fs-lg);
+  font-stretch: 100%;
   font-weight: 650;
   line-height: 1.2;
   letter-spacing: 0;
@@ -176,7 +191,7 @@ p {
 /* Dark surfaces need a light focus ring. */
 .on-dark,
 .section--navy {
-  --focus: var(--marigold);
+  --focus: var(--mint);
 }
 
 .skip-link {
@@ -284,67 +299,71 @@ p {
   }
 }
 
-/* Buttons: gold is the one main action, normally Admission Enquiry. Everything else is outlined. */
+/* Buttons: one filled navy button is the main action on a screen. Everything else is outlined. */
 .btn {
-  --_bg: var(--navy);
+  --_bg: var(--vest);
   --_fg: #fff;
-  --_bd: var(--navy);
+  --_bd: var(--vest);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 48px;
-  padding: 0.7rem 1.35rem;
-  border-radius: 12px;
-  border: 2px solid var(--_bd);
+  min-height: 52px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  box-shadow: 0 4px 0 var(--_tread, var(--crest-deep));
-  font: 700 var(--fs-sm) / 1.2 var(--f-sans);
+  font: 600 var(--fs-sm) / 1.2 var(--f-sans);
   text-decoration: none;
   cursor: pointer;
   transition:
-    transform 160ms var(--ease),
     background-color 160ms var(--ease),
-    border-color 160ms var(--ease);
+    border-color 160ms var(--ease),
+    color 160ms var(--ease);
 }
 .btn:hover {
-  --_bg: var(--navy-ink);
-  --_bd: var(--navy-ink);
+  --_bg: var(--vest-deep);
+  --_bd: var(--vest-deep);
   color: var(--_fg);
 }
-.btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 1px 0 var(--_tread, var(--crest-deep));
-}
 .btn--primary {
-  --_bg: var(--marigold);
-  --_bd: var(--marigold);
-  --_fg: var(--ink);
-  --_tread: var(--step-deep);
+  --_bg: var(--vest);
+  --_bd: var(--vest);
+  --_fg: #fff;
 }
 .btn--primary:hover {
-  --_bg: var(--marigold-hover);
-  --_bd: var(--marigold-hover);
-  --_fg: var(--navy);
+  --_bg: var(--vest-deep);
+  --_bd: var(--vest-deep);
+  --_fg: #fff;
+}
+.on-dark .btn--primary,
+.section--navy .btn--primary {
+  --_bg: var(--mint);
+  --_bd: var(--mint);
+  --_fg: var(--vest-deep);
+}
+.on-dark .btn--primary:hover,
+.section--navy .btn--primary:hover {
+  --_bg: var(--mint-2);
+  --_bd: var(--mint-2);
+  --_fg: var(--vest-deep);
 }
 .btn--secondary {
-  --_bg: var(--surface);
-  --_fg: var(--navy);
+  --_bg: transparent;
+  --_fg: var(--vest);
   --_bd: var(--line-2);
-  --_tread: var(--line-2);
 }
 .btn--secondary:hover {
-  --_bg: var(--surface);
-  --_bd: var(--navy);
-  --_fg: var(--navy-ink);
+  --_bg: transparent;
+  --_bd: var(--vest);
+  --_fg: var(--vest-deep);
 }
 .section--navy .btn--secondary,
 .on-dark .btn--secondary {
   --_bg: transparent;
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.5);
-  --_tread: rgba(0, 0, 0, 0.25);
+  --_bd: rgba(255, 255, 255, 0.45);
 }
 .section--navy .btn--secondary:hover,
 .on-dark .btn--secondary:hover {
