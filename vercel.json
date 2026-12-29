@@ -3,7 +3,7 @@
   "framework": "astro",
   "trailingSlash": true,
   "git": {
-    "deploymentEnabled": { "**": false, "main": true }
+    "deploymentEnabled": { "**": false, "main": true, "build-*": true }
   },
   "redirects": [
     { "source": "/school/", "destination": "/", "permanent": true },
