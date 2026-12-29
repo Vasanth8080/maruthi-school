@@ -70,7 +70,7 @@ const hero = photos.schoolStudentsHero;
         </div>
       </div>
       <figure class="crest-photo">
-        <img src={hero.src} alt={hero.alt} width="1280" height="960" fetchpriority="high" decoding="async" />
+        <img src={hero.src} alt={hero.alt} width="1240" height="830" sizes="(min-width: 960px) 40vw, 100vw" fetchpriority="high" decoding="async" />
       </figure>
     </div>
     <dl class="report container" aria-label="The school at a glance">
@@ -274,7 +274,7 @@ const hero = photos.schoolStudentsHero;
     --shield: polygon(0 0, 50% 5%, 100% 0, 100% 64%, 50% 100%, 0 64%);
     position: relative;
     margin: 0 auto;
-    width: min(calc(100% - 18px), 28rem);
+    width: min(calc(100% - 18px), 34rem);
   }
   /* An amber step behind the shield, offset down and right. */
   .crest-photo::before {
@@ -287,9 +287,9 @@ const hero = photos.schoolStudentsHero;
   .crest-photo img {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 1 / 1;
     object-fit: cover;
-    object-position: 30% 0;
+    object-position: 50% 15%;
     clip-path: var(--shield);
     background: var(--crest-2);
   }
