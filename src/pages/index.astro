@@ -13,7 +13,7 @@ import { schoolFaqs, schoolHistory, schoolStatusFacts } from '../data/schoolStat
 import { faqJsonLd, schoolMarketingFaqs } from '../data/collegeFaqs';
 import { v, isPending, showPending } from '../lib/verify';
 import { schoolStages } from '../data/programmes';
-import { photos } from '../data/media';
+import { photos, logos } from '../data/media';
 import { samplePhotos } from '../data/samplePhotos';
 import { whyMaruthi } from '../data/whyMaruthi';
 import { site, whatsappUrl } from '../data/site';
@@ -59,9 +59,9 @@ const hero = photos.schoolStudentsHero;
   jsonLd={jsonLd}
 >
   <section class="hello" aria-labelledby="hello-title">
-    <div class="container hello-grid">
+    <div class="hello-panel">
+      <img class="hello-photo" src={hero.src} alt={hero.alt} width="1240" height="830" sizes="100vw" fetchpriority="high" decoding="async" />
       <div class="hello-copy">
-        <p class="hello-school">Maruthi Matriculation Higher Secondary School, Attur</p>
         <h1 id="hello-title">Every child here is known by name.</h1>
         <p class="hello-lede">Classes of about 30, teachers who check every notebook, and one school from the first day of Pre-KG to the Class 12 public exam.</p>
         <div class="btn-row">
@@ -69,10 +69,18 @@ const hero = photos.schoolStudentsHero;
           <a class="btn btn--secondary" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
         </div>
       </div>
-      <figure class="crest-photo">
-        <img src={hero.src} alt={hero.alt} width="1240" height="830" sizes="(min-width: 960px) 40vw, 100vw" fetchpriority="high" decoding="async" />
-      </figure>
+      <a class="notch notch--crest" href="/about/">
+        <img src={logos.school} alt="" width="56" height="56" />
+        <span>Maruthi Matriculation Higher Secondary School, Attur</span>
+      </a>
+      <a class="notch notch--kg" href="/kindergarten/">
+        <span class="notch-title">Starting school?</span>
+        <span>Pre-KG and LKG</span>
+      </a>
     </div>
+    <nav class="stage-pills container" aria-label="Go to a stage">
+      {steps.map((s) => <a href={s.url}>{s.name}</a>)}
+    </nav>
     <dl class="report container" aria-label="The school at a glance">
       {schoolStatusFacts.map((f) => (
         <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
@@ -233,71 +241,153 @@ const hero = photos.schoolStudentsHero;
 </BaseLayout>
 
 <style>
-  /* Hello: big friendly type beside the students, framed in the crest's shield. */
+  /* Hello: one big photo panel with the headline set on it. Two corners are
+     notched out to hold small tiles, the crest and the first step (Pre-KG). */
   .hello {
-    background: var(--paper);
-    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) 0;
-    overflow: hidden;
+    padding: clamp(0.75rem, 0.4rem + 1vw, 1.25rem) clamp(0.75rem, 0.4rem + 1vw, 1.25rem) 0;
   }
-  .hello-grid {
+  .hello-panel {
+    --notch: clamp(0.6rem, 0.4rem + 0.6vw, 0.9rem);
+    position: relative;
+    isolation: isolate;
+    min-height: min(88svh, 52rem);
     display: grid;
-    gap: 2.5rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
+    align-items: end;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--crest);
   }
-  @media (min-width: 960px) {
-    .hello-grid {
-      grid-template-columns: 1.2fr 0.8fr;
-    }
+  .hello-photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 25%;
   }
-  .hello-school {
-    margin: 0 0 1rem;
-    color: var(--ribbon);
-    font-weight: 700;
+  /* A blue fall-off at the foot keeps the words readable on any photo. */
+  .hello-panel::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgb(15 31 82 / 92%) 0%, rgb(15 31 82 / 70%) 34%, rgb(15 31 82 / 0%) 64%);
+  }
+  .hello-copy {
+    padding: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+    padding-right: clamp(1.25rem, 0.5rem + 3vw, 16rem);
+    color: var(--lc-text);
   }
   .hello h1 {
     font-size: var(--fs-4xl);
     font-weight: 800;
-    line-height: 0.95;
+    line-height: 0.92;
     letter-spacing: -0.035em;
-    color: var(--crest-deep);
-    max-width: 12ch;
-    margin-bottom: 1.5rem;
+    color: #fff;
+    max-width: 13ch;
+    margin-bottom: 1.25rem;
   }
   .hello-lede {
     max-width: 34rem;
     font-size: var(--fs-lg);
     line-height: 1.5;
-    color: var(--ink-2);
-    margin-bottom: 2rem;
+    margin-bottom: 1.75rem;
   }
-  .crest-photo {
-    --shield: polygon(0 0, 50% 5%, 100% 0, 100% 64%, 50% 100%, 0 64%);
-    position: relative;
-    margin: 0 auto;
-    width: min(calc(100% - 18px), 34rem);
-  }
-  /* An amber step behind the shield, offset down and right. */
-  .crest-photo::before {
-    content: '';
+  /* The notched tiles: paper-coloured corners cut into the photo. */
+  .notch {
     position: absolute;
-    inset: 18px -18px -18px 18px;
-    background: var(--step);
-    clip-path: var(--shield);
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: var(--paper);
+    color: var(--crest-deep);
+    text-decoration: none;
+    font-weight: 700;
+    line-height: 1.2;
   }
-  .crest-photo img {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    object-position: 50% 15%;
-    clip-path: var(--shield);
-    background: var(--crest-2);
+  .notch:focus-visible {
+    outline-offset: -3px;
+  }
+  .notch--crest {
+    top: 0;
+    left: 0;
+    max-width: 19rem;
+    padding: 0 var(--notch) var(--notch) 0;
+    border-bottom-right-radius: var(--r-lg);
+    font-size: var(--fs-sm);
+  }
+  .notch--crest img {
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+  }
+  .notch--kg {
+    top: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+    padding: 0 0 var(--notch) var(--notch);
+    border-bottom-left-radius: var(--r-lg);
+  }
+  .notch--kg span:last-child {
+    padding: 0.55rem 0.9rem;
+    border-radius: 12px;
+    background: var(--step);
+    color: var(--ink);
+    box-shadow: 0 3px 0 var(--step-deep);
+  }
+  .notch-title {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    padding: 0.15rem 0.2rem;
+  }
+  .notch--kg:hover span:last-child {
+    background: var(--marigold-hover);
+  }
+  @media (max-width: 599px) {
+    .hello-panel {
+      min-height: 40rem;
+    }
+    .notch--crest span {
+      display: none;
+    }
+    .hello-photo {
+      object-position: 38% 0;
+      height: 62%;
+    }
+    .hello-panel::after {
+      background: linear-gradient(to top, var(--crest-deep) 0%, var(--crest-deep) 46%, rgb(15 31 82 / 0%) 66%);
+    }
+  }
+  /* Quick jumps to each stage, like the chips on a shop page. */
+  .stage-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-block: 1.25rem 0;
+  }
+  .stage-pills a {
+    padding: 0.5rem 1rem;
+    border: 2px solid var(--line-2);
+    border-radius: 999px;
+    color: var(--crest-deep);
+    font-weight: 700;
+    text-decoration: none;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .stage-pills a:hover {
+    border-color: var(--crest);
+    background: var(--surface);
   }
   /* A report-card strip of the four facts parents check first. */
   .report {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
-    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    margin-top: 1.5rem;
     margin-bottom: 0;
     border-top: 3px solid var(--crest-deep);
   }
@@ -517,8 +607,25 @@ const hero = photos.schoolStudentsHero;
   .day-rail:focus-visible {
     outline-offset: -3px;
   }
+  /* Each moment sits on its own tint, taken from the crest colours. */
   .day-rail li {
     scroll-snap-align: start;
+    padding: 0.75rem 0.75rem 1.25rem;
+    border-radius: var(--r-lg);
+    background: var(--surface);
+  }
+  .day-rail li:nth-child(4n + 1) {
+    background: var(--step-tint);
+  }
+  .day-rail li:nth-child(4n + 2) {
+    background: #e3e9fa;
+  }
+  .day-rail li:nth-child(4n + 3) {
+    background: #fbe4e7;
+  }
+  .day-rail h3,
+  .day-rail p {
+    padding-inline: 0.25rem;
   }
   @media (min-width: 900px) {
     .day-rail {

@@ -54,6 +54,7 @@ const year = new Date().getFullYear();
       </ul>
     </div>
   </div>
+  <p class="wordmark" aria-hidden="true">Maruthi</p>
 </footer>
 
 <style>
@@ -80,10 +81,23 @@ const year = new Date().getFullYear();
     background: var(--step);
     transform: rotate(45deg);
   }
+  /* The school's name, set large enough to run off the page's foot. */
+  .wordmark {
+    margin: 2.5rem 0 -0.18em;
+    padding-inline: var(--gutter);
+    font: 800 clamp(5rem, 1rem + 19vw, 19rem) / 0.8 var(--f-display);
+    letter-spacing: -0.04em;
+    color: var(--crest);
+    text-align: center;
+    overflow: hidden;
+    white-space: nowrap;
+    user-select: none;
+  }
   .site-footer {
+    overflow: hidden;
     background: var(--crest-deep);
     color: var(--lc-text);
-    padding-block: 0 2rem;
+    padding-block: 0;
     font-size: var(--fs-sm);
   }
   .cols {
