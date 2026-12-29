@@ -1,0 +1,84 @@
+---
+/** Current admission campaign for an institution (see src/data/campaigns.ts). */
+import { activeCampaign } from '../data/campaigns';
+import { admissionContact, whatsappUrl } from '../data/site';
+import type { InstitutionId } from '../data/types';
+
+interface Props {
+  institution: InstitutionId;
+}
+const c = activeCampaign(Astro.props.institution);
+const phone = admissionContact(Astro.props.institution);
+---
+
+{
+  c && (
+    <section class="banner on-dark" aria-label={c.label}>
+      <div class="container inner">
+        <div>
+          <p class="label">{c.label}</p>
+          <h2>{c.title}</h2>
+          <p>{c.text}</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn--secondary" href={c.primary.href}>{c.primary.label}</a>
+          <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+          <a class="wa" href={whatsappUrl(`Hello, I would like to know about ${c.label} at Maruthi.`, Astro.props.institution)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .banner {
+    background: var(--lc-ink-3);
+    color: #fff;
+    padding-block: clamp(1.5rem, 1rem + 2vw, 2.5rem);
+  }
+  .inner {
+    display: grid;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  .label {
+    display: inline-block;
+    margin: 0 0 0.5rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+  }
+  h2 {
+    color: #fff;
+    font-size: var(--fs-xl);
+    margin: 0 0 0.35rem;
+  }
+  p {
+    margin: 0;
+    max-width: 40rem;
+    color: var(--lc-text);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .actions .btn--secondary {
+    background: transparent;
+    color: #fff;
+    border-color: rgba(255, 255, 255, 0.6);
+  }
+  .wa {
+    color: #fff;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+</style>

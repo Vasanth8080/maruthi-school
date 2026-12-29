@@ -1,0 +1,458 @@
+---
+/**
+ * Renders a data-driven page (src/data/pages/school.ts).
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Faq from './Faq.astro';
+import PageHero from './PageHero.astro';
+import FramedPhoto from './FramedPhoto.astro';
+import Section from './Section.astro';
+import CtaBand from './CtaBand.astro';
+import NeedNotes from './NeedNotes.astro';
+import PeopleBlock from './PeopleBlock.astro';
+import EditorialList from './EditorialList.astro';
+import AdmissionBanner from './AdmissionBanner.astro';
+import { institutionById } from '../data/institutions';
+import { transportRoutes, downloads } from '../data/records';
+import { getPublishedEditorial } from '../content/repository';
+import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
+import { isPublishable, publishable, showPending } from '../lib/verify';
+import type { PageContent } from '../data/pages/types';
+
+interface Props {
+  page: PageContent;
+}
+const { page } = Astro.props;
+const inst = institutionById(page.institution ?? 'school');
+const phone = contextualContact(page.path);
+const contactInstitution = enquiryInstitution(page.path);
+const title = page.title ?? page.heading;
+const crumbs = [{ label: title }];
+const cta = page.cta ?? {
+  headline: 'Have a question?',
+  text: 'Our school office can answer it by phone or WhatsApp.',
+  primary: { label: 'Admission Enquiry', href: '/admissions/#enquire' },
+  secondary: { label: 'Visit campus', href: '/contact/' },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={page.description}
+  institution={page.institution ?? 'school'}
+  crumbs={crumbs}
+  noindex={page.noindex}
+>
+  <PageHero
+    title={page.heading}
+    lede={page.lede}
+    image={page.photo?.src}
+    imageAlt={page.photo?.alt}
+    imageSrcset={page.photo?.srcset}
+    imagePos={page.photoPos}
+    imageFrame={page.photoFrame}
+    imageCaption={page.photoCaption}
+    primary={page.primary}
+    secondary={page.secondary}
+  />
+
+  {
+    page.blocks.map((b, i) => {
+      const variant = b.variant ?? 'default';
+      const head = {
+        id: b.id,
+        title: b.title,
+        intro: b.intro,
+        variant,
+        tight: i === 0 && !b.title,
+        srTitle: ['cards', 'links', 'people', 'editorial'].includes(b.kind) ? title : undefined,
+      };
+      switch (b.kind) {
+        case 'prose':
+          return (
+            <Section {...head}>
+              <div class="prose">{b.paras.map((p) => <p set:html={p} />)}</div>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'cards':
+          return (
+            <Section {...head}>
+              <div class:list={['grid', `grid-${b.cols ?? 3}`]}>
+                {b.items.map((c) => (
+                  <div class:list={['card', { 'card--link': c.href }]}>
+                    {c.photo && <div class="card-img"><FramedPhoto photo={c.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" /></div>}
+                    <h3>{c.href ? <a class="stretched" href={c.href}>{c.title}</a> : c.title}</h3>
+                    <p set:html={c.text} />
+                  </div>
+                ))}
+              </div>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'list':
+          return (
+            <Section {...head}>
+              <div class="prose">
+                <ul class:list={[{ checklist: (b.style ?? 'check') === 'check' }]}>{b.items.map((t) => <li set:html={t} />)}</ul>
+                {b.note && <p class="notice" set:html={b.note} />}
+              </div>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'steps':
+          return (
+            <Section {...head}>
+              <ol class="steps">
+                {b.items.map((s) => (
+                  <li>
+                    <strong>{s.title}</strong>
+                    <span set:html={s.text} />
+                  </li>
+                ))}
+              </ol>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'split':
+          return (
+            <Section variant={variant}>
+              <div class:list={['split', 'split--even', { 'split--reverse': b.reverse }]}>
+                <FramedPhoto photo={b.photo} />
+                <div class="reveal">
+                  {b.title && <h2>{b.title}</h2>}
+                  {b.paras.map((p) => <p set:html={p} />)}
+                  {b.link && <p><a class="link-arrow" href={b.link.href}>{b.link.label}</a></p>}
+                </div>
+              </div>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'photos':
+          return (
+            <Section {...head}>
+              <div class="grid grid-3 photo-grid">
+                {b.photos.map((p) => (
+                  <figure>
+                    <FramedPhoto photo={p.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" />
+                    {p.caption && <figcaption>{p.caption}</figcaption>}
+                  </figure>
+                ))}
+              </div>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'faq':
+          return (
+            <Section {...head}>
+              <Faq items={b.items} name={b.id ?? `faq-${i}`} />
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'facts': {
+          const rows = b.rows.filter((r) => isPublishable(r.value.status) && r.value.value);
+          const pendingRows = showPending ? b.rows.filter((r) => r.value.status === 'PENDING' || !r.value.value) : [];
+          return rows.length || pendingRows.length || b.needs?.length ? (
+            <Section {...head}>
+              {rows.length > 0 && (
+                <div class="table-wrap">
+                  <table>
+                    <tbody>
+                      {rows.map((r) => (
+                        <tr>
+                          <th scope="row">{r.label}</th>
+                          <td>{r.value.value}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {pendingRows.map((r) => (
+                <p class="notice">
+                  <span class="pending">Pending</span> {r.label}: {r.value.source}
+                </p>
+              ))}
+              <NeedNotes ids={b.needs} />
+            </Section>
+          ) : null;
+        }
+        case 'table':
+          return (
+            <Section {...head}>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>{b.head.map((h) => <th scope="col">{h}</th>)}</tr>
+                  </thead>
+                  {b.rows && b.rows.length > 0 && (
+                    <tbody>
+                      {b.rows.map((r) => (
+                        <tr>
+                          <th scope="row" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  )}
+                  {b.groups?.map((g) => (
+                    <tbody>
+                      <tr class="group-head">
+                        <th scope="colgroup" colspan={b.head.length}>{g.title}</th>
+                      </tr>
+                      {g.rows.map((r) => (
+                        <tr>
+                          <th scope="row" class="row-head" set:html={r[0]} />
+                          {r.slice(1).map((c) => <td set:html={c} />)}
+                        </tr>
+                      ))}
+                    </tbody>
+                  ))}
+                  {b.foot && (
+                    <tfoot>
+                      <tr>
+                        <th scope="row" class="row-head">{b.foot[0]}</th>
+                        {b.foot.slice(1).map((c) => <td><strong>{c}</strong></td>)}
+                      </tr>
+                    </tfoot>
+                  )}
+                </table>
+              </div>
+              {b.note && <p class="table-note" set:html={b.note} />}
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'links':
+          return (
+            <Section {...head}>
+              <div class="grid grid-3">
+                {b.items.map((l) => (
+                  <div class="card card--link">
+                    <h3>
+                      <a class="stretched" href={l.href}>{l.label}</a>
+                    </h3>
+                    {l.text && <p>{l.text}</p>}
+                  </div>
+                ))}
+              </div>
+            </Section>
+          );
+        case 'sources':
+          return (
+            <Section {...head} variant={variant} title={b.title ?? 'Official sources'} intro={b.intro ?? 'Rules can change each academic year. Check the current notice on these official websites, or ask our office.'}>
+              <ul class="sources">
+                {b.items.map((s) => (
+                  <li>
+                    <a href={s.href} target="_blank" rel="noopener">{s.label}</a>
+                    {s.note && <span>: {s.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </Section>
+          );
+        case 'needs':
+          return showPending && b.needs?.length ? (
+            <Section {...head}>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          ) : null;
+        case 'contact':
+          return (
+            <Section {...head}>
+              <div class="prose">
+                {b.text && <p set:html={b.text} />}
+                <div class="btn-row">
+                  <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+                  <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
+                </div>
+              </div>
+            </Section>
+          );
+        case 'admissionBanner':
+          return <AdmissionBanner institution={inst.id} />;
+        case 'highlights':
+          return (
+            <Section {...head}>
+              <ul class="highlights">
+                {b.items.map((h) => (
+                  <li>
+                    <strong>{h.title}</strong>
+                    <span set:html={h.text} />
+                  </li>
+                ))}
+              </ul>
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'people':
+          return (
+            <Section {...head}>
+              <PeopleBlock institution={b.institution} emptyText={b.emptyText} />
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        case 'editorial': {
+          const has = getPublishedEditorial({ institution: b.institution, kinds: b.kinds, limit: 1 }).length > 0;
+          if (!has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
+          return (
+            <Section {...head}>
+              {has ? <EditorialList institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        }
+        case 'transport': {
+          const items = publishable(transportRoutes).filter((r) => !page.institution || r.institution === page.institution);
+          return (
+            <Section {...head}>
+              {items.length ? (
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Route</th>
+                        <th scope="col">Areas covered</th>
+                        <th scope="col">Contact</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {items.map((r) => (
+                        <tr>
+                          <td>{r.route}</td>
+                          <td>{r.areas.join(', ')}</td>
+                          <td>{r.contact}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : (
+                <p class="empty">Route details are updated each academic year. Tell us your area and we will confirm whether a bus stops near you.</p>
+              )}
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        }
+        case 'downloads': {
+          const items = publishable(downloads);
+          return (
+            <Section {...head}>
+              {items.length > 0 && (
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Document</th>
+                        <th scope="col">Description</th>
+                        <th scope="col">File</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {items.map((d) => (
+                        <tr>
+                          <td>{d.title}</td>
+                          <td>{d.description}</td>
+                          <td><a href={d.href}>Download</a></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              <NeedNotes ids={b.needs} />
+            </Section>
+          );
+        }
+      }
+    })
+  }
+
+  {cta && <CtaBand headline={cta.headline} text={cta.text} primary={cta.primary} secondary={cta.secondary} />}
+</BaseLayout>
+
+<style>
+  .split--reverse > :first-child {
+    order: 2;
+  }
+  @media (max-width: 899px) {
+    .split--reverse > :first-child {
+      order: 0;
+    }
+  }
+  .photo-grid figure {
+    margin: 0;
+  }
+  .photo-grid figcaption {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+    margin-top: 0.5rem;
+  }
+  .card-img {
+    margin-bottom: 0.75rem;
+  }
+  .sources {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.1rem;
+    max-width: 48rem;
+  }
+  .highlights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .highlights li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 0.9rem 1rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+  .highlights strong {
+    color: var(--navy-ink);
+    font-size: 1.05rem;
+  }
+  .highlights span {
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+  .empty {
+    color: var(--ink-2);
+    max-width: 44rem;
+  }
+  table th[scope='row'] {
+    text-align: left;
+    width: 40%;
+  }
+  table th.row-head {
+    width: auto;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--navy-ink);
+    background: transparent;
+  }
+  tfoot th,
+  tfoot td {
+    border-top: 1px solid var(--line-2);
+  }
+  tr:last-child th.row-head {
+    border-bottom: 0;
+  }
+  tr.group-head th {
+    color: var(--navy-ink);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    background: var(--paper);
+    padding-top: 1rem;
+  }
+  .table-note {
+    margin: 0.75rem 0 0;
+    max-width: 48rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+</style>

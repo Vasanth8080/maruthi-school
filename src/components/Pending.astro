@@ -1,0 +1,10 @@
+---
+/** Editor-only placeholder for content awaiting verification. Renders nothing in production. */
+import { showPending } from '../lib/verify';
+interface Props {
+  what: string;
+}
+const { what } = Astro.props;
+---
+
+{showPending && <p class="notice"><span class="pending">Pending</span> {what}</p>}

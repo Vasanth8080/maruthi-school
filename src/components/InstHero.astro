@@ -1,0 +1,249 @@
+---
+/**
+ * Institution page hero in the homepage's navy system (Look C):
+ * a real photo, one message, one main button, and the few facts a parent
+ * checks first. Each institution brings its own accent colour.
+ */
+import Breadcrumbs from './Breadcrumbs.astro';
+import SampleTag from './SampleTag.astro';
+import { accent as accentHtml } from '../lib/accent';
+import type { Cta } from '../data/types';
+
+interface Props {
+  crumbs: { label: string; href?: string }[];
+  kicker: string;
+  title: string;
+  lede: string;
+  primary: Cta;
+  secondary?: Cta;
+  image: string;
+  imageAlt: string;
+  /** Set for a stock photo from samplePhotos.ts, which is then marked "Sample photo". */
+  imageSrcset?: string;
+  /** CSS object-position for the photo. */
+  imagePos?: string;
+  /** The same for small computers and tablets, where the photo column is narrower. */
+  imagePosNarrow?: string;
+  logo?: string;
+  logoAlt?: string;
+  facts?: { label: string; value: string }[];
+  /** An accent that reads on navy. Defaults to the logo's green. */
+  accent?: string;
+}
+const { crumbs, kicker, title, lede, primary, secondary, image, imageAlt, imageSrcset, imagePos = '50% 40%', imagePosNarrow = imagePos, logo, logoAlt = '', facts = [], accent = 'var(--brand-green-on-dark)' } = Astro.props;
+---
+
+<section class="ih on-dark" style={`--ih-accent:${accent}`} aria-labelledby="ih-title">
+  <div class="ih-photo">
+    <img src={image} srcset={imageSrcset} sizes="(max-width: 860px) 100vw, 60vw" alt={imageAlt} style={`--pos:${imagePos};--pos-narrow:${imagePosNarrow}`} fetchpriority="high" decoding="async" />
+    {imageSrcset && <div class="ih-tag"><SampleTag /></div>}
+  </div>
+  <div class="container ih-in">
+    <Breadcrumbs items={crumbs} />
+    <div class="ih-copy">
+      <p class="ih-kicker">
+        {logo && <img class="ih-logo" src={logo} alt={logoAlt} width="40" height="40" />}
+        <span>{kicker}</span>
+      </p>
+      <h1 id="ih-title" set:html={accentHtml(title)} />
+      <p class="ih-lede">{lede}</p>
+      <div class="ih-actions">
+        <a class="btn btn--primary" href={primary.href}>{primary.label}</a>
+        {secondary && <a class="ih-link" href={secondary.href}>{secondary.label}</a>}
+      </div>
+    </div>
+    {
+      facts.length > 0 && (
+        <ul class="ih-facts">
+          {facts.map((f) => (
+            <li>
+              <span>{f.label}</span>
+              <b>{f.value}</b>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .ih {
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+    background: radial-gradient(120% 90% at 0% 100%, var(--lc-ink-2) 0%, var(--lc-ink) 55%, var(--lc-ink-3) 100%);
+  }
+  .ih-photo {
+    position: absolute;
+    inset: 0 0 0 37%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
+    mask-image: linear-gradient(90deg, transparent 0%, #000 18%);
+  }
+  .ih-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--pos);
+  }
+  @media (min-width: 861px) and (max-width: 1200px) {
+    .ih-photo img {
+      object-position: var(--pos-narrow);
+    }
+  }
+  .ih-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--lc-ink) 0%, rgb(var(--frame-rgb) / 0.45) 16%, rgb(var(--frame-rgb) / 0.08) 45%, transparent 100%),
+      linear-gradient(180deg, transparent 55%, rgb(var(--shade-rgb) / 0.85) 100%);
+  }
+  .ih-tag {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    right: 0;
+  }
+  .ih-tag :global(.fp-sample) {
+    left: auto;
+    right: 0.9rem;
+    top: 0.9rem;
+    white-space: nowrap;
+  }
+  .ih-in {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2rem;
+    padding-block: 1.1rem clamp(1.75rem, 3vw, 2.5rem);
+    min-height: clamp(520px, 72svh, 720px);
+    grid-template-rows: auto 1fr auto;
+  }
+  .ih-copy {
+    align-self: center;
+    max-width: 34rem;
+    min-width: 0;
+  }
+  .ih-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 1rem;
+    font-weight: 650;
+    font-size: var(--fs-sm);
+    color: var(--ih-accent);
+  }
+  .ih-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 50%;
+    padding: 3px;
+  }
+  h1 {
+    font-family: var(--f-serif);
+    font-weight: 650;
+    font-size: clamp(2.25rem, 1.4rem + 3vw, 3.75rem);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+    color: #fff;
+    margin: 0 0 1.1rem;
+    max-width: 16ch;
+    overflow-wrap: break-word;
+  }
+  .ih-lede {
+    font-size: clamp(1.06rem, 1rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+    color: var(--lc-text);
+    margin: 0 0 1.6rem;
+    max-width: 30rem;
+  }
+  .ih-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .ih-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 0.5rem;
+    color: #fff;
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 255, 255, 0.45);
+    text-underline-offset: 0.3em;
+  }
+  .ih-link:hover {
+    color: var(--lc-gold);
+    text-decoration-color: currentColor;
+  }
+  .ih-facts {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .ih-facts li {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border-radius: var(--r);
+    background: rgb(var(--shade-rgb) / 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    min-width: 0;
+  }
+  .ih-facts span {
+    font-size: var(--fs-xs);
+    color: var(--lc-muted);
+    font-weight: 600;
+  }
+  .ih-facts b {
+    font-weight: 650;
+    color: #fff;
+    line-height: 1.35;
+  }
+  @media (max-width: 860px) {
+    .ih-photo {
+      position: relative;
+      inset: auto;
+      aspect-ratio: 4 / 3;
+      -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent);
+      mask-image: linear-gradient(180deg, #000 70%, transparent);
+    }
+    .ih-photo::after {
+      background: linear-gradient(180deg, rgb(var(--shade-rgb) / 0.55) 0%, transparent 30%);
+    }
+    .ih-in {
+      min-height: 0;
+      margin-top: -2.25rem;
+      padding-top: 0;
+      gap: 1.5rem;
+      grid-template-rows: auto;
+    }
+    .ih :global(.crumbs) {
+      display: none;
+    }
+    .ih-facts {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 560px) {
+    .ih-actions .btn {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+    .ih-actions .ih-link {
+      flex: 1 1 100%;
+      justify-content: center;
+    }
+  }
+</style>

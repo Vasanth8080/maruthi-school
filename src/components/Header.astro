@@ -1,0 +1,499 @@
+---
+import Logo from './Logo.astro';
+import { primaryNav, mobilePriority, mobileSecondary, site, admissionEnquiryHref } from '../data/site';
+
+interface Props {
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
+const current = Astro.url.pathname;
+const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+const byLabel = (label: string) => primaryNav.find((n) => n.label === label)!;
+const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLabel)];
+---
+
+<header class:list={['site-header', { overlay }]} data-header>
+  <div class="container bar">
+    <Logo />
+
+    <nav class="desktop-nav" aria-label="Main">
+      <ul class="nav-list">
+        {
+          primaryNav.map((item, i) =>
+            item.groups ? (
+              <li class="nav-item has-menu" data-menu>
+                <button
+                  class:list={['nav-link', { active: isActive(item.href) }]}
+                  aria-expanded="false"
+                  aria-controls={`mega-${i}`}
+                  data-menu-toggle
+                >
+                  {item.label}
+                  <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+                    <path d="M2 3.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                  </svg>
+                </button>
+                <div class="mega" id={`mega-${i}`} data-menu-panel>
+                  <div class:list={['mega-inner', { 'mega-cols': item.groups.length > 1 }]}>
+                    {item.groups.map((g) => (
+                      <div class="mega-group">
+                        {g.heading && <p class="mega-heading">{g.heading}</p>}
+                        <ul>
+                          {g.links.map((l) => (
+                            <li>
+                              <a href={l.href}>{l.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                    <a class="mega-overview link-arrow" href={item.href}>
+                      All {item.label}
+                    </a>
+                  </div>
+                </div>
+              </li>
+            ) : (
+              <li class="nav-item">
+                <a class:list={['nav-link', { active: isActive(item.href) }]} href={item.href}>
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
+        }
+      </ul>
+    </nav>
+
+    <div class="bar-actions">
+      <a class="btn btn--primary header-cta" href={admissionEnquiryHref(current)}>Admission Enquiry</a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="drawer" data-drawer-toggle>
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawer" data-drawer hidden>
+    <nav aria-label="Mobile" class="container drawer-inner">
+      <ul class="drawer-list">
+        {
+          mobileOrder.map((item, idx) => (
+            <li class:list={{ 'drawer-divider': idx === mobilePriority.length }}>
+              {item.groups ? (
+                <details>
+                  <summary>{item.label}</summary>
+                  <ul>
+                    {item.groups.flatMap((g) => g.links).map((l) => (
+                      <li>
+                        <a href={l.href}>{l.label}</a>
+                      </li>
+                    ))}
+                    <li>
+                      <a href={item.href} class="drawer-all">
+                        All {item.label}
+                      </a>
+                    </li>
+                  </ul>
+                </details>
+              ) : (
+                <a class="drawer-top" href={item.href}>
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="drawer-contact">
+        <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
+        <a href={`mailto:${site.email}`}>Email us</a>
+      </p>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid transparent;
+    transition: border-color 200ms var(--ease);
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) {
+    --focus: var(--lc-gold);
+  }
+  .site-header.scrolled {
+    border-bottom-color: var(--line);
+  }
+  .site-header.overlay {
+    margin-bottom: calc(-1 * var(--header-h));
+    background: transparent;
+    transition: border-color 200ms var(--ease);
+  }
+  .site-header.overlay.scrolled,
+  .site-header.overlay:has([data-drawer-toggle][aria-expanded='true']) {
+    background: var(--paper);
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) .nav-link {
+    color: #fff;
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) .nav-link:is(:hover, :focus-visible),
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) .nav-item.open > .nav-link {
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo) {
+    color: #fff;
+    text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
+  }
+  .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
+    color: var(--lc-text);
+  }
+  .bar {
+    max-width: 88rem;
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .desktop-nav {
+    display: none;
+  }
+  .nav-list {
+    list-style: none;
+    display: flex;
+    gap: 0.1rem;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-item {
+    position: relative;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 8px;
+    font: 550 0.9rem/1 var(--f-sans);
+    color: var(--ink);
+    text-decoration: none;
+    background: none;
+    border: 0;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .nav-link:hover,
+  .nav-link:focus-visible,
+  .nav-item.open .nav-link {
+    background: var(--paper-2);
+    color: var(--navy-ink);
+  }
+  .nav-link.active {
+    color: var(--c-school);
+    box-shadow: inset 0 -2px 0 var(--c-school);
+    border-radius: 8px 8px 0 0;
+  }
+  .nav-link svg {
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    transition: transform 200ms var(--ease);
+  }
+  .nav-item.open .nav-link svg {
+    transform: rotate(180deg);
+  }
+  .mega {
+    position: absolute;
+    top: 100%;
+    padding-top: 10px;
+    left: calc(0.5rem - 1.7rem - 1px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top left;
+    transition:
+      opacity 180ms var(--ease),
+      transform 220ms var(--ease),
+      visibility 0s linear 220ms;
+  }
+  .nav-item.open .mega {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .mega-inner {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    box-shadow: 0 24px 48px -20px rgb(var(--shade-rgb) / 0.28);
+    padding: 1.1rem;
+    min-width: 17rem;
+    width: max-content;
+  }
+  .mega-cols {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(14rem, 1fr));
+    gap: 0.5rem 1.25rem;
+    min-width: 34rem;
+  }
+  .mega-heading {
+    font: 650 var(--fs-xs)/1.2 var(--f-sans);
+    color: var(--ink-3);
+    margin: 0.5rem 0.6rem 0.35rem;
+  }
+  .mega ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .mega a:not(.mega-overview) {
+    display: block;
+    padding: 0.55rem 0.6rem;
+    border-radius: 8px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.925rem;
+    font-weight: 500;
+  }
+  .mega a:not(.mega-overview):hover {
+    background: var(--paper);
+    color: var(--c-school);
+  }
+  .mega-overview {
+    grid-column: 1 / -1;
+    margin: 0.6rem 0.6rem 0.2rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+    width: calc(100% - 1.2rem);
+  }
+  .bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .header-cta {
+    display: none;
+    white-space: nowrap;
+    min-height: 42px;
+    padding: 0.55rem 1.1rem;
+  }
+  .menu-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--line-2);
+    background: var(--surface);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+  .burger {
+    width: 18px;
+    height: 12px;
+    position: relative;
+  }
+  .burger span {
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition:
+      transform 240ms var(--ease),
+      top 240ms var(--ease);
+  }
+  .burger span:first-child {
+    top: 2px;
+  }
+  .burger span:last-child {
+    top: 8px;
+  }
+  [aria-expanded='true'] .burger span:first-child {
+    top: 5px;
+    transform: rotate(45deg);
+  }
+  [aria-expanded='true'] .burger span:last-child {
+    top: 5px;
+    transform: rotate(-45deg);
+  }
+
+  .drawer {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    background: var(--paper);
+    overflow-y: auto;
+    border-top: 1px solid var(--line);
+    padding-bottom: 6rem;
+    animation: drawer-in 260ms var(--ease);
+  }
+  @keyframes drawer-in {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+  .drawer-list {
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0;
+  }
+  .drawer-list > li {
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer-divider {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .drawer summary,
+  .drawer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0.25rem;
+    font: 600 1.1rem/1.2 var(--f-sans);
+    color: var(--navy-ink);
+    text-decoration: none;
+    cursor: pointer;
+    list-style: none;
+  }
+  .drawer summary::-webkit-details-marker {
+    display: none;
+  }
+  .drawer summary::after {
+    content: '+';
+    font-weight: 400;
+    font-size: 1.4rem;
+    color: var(--ink-3);
+    transition: transform 200ms var(--ease);
+  }
+  .drawer details[open] summary::after {
+    transform: rotate(45deg);
+  }
+  .drawer details ul {
+    list-style: none;
+    margin: 0 0 0.75rem;
+    padding: 0 0 0 0.75rem;
+    border-left: 1px solid var(--line-2);
+  }
+  .drawer details a {
+    display: block;
+    padding: 0.6rem 0.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .drawer .drawer-all {
+    color: var(--c-school);
+    font-weight: 600;
+  }
+  .drawer-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1.5rem;
+    color: var(--ink-3);
+  }
+
+  @media (min-width: 640px) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 1200px) {
+    .desktop-nav {
+      display: block;
+    }
+    .menu-btn,
+    .drawer {
+      display: none !important;
+    }
+  }
+  @media (min-width: 1200px) {
+    .nav-link {
+      padding-inline: 0.5rem;
+      font-size: 0.86rem;
+    }
+    .header-cta {
+      padding-inline: 0.9rem;
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 4);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const items = [...document.querySelectorAll<HTMLElement>('[data-menu]')];
+  const closeAll = (except?: HTMLElement) =>
+    items.forEach((it) => {
+      if (it === except) return;
+      it.classList.remove('open');
+      it.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'false');
+    });
+  const open = (it: HTMLElement) => {
+    closeAll(it);
+    it.classList.add('open');
+    it.querySelector('[data-menu-toggle]')?.setAttribute('aria-expanded', 'true');
+  };
+  const hoverable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  let closeTimer: number | undefined;
+  items.forEach((it) => {
+    const btn = it.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+    btn.addEventListener('click', (e) => {
+      const byMouse = hoverable && e.detail > 0;
+      if (it.classList.contains('open') && !byMouse) closeAll();
+      else open(it);
+    });
+    if (hoverable) {
+      it.addEventListener('mouseenter', () => {
+        clearTimeout(closeTimer);
+        open(it);
+      });
+      it.addEventListener('mouseleave', () => {
+        clearTimeout(closeTimer);
+        closeTimer = window.setTimeout(() => closeAll(), 250);
+      });
+    }
+    it.addEventListener('focusout', (e) => {
+      if (!it.contains(e.relatedTarget as Node)) {
+        it.classList.remove('open');
+        btn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      const openItem = items.find((i) => i.classList.contains('open'));
+      closeAll();
+      openItem?.querySelector<HTMLButtonElement>('[data-menu-toggle]')?.focus();
+      if (!drawer.hidden) {
+        setDrawer(false);
+        drawerBtn.focus();
+      }
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (!items.some((i) => i.contains(e.target as Node))) closeAll();
+  });
+
+  const drawer = document.querySelector<HTMLElement>('[data-drawer]')!;
+  const drawerBtn = document.querySelector<HTMLButtonElement>('[data-drawer-toggle]')!;
+  const outside = [...document.body.children].filter((el): el is HTMLElement => el instanceof HTMLElement && el !== header && el.tagName !== 'SCRIPT');
+  function setDrawer(openState: boolean) {
+    drawer.hidden = !openState;
+    drawerBtn.setAttribute('aria-expanded', String(openState));
+    drawerBtn.querySelector('.sr-only')!.textContent = openState ? 'Close menu' : 'Open menu';
+    document.body.style.overflow = openState ? 'hidden' : '';
+    outside.forEach((el) => (el.inert = openState));
+  }
+  window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && setDrawer(false));
+  drawerBtn.addEventListener('click', () => setDrawer(drawer.hasAttribute('hidden')));
+</script>

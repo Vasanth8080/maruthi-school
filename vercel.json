@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
+  "trailingSlash": true,
+  "git": {
+    "deploymentEnabled": { "**": false, "main": true }
+  },
+  "redirects": [
+    { "source": "/school/", "destination": "/", "permanent": true },
+    { "source": "/school/admissions/", "destination": "/admissions/", "permanent": true },
+    { "source": "/school/why-maruthi/", "destination": "/about/", "permanent": true },
+    { "source": "/school/kindergarten/", "destination": "/kindergarten/", "permanent": true },
+    { "source": "/school/primary/", "destination": "/primary/", "permanent": true },
+    { "source": "/school/middle-secondary/", "destination": "/middle-secondary/", "permanent": true },
+    { "source": "/school/higher-secondary/", "destination": "/higher-secondary/", "permanent": true },
+    { "source": "/school/academics/", "destination": "/academics/", "permanent": true },
+    { "source": "/school/student-development/", "destination": "/student-development/", "permanent": true },
+    { "source": "/school/activities-sports/", "destination": "/activities-sports/", "permanent": true },
+    { "source": "/school/facilities/", "destination": "/facilities/", "permanent": true },
+    { "source": "/school/parents/", "destination": "/parents/", "permanent": true },
+    { "source": "/school/student-support/", "destination": "/student-support/", "permanent": true },
+    { "source": "/school/transport/", "destination": "/transport/", "permanent": true },
+    { "source": "/mandatory-disclosures/", "destination": "/mandatory-disclosure/", "permanent": true }
+  ]
+}

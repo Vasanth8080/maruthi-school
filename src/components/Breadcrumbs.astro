@@ -1,0 +1,66 @@
+---
+interface Props {
+  items: { label: string; href?: string }[];
+  /** A full-width navy strip above the compact hero. Off inside InstHero, which has its own container. */
+  strip?: boolean;
+}
+const { items, strip = false } = Astro.props;
+const all = [{ label: 'Home', href: '/' }, ...items];
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: all.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+
+<nav class:list={['crumbs on-dark', { strip }]} aria-label="Breadcrumb">
+  <ol class:list={{ container: strip }}>
+    {
+      all.map((c, i) => (
+        <li>
+          {c.href && i < all.length - 1 ? <a href={c.href}>{c.label}</a> : <span aria-current="page">{c.label}</span>}
+        </li>
+      ))
+    }
+  </ol>
+  <script type="application/ld+json" set:html={JSON.stringify(ld)} />
+</nav>
+
+<style>
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    font-size: var(--fs-xs);
+    color: var(--lc-muted);
+  }
+  .strip {
+    padding-top: 1.1rem;
+    background: var(--lc-ink);
+  }
+  .strip ol {
+    padding-inline: var(--gutter);
+    margin-inline: auto;
+  }
+  li + li::before {
+    content: '/';
+    margin-right: 0.35rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+  a {
+    color: var(--lc-muted);
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+</style>

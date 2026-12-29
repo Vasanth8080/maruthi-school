@@ -1,0 +1,48 @@
+---
+import CtaLinks from './CtaLinks.astro';
+import type { Cta } from '../data/types';
+interface Props {
+  headline: string;
+  text?: string;
+  primary: Cta;
+  secondary?: Cta;
+}
+const { headline, text, primary, secondary } = Astro.props;
+---
+
+<section class="cta-band on-dark">
+  <div class="container inner">
+    <div>
+      <h2>{headline}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <CtaLinks primary={primary} secondary={secondary} />
+  </div>
+</section>
+
+<style>
+  .cta-band {
+    background: var(--navy);
+    color: var(--lc-text);
+    padding-block: clamp(2.5rem, 2rem + 3vw, 4.5rem);
+  }
+  .inner {
+    display: grid;
+    gap: 1.5rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .inner {
+      grid-template-columns: 1fr auto;
+    }
+  }
+  h2 {
+    color: #fff;
+    font-size: var(--fs-xl);
+    margin-bottom: 0.4rem;
+  }
+  p {
+    margin: 0;
+    max-width: 38rem;
+  }
+</style>

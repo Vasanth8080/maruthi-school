@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from './PageHero.astro';
+import Section from './Section.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import ContactBlock from './ContactBlock.astro';
+import { admissions } from '../data/admissions';
+import { institutionById } from '../data/institutions';
+import { photos } from '../data/media';
+import { hostel, hostelFor } from '../data/hostel';
+
+interface Props {
+  secondary?: { label: string; href: string };
+}
+const { secondary } = Astro.props;
+const inst = institutionById('school');
+const a = admissions.school;
+const photo = photos.parentsMeeting;
+---
+
+<BaseLayout
+  title="Admissions"
+  description={`How to join ${inst.officialName}: eligibility, documents and admission steps.`}
+  institution="school"
+  crumbs={[{ label: 'Admissions' }]}
+>
+  <PageHero
+    title="How to join the school"
+    lede={a.intro}
+    primary={{ label: 'Admission Enquiry', href: '#enquire' }}
+    image={photo.src}
+    imageAlt={photo.alt}
+  />
+
+  <Section tight id="eligibility" title="Who can apply">
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th scope="col">Class / Stage</th><th scope="col">Eligibility</th></tr>
+        </thead>
+        <tbody>
+          {a.eligibility.map((e) => <tr><td><strong>{e.route}</strong></td><td set:html={e.detail} /></tr>)}
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">{a.note}</p>
+  </Section>
+
+  <Section variant="alt" title="Admission steps">
+    <div class="split">
+      <ol class="steps">
+        {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
+      </ol>
+      <div class="card">
+        <h3>Documents to bring</h3>
+        <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
+        <h3 class="fees-h">Fees</h3>
+        <p class="fees">Fees differ by class. Ask the school office for the current fee details in writing when you call or visit, and ask about the bus fee at the same time.</p>
+        <p class="fees">If fees are a worry, tell the office. The Trust considers fee concessions case by case.</p>
+        <h3 class="fees-h">Hostel accommodation</h3>
+        <p class="fees">{hostelFor('school')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details.</p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="enquire" title="Make an admission enquiry" intro="Tell us a little about your child and we’ll get back to you with the next step.">
+    <div class="split">
+      <div><EnquiryForm /></div>
+      <div>
+        <ContactBlock heading="School Admissions Office" institutionName={inst.officialName} />
+        {secondary && <p style="margin-top:1rem"><a class="link-arrow" href={secondary.href}>{secondary.label}</a></p>}
+      </div>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .fees-h {
+    margin-top: 1.5rem;
+  }
+  .fees {
+    margin: 0;
+    color: var(--ink-2);
+  }
+  .fine {
+    margin-top: 1rem;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    max-width: 48rem;
+  }
+  @media (min-width: 900px) {
+    :global(#enquire .split) {
+      grid-template-columns: 7fr 5fr;
+    }
+  }
+</style>

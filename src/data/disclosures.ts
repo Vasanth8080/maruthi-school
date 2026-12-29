@@ -1,0 +1,166 @@
+import type { Verification } from './types';
+
+export interface DisclosureRow {
+  label: string;
+  value: string;
+  status: Verification;
+  note?: string;
+}
+
+export interface StatutoryDocument {
+  title: string;
+  authority: string;
+  reference: string;
+  status: Verification;
+  availability: string;
+}
+
+export interface InfrastructureItem {
+  facility: string;
+  details: string;
+  status: Verification;
+}
+
+export const generalInformation: DisclosureRow[] = [
+  { label: 'Name of the School', value: 'Maruthi Matriculation Higher Secondary School', status: 'VERIFIED' },
+  { label: 'Management / Trust', value: 'Maruthi Educational Trust (established 1996)', status: 'VERIFIED' },
+  { label: 'Year of Establishment (School)', value: '2001 (as Maruthi Higher Secondary School; Matriculation since 2020)', status: 'VERIFIED' },
+  { label: 'Complete Address', value: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
+  { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
+  { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'VERIFIED' },
+  { label: 'Affiliating / Recognising Authority', value: 'Directorate of Matriculation Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
+  { label: 'School Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
+  { label: 'Official Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
+  { label: 'Principal / Head of School', value: 'Name and qualification details — available at the school office (awaiting web publication confirmation)', status: 'PENDING' },
+  { label: 'UDISE+ Code & Recognition Number', value: 'Maintained at the school office; published online once verified with office records', status: 'PENDING' },
+];
+
+export const statutoryDocuments: StatutoryDocument[] = [
+  {
+    title: 'Trust Deed / Registration Certificate',
+    authority: 'Maruthi Educational Trust (est. 1996)',
+    reference: 'Office-verified record',
+    status: 'VERIFIED',
+    availability: 'Available for inspection at the school / Trust office',
+  },
+  {
+    title: 'Matriculation Recognition & Renewal Certificate',
+    authority: 'Directorate of Matriculation Schools, Tamil Nadu',
+    reference: 'Certificate number & validity period awaiting office upload',
+    status: 'PENDING',
+    availability: 'Available at the school office on request',
+  },
+  {
+    title: 'Building Safety & Structural Stability Certificate',
+    authority: 'Competent Public Works / Chartered Engineer Authority',
+    reference: 'Certificate number & renewal date awaiting office upload',
+    status: 'PENDING',
+    availability: 'Available at the school office on request',
+  },
+  {
+    title: 'Fire & Rescue Services Safety NOC',
+    authority: 'Tamil Nadu Fire & Rescue Services',
+    reference: 'NOC number & validity period awaiting office upload',
+    status: 'PENDING',
+    availability: 'Available at the school office on request',
+  },
+  {
+    title: 'Sanitary & Safe Drinking Water Certificate',
+    authority: 'Competent Health / Municipal / Block Authority',
+    reference: 'Certificate number & inspection date awaiting office upload',
+    status: 'PENDING',
+    availability: 'Available at the school office on request',
+  },
+  {
+    title: 'Fee Structure (Class-wise)',
+    authority: 'School Management / Tamil Nadu Fee Regulation',
+    reference: 'Issued in writing by the school office (not published online per Trust policy)',
+    status: 'VERIFIED',
+    availability: 'Provided in writing at the school admissions office',
+  },
+  {
+    title: 'Academic Calendar',
+    authority: 'School Academic Office',
+    reference: 'Annual term & examination schedule',
+    status: 'PENDING',
+    availability: 'Shared with parents at the start of the academic year and at the office',
+  },
+  {
+    title: 'Parent–Teacher Association (PTA) / School Management Committee (SMC)',
+    authority: 'School Administration & Parent Representatives',
+    reference: 'Committee roster & meeting records awaiting office upload',
+    status: 'PENDING',
+    availability: 'Available at the school office on request',
+  },
+];
+
+export const academicOverview: DisclosureRow[] = [
+  {
+    label: 'Curriculum & Syllabus',
+    value: 'Tamil Nadu Matriculation syllabus prescribed by the School Education Department, Government of Tamil Nadu, enriched by curriculum-integrated STEM and the KG–Class 12 i-Matriq academic programme.',
+    status: 'VERIFIED',
+  },
+  {
+    label: 'Public Examinations',
+    value: 'Class 10 (SSLC) and Class 12 (HSC) public examinations conducted by the Directorate of Government Examinations (DGE), Tamil Nadu.',
+    status: 'VERIFIED',
+  },
+  {
+    label: 'Class Size Norm',
+    value: 'About 30 students per class, enabling regular notebook checks and individual attention.',
+    status: 'VERIFIED',
+  },
+  {
+    label: 'Board Examination Results (Class 10 & Class 12)',
+    value: 'Year-wise pass percentages and subject summaries — awaiting verified DGE result abstract from the school office.',
+    status: 'PENDING',
+  },
+  {
+    label: 'Teaching Staff & Qualification Summary',
+    value: 'Qualified Kindergarten, Primary, BT/B.Ed and PG/M.Ed teachers; exact sanctioned/in-position faculty count awaiting office confirmation.',
+    status: 'PENDING',
+  },
+];
+
+export const infrastructureAndSafety: InfrastructureItem[] = [
+  {
+    facility: 'Campus & Location',
+    details: 'Located on the Maruthi campus along NH 79 at Manivizhundhan South, near Thalaivasal and Attur, Salem.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Classrooms & Nursery Block',
+    details: 'Dedicated school building and separate nursery building for Pre-KG, LKG and UKG, designed for classes of about 30 children.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Curriculum-Integrated STEM Lab',
+    details: 'Dedicated STEM laboratory integrated into regular lessons for hands-on science, mathematics and technology exploration.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Science & Computer Laboratories, Library',
+    details: 'Subject laboratories and library facilities supporting Matriculation and Higher Secondary study (exact room dimensions and book counts maintained at the office).',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Playground & Sports',
+    details: 'Open campus sports ground for outdoor play, athletics and team games.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'School Buses & Transport',
+    details: 'School-operated buses serving surrounding towns and villages around Attur and Thalaivasal.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Hostel Accommodation',
+    details: 'Separate hostel arrangements for school pupils (distinct from college students), with separate accommodation for boys and girls.',
+    status: 'VERIFIED',
+  },
+  {
+    facility: 'Drinking Water & Sanitation',
+    details: 'Safe drinking water and separate sanitation facilities for boys and girls (periodic statutory inspection certificates maintained at the school office).',
+    status: 'VERIFIED',
+  },
+];

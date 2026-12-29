@@ -1,0 +1,44 @@
+---
+/** Latest news on an institution's overview page, with the way to its own website. */
+import Section from './Section.astro';
+import EditorialList from './EditorialList.astro';
+import { getPublishedEditorial } from '../content/repository';
+import { institutionById } from '../data/institutions';
+import type { EditorialItem } from '../content/types';
+import type { InstitutionId } from '../data/types';
+
+interface Props {
+  institution: InstitutionId;
+  /** Limit which kinds of story count as this institution's own news. */
+  kinds?: EditorialItem['kind'][];
+}
+const { institution, kinds } = Astro.props;
+const inst = institutionById(institution);
+const count = getPublishedEditorial({ institution, kinds }).length;
+---
+
+{
+  (count > 0 || inst.website) && (
+    <Section variant="alt" title={count > 0 ? `News from the ${inst.shortName === 'College of Education' ? 'college' : inst.shortName.toLowerCase()}` : 'College website'}>
+      {count > 0 && <EditorialList institution={institution} limit={3} kinds={kinds} showInstitution={false} />}
+      <p class="more">
+        {count > 3 && <a class="link-arrow" href={`/news/?from=${institution}`}>All {count} stories</a>}
+        {inst.website && (
+          <span>
+            The college also runs its own website:{' '}
+            <a href={inst.website.href} target="_blank" rel="noopener">{inst.website.label}</a>
+          </span>
+        )}
+      </p>
+    </Section>
+  )
+}
+
+<style>
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 1.5rem 0 0;
+  }
+</style>

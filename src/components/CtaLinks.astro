@@ -1,0 +1,26 @@
+---
+/**
+ * Up to two buttons. Gold belongs to "Admission Enquiry" alone, so its place
+ * is decided here and not page by page: the enquiry comes first in gold, and
+ * every other action is outlined.
+ */
+import type { Cta } from '../data/types';
+interface Props {
+  primary?: Cta;
+  secondary?: Cta;
+}
+const { primary, secondary } = Astro.props;
+const isEnquiry = (c: Cta) => c.href.endsWith('#enquire');
+const ctas = [primary, secondary].filter((c): c is Cta => Boolean(c)).sort((a, b) => Number(isEnquiry(b)) - Number(isEnquiry(a)));
+const out = (c: Cta) => (c.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+{
+  ctas.length > 0 && (
+    <div class="btn-row">
+      {ctas.map((c) => (
+        <a class:list={['btn', isEnquiry(c) ? 'btn--primary' : 'btn--secondary']} href={c.href} {...out(c)}>{c.label}</a>
+      ))}
+    </div>
+  )
+}

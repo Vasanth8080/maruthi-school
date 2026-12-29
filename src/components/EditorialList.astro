@@ -1,0 +1,82 @@
+---
+import type { InstitutionId } from '../data/types';
+import { getPublishedEditorial } from '../content/repository';
+import { institutionById } from '../data/institutions';
+
+interface Props {
+  institution?: InstitutionId | 'group';
+  limit?: number;
+  kinds?: ('news' | 'event' | 'achievement' | 'placement' | 'announcement')[];
+  /** Leave a story out, for "more news" on its own page. */
+  exclude?: string;
+  /** Name the institution on each card; off where the page already says it. */
+  showInstitution?: boolean;
+}
+const { institution, limit = 3, kinds, exclude, showInstitution = true } = Astro.props;
+const items = getPublishedEditorial({ institution, kinds })
+  .filter((item) => item.slug !== exclude)
+  .slice(0, limit);
+const from = (id: InstitutionId | 'group') => (id === 'group' ? 'All institutions' : institutionById(id).shortName);
+const fmt = (d: string) =>
+  new Date(d).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+---
+
+{
+  items.length > 0 && (
+    <div class="grid stories">
+      {items.map((item) => {
+        const hero = item.images?.find((image) => image.isHero) ?? item.images?.[0];
+        return (
+          <article class="editorial-card card card--link" data-from={item.institution}>
+            {hero && (
+              <img src={hero.src} alt={hero.alt} loading="lazy" decoding="async" />
+            )}
+            <div>
+              <p class="meta">
+                <time datetime={item.eventDate ?? item.publishedAt}>{fmt(item.eventDate ?? item.publishedAt)}</time>
+                <span>{showInstitution ? from(item.institution) : item.kind.charAt(0).toUpperCase() + item.kind.slice(1)}</span>
+              </p>
+              <h3>
+                <a class="stretched" href={`/news/${item.slug}/`}>{item.title}</a>
+              </h3>
+              <p>{item.summary}</p>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  /* auto-fill, so a single story keeps the size of a card. */
+  .stories {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .editorial-card {
+    padding: 0;
+    overflow: hidden;
+  }
+  .editorial-card > img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+  .editorial-card > div {
+    padding: 1.1rem 1.2rem 1.25rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 0.9rem;
+    margin: 0 0 0.45rem;
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+    font-weight: 600;
+  }
+  h3 a {
+    color: var(--navy-ink);
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--accent);
+  }
+</style>

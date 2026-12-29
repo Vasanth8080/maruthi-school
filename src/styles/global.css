@@ -1,0 +1,800 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/source-serif-4';
+
+:root {
+  /* Palette */
+  --ink: #16241d;
+  --ink-2: #3b4a42;
+  --ink-3: #5a675f; /* ≥5:1 on paper, paper-2 and white (WCAG AA) */
+  --paper: #f6f5f0;
+  --paper-2: #ebe8dd;
+  --surface: #ffffff;
+  --line: #e0ddd2;
+  --line-2: #cbc7b8;
+  --line-input: #7d8797;
+  --focus: var(--lc-ink);
+
+  /* The one navy and the one gold. --lc-* are the values; these are the everyday names. */
+  --navy: var(--lc-ink);
+  --navy-2: var(--lc-ink-2);
+  --navy-ink: var(--lc-ink-3);
+  --marigold: var(--lc-gold);
+  --marigold-hover: #f7be6e;
+  --error: #b3261e;
+
+  /* Institution colours: identity marks only, where all four appear together */
+  --c-school: #2a7052;
+  --c-poly: #1f5ea8;
+  --c-edu: #74418f;
+  --c-hotel: #a64b26;
+  /* The logo's green: ticks, links and small accents on every page */
+  --accent: var(--brand-green-ink);
+
+  /* Frame system (Forest and marigold; the names say navy for history) */
+  --lc-ink: #1e4a36;
+  --lc-ink-2: #2a6047;
+  --lc-ink-3: #123123;
+  --lc-gold: #f2a341;
+  --lc-text: #e2efe6;
+  --lc-text-2: #c8dccf;
+  --lc-muted: #b8d2c2;
+  /* The same frame, shade and gold as plain RGB numbers, for see-through layers. */
+  --frame-rgb: 30 74 54;
+  --shade-rgb: 18 49 35;
+  --gold-rgb: 242 163 65;
+  /* Brand green from the Maruthi logo (the open book) and the old site.
+     Logo #00b050 for marks and fills; -ink for text on light; -on-dark for text on navy. */
+  --brand-green: #2fa866;
+  --brand-green-ink: #1b6e42;
+  --brand-green-on-dark: #f5c784;
+  --brand-green-tint: #e4f1e8;
+  /* Institution accents that read on navy */
+  --c-school-on-dark: #8fd9b0;
+  --c-poly-on-dark: #9cc3f2;
+  --c-edu-on-dark: #d2b2e6;
+  --c-hotel-on-dark: #f2ad8a;
+
+  --pending-bg: #fff4d6;
+  --pending-ink: #7a5300;
+
+  /* Type */
+  --f-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1.0625rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
+  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
+  --fs-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
+
+  /* Space & shape */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --max: 76rem;
+  --r-sm: 6px;
+  --r: 12px;
+  --r-lg: 20px;
+  --shadow: 0 1px 2px rgba(22, 36, 29, 0.06), 0 8px 24px -12px rgba(22, 36, 29, 0.18);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 72px;
+}
+
+/* PREVIEW ONLY: trial palettes beside the default Forest and marigold (chosen by
+   Vasanth, 29 Dec 2026). The switcher (PaletteSwitcher.astro) sets data-palette on
+   <html>; with no attribute the site is Forest and marigold. Remove these blocks and
+   the switcher once the team is done comparing. */
+html[data-palette="navy"] {
+  /* The earlier navy and gold, kept as a trial palette. */
+  --lc-ink: #1d2266;
+  --lc-ink-2: #2a2f86;
+  --lc-ink-3: #12164a;
+  --lc-gold: #f4b740;
+  --marigold-hover: #ffd36b;
+  --lc-text: #dfe2f8;
+  --lc-text-2: #c9cdee;
+  --lc-muted: #b9bde2;
+  --brand-green: #00b050;
+  --brand-green-ink: #007a3d;
+  --brand-green-on-dark: #3fd283;
+  --brand-green-tint: #e3f6ea;
+  --paper: #f5f6fb;
+  --paper-2: #e9ebf5;
+  --line: #dcdfec;
+  --line-2: #c5cadd;
+  --ink: #16202e;
+  --ink-2: #3d4a5c;
+  --ink-3: #5a6679;
+  --frame-rgb: 29 34 102;
+  --shade-rgb: 14 17 60;
+  --gold-rgb: 244 183 64;
+}
+html[data-palette="matcha"] {
+  --lc-ink: #2f4a3a;
+  --lc-ink-2: #426652;
+  --lc-ink-3: #1f3328;
+  --lc-gold: #f2ac85;
+  --marigold-hover: #f6c1a2;
+  --lc-text: #eef3ec;
+  --lc-text-2: #d7e3d5;
+  --lc-muted: #d0ddcf;
+  --brand-green: #6a9a78;
+  --brand-green-ink: #3d6b4f;
+  --brand-green-on-dark: #cfe6c9;
+  --brand-green-tint: #e6efe4;
+  --paper: #f4f1ea;
+  --paper-2: #e9e4d8;
+  --line: #ddd7c9;
+  --line-2: #c8c1b0;
+  --ink: #1d2721;
+  --ink-2: #3f4a43;
+  --ink-3: #5b645e;
+  --frame-rgb: 47 74 58;
+  --shade-rgb: 31 51 40;
+  --gold-rgb: 242 172 133;
+}
+html[data-palette="lagoon"] {
+  --lc-ink: #123f4c;
+  --lc-ink-2: #1b5566;
+  --lc-ink-3: #0b2a33;
+  --lc-gold: #c8d84a;
+  --marigold-hover: #dbe87a;
+  --lc-text: #dcecef;
+  --lc-text-2: #c2dade;
+  --lc-muted: #a9c9cf;
+  --brand-green: #1fa58f;
+  --brand-green-ink: #0b6e7a;
+  --brand-green-on-dark: #7ed6c4;
+  --brand-green-tint: #e0f1ef;
+  --paper: #f3f7f7;
+  --paper-2: #e3eeee;
+  --line: #d6e3e3;
+  --line-2: #bccfd0;
+  --ink: #13242a;
+  --ink-2: #384a4f;
+  --ink-3: #55676c;
+  --frame-rgb: 18 63 76;
+  --shade-rgb: 11 42 51;
+  --gold-rgb: 200 216 74;
+}
+/* From Coolors' trending list (Dec 27): "Olive Garden Feast" (#283618, #606c38, #fefae0, #dda15e).
+   Ochre lifted to #e6ad68 and the cream toned down so every text pair is at least 4.5:1. */
+html[data-palette="olive"] {
+  --lc-ink: #283618;
+  --lc-ink-2: #3d4d24;
+  --lc-ink-3: #18210e;
+  --lc-gold: #e6ad68;
+  --marigold-hover: #eec28d;
+  --lc-text: #e5e9c8;
+  --lc-text-2: #d3d8b2;
+  --lc-muted: #c2c8a0;
+  --brand-green: #606c38;
+  --brand-green-ink: #4f5a2a;
+  --brand-green-on-dark: #c9d48f;
+  --brand-green-tint: #eef0d8;
+  --paper: #fbf8ea;
+  --paper-2: #f1ecd4;
+  --line: #e4dfc8;
+  --line-2: #cfc8ab;
+  --ink: #22281a;
+  --ink-2: #3e4630;
+  --ink-3: #5a604a;
+  --frame-rgb: 40 54 24;
+  --shade-rgb: 24 33 14;
+  --gold-rgb: 230 173 104;
+}
+/* From Coolors' trending list (Dec 27): "Neutral Harmony Bliss" (#3d405b, #81b29a, #f2cc8f, #f4f1de).
+   Its terracotta (#e07a5f) is only 3.4:1 on the slate, so it is left out of text and buttons. */
+html[data-palette="slate"] {
+  --lc-ink: #3d405b;
+  --lc-ink-2: #4c5070;
+  --lc-ink-3: #2a2c40;
+  --lc-gold: #f2cc8f;
+  --marigold-hover: #f7dcae;
+  --lc-text: #e8e9f2;
+  --lc-text-2: #d0d2e2;
+  --lc-muted: #c8cbdc;
+  --brand-green: #81b29a;
+  --brand-green-ink: #2f6b50;
+  --brand-green-on-dark: #a9d3bd;
+  --brand-green-tint: #e5f0ea;
+  --paper: #f7f5ea;
+  --paper-2: #ece8d6;
+  --line: #dedac6;
+  --line-2: #c9c3ab;
+  --ink: #1f2130;
+  --ink-2: #41435a;
+  --ink-3: #5d6075;
+  --frame-rgb: 61 64 91;
+  --shade-rgb: 42 44 64;
+  --gold-rgb: 242 204 143;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+/* Institution pages also keep their section bar docked under the header. */
+html:has(.inst-nav) {
+  scroll-padding-top: calc(var(--header-h) + 3rem + 1rem);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+body {
+  margin: 0;
+  font-family: var(--f-sans);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--paper);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+/* The build writes width/height on every photo to reserve its space. */
+img {
+  height: auto;
+}
+a {
+  color: var(--navy-2);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--navy-ink);
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--f-serif);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+  color: var(--navy-ink);
+  text-wrap: balance;
+}
+h1 {
+  font-size: var(--fs-3xl);
+}
+h2 {
+  font-size: var(--fs-2xl);
+}
+h3 {
+  font-size: var(--fs-lg);
+  font-family: var(--f-sans);
+  font-weight: 650;
+  letter-spacing: -0.005em;
+}
+p {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Dark surfaces need a light focus ring. */
+.on-dark,
+.section--navy {
+  --focus: var(--marigold);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--navy);
+  color: #fff;
+  border-radius: var(--r-sm);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Layout primitives */
+.container {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section {
+  padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+}
+.section--tight {
+  padding-block: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+}
+.section--alt {
+  background: var(--paper-2);
+}
+.section--navy {
+  background: var(--navy);
+  color: var(--lc-text);
+}
+.section--navy h2,
+.section--navy h3 {
+  color: #fff;
+}
+.section-head {
+  max-width: 44rem;
+  margin-bottom: clamp(1.75rem, 1rem + 2vw, 2.75rem);
+}
+.section-head p {
+  color: var(--ink-2);
+  font-size: var(--fs-lg);
+  margin: 0;
+}
+.section--navy .section-head p {
+  color: var(--lc-text);
+}
+.lede {
+  font-size: var(--fs-lg);
+  color: var(--ink-2);
+  max-width: 40rem;
+}
+.prose {
+  max-width: 42rem;
+}
+.prose ul {
+  padding-left: 1.2rem;
+}
+.prose li {
+  margin-bottom: 0.4rem;
+}
+
+.grid {
+  display: grid;
+  gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+}
+.grid-2 {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 720px) {
+  .grid-2 {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.grid-3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+}
+.grid-4 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.split {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 4rem);
+  align-items: start;
+}
+@media (min-width: 900px) {
+  .split {
+    grid-template-columns: 5fr 7fr;
+  }
+  .split--even {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Buttons: gold is the one main action, normally Admission Enquiry. Everything else is outlined. */
+.btn {
+  --_bg: var(--navy);
+  --_fg: #fff;
+  --_bd: var(--navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0.7rem 1.35rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--_bd);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: 600 var(--fs-sm) / 1.2 var(--f-sans);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 160ms var(--ease),
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease);
+}
+.btn:hover {
+  --_bg: var(--navy-ink);
+  --_bd: var(--navy-ink);
+  color: var(--_fg);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--primary {
+  --_bg: var(--marigold);
+  --_bd: var(--marigold);
+  --_fg: var(--navy);
+}
+.btn--primary:hover {
+  --_bg: var(--marigold-hover);
+  --_bd: var(--marigold-hover);
+  --_fg: var(--navy);
+}
+.btn--secondary {
+  --_bg: transparent;
+  --_fg: var(--navy);
+  --_bd: var(--line-2);
+}
+.btn--secondary:hover {
+  --_bg: var(--surface);
+  --_bd: var(--navy);
+  --_fg: var(--navy-ink);
+}
+.section--navy .btn--secondary,
+.on-dark .btn--secondary {
+  --_fg: #fff;
+  --_bd: rgba(255, 255, 255, 0.35);
+}
+.section--navy .btn--secondary:hover,
+.on-dark .btn--secondary:hover {
+  --_bg: rgba(255, 255, 255, 0.08);
+  --_bd: #fff;
+  --_fg: #fff;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  color: var(--accent);
+}
+.on-dark .link-arrow,
+.section--navy .link-arrow {
+  color: #fff;
+}
+
+/* Card base: one even border, never a coloured edge */
+.card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1.5rem;
+  transition:
+    border-color 180ms var(--ease),
+    box-shadow 180ms var(--ease),
+    transform 180ms var(--ease);
+}
+.card > :last-child {
+  margin-bottom: 0;
+}
+@media (max-width: 599px) {
+  .card {
+    padding: 1.05rem 1.15rem;
+  }
+}
+.card--link:hover {
+  border-color: var(--line-2);
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+.card h3 {
+  margin-bottom: 0.4rem;
+}
+.card p {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+.stretched::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Tags & badges */
+.tag {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--paper-2);
+  color: var(--ink-2);
+}
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font: 600 0.72rem/1.2 var(--f-sans);
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  background: var(--pending-bg);
+  color: var(--pending-ink);
+  border: 1px dashed #d9a93c;
+  vertical-align: middle;
+}
+.notice {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 1rem 1.25rem;
+  border-radius: var(--r-sm);
+  font-size: var(--fs-sm);
+  color: var(--ink-2);
+}
+
+/* Checklist */
+.checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.checklist li {
+  position: relative;
+  padding-left: 1.75rem;
+}
+.checklist li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.45em;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+
+/* Tables */
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: var(--surface);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+th,
+td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+th {
+  font-weight: 650;
+  color: var(--ink-2);
+  background: var(--paper);
+  font-size: var(--fs-xs);
+}
+tr:last-child td {
+  border-bottom: 0;
+}
+
+/* Steps */
+.steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding: 1.1rem 1.25rem 1.1rem 4rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 1.1rem;
+  top: 1rem;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: var(--fs-sm);
+  background: var(--accent);
+  color: #fff;
+}
+.steps strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+.steps span {
+  color: var(--ink-2);
+  font-size: var(--fs-sm);
+}
+
+/* Accent word in a heading (marked *like this* in the page data, see lib/accent.ts):
+   the Nature homepage's italic serif, in the palette's green on light and its gold on dark. */
+em.acc {
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-weight: inherit;
+  color: var(--brand-green-ink);
+}
+.on-dark em.acc,
+.section--navy em.acc {
+  color: var(--lc-gold);
+}
+
+/* Motion */
+/* Sections are visible by default. The fade only applies once the page's
+   script has started (html.js), so a slow phone never shows blank space. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 400ms var(--ease),
+      transform 400ms var(--ease);
+  }
+  .js .reveal.is-in {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Space for the mobile bottom action bar */
+@media (max-width: 899px) {
+  body {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Fact boxes under a hero: duration, entry, seats */
+.facts-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
+  gap: 1rem;
+  margin: 0 0 1rem;
+}
+.facts-row > div {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  padding: 1rem 1.25rem;
+}
+.facts-row dt {
+  font-size: var(--fs-xs);
+  color: var(--ink-3);
+  font-weight: 650;
+}
+.facts-row dd {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+}
+
+/* A long email address wraps inside running text on a small phone. */
+.prose a {
+  overflow-wrap: anywhere;
+}
+
+/* Institution pages: pieces shared by School, Polytechnic and College of Education */
+.split--mid {
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .split--mid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+/* On phones the photo comes before its words in every section. */
+@media (max-width: 899px) {
+  .split--flip > .fp {
+    order: -1;
+  }
+}
+.line-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+.line-list li {
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line-2);
+}
+.line-list h3,
+.photo-cards h3 {
+  margin: 0 0 0.25rem;
+  font-size: 1.125rem;
+}
+.line-list p,
+.photo-cards p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.photo-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem 1.25rem;
+}
+.photo-cards h3 {
+  margin-top: 0.8rem;
+}
+.step-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+.step-cards li {
+  display: flex;
+  flex-direction: column;
+}
+.step-cards h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.1875rem;
+}
+.step-cards h3 a {
+  color: var(--navy-ink);
+  text-underline-offset: 0.25em;
+  text-decoration-color: var(--accent);
+}
+.step-cards p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.step-cards .leads {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  font-weight: 650;
+  font-size: var(--fs-sm);
+  color: var(--accent);
+}
+@media (max-width: 1023px) {
+  .photo-cards,
+  .step-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .step-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

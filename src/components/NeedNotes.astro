@@ -1,0 +1,30 @@
+---
+/** Preview-only notes listing the confirmed facts a section is still waiting for. */
+import { showPending } from '../lib/verify';
+import { needById } from '../data/needs';
+interface Props {
+  ids?: string[];
+}
+const { ids = [] } = Astro.props;
+const items = showPending ? ids.map(needById) : [];
+---
+
+{
+  items.length > 0 && (
+    <div class="need-notes">
+      {items.map((n) => (
+        <p class="notice">
+          <span class="pending">Pending</span> <strong>{n.what}</strong> ({n.from})
+        </p>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .need-notes {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+  }
+</style>

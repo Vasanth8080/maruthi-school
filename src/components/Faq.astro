@@ -1,0 +1,80 @@
+---
+/** The one question list for the whole site. Answers may hold simple HTML links from our own data files. */
+interface Props {
+  items: { q: string; a: string; pending?: boolean }[];
+  /** Same name on every row, so opening one closes the last. */
+  name?: string;
+  openFirst?: boolean;
+}
+const { items, name = 'faq', openFirst = false } = Astro.props;
+---
+
+<div class="faq">
+  {items.map((f, i) => (
+    <details name={name} open={openFirst && i === 0}>
+      <summary>{f.q}</summary>
+      <div>
+        {f.pending && <span class="pending">Pending</span>}
+        <Fragment set:html={f.a} />
+      </div>
+    </details>
+  ))}
+</div>
+
+<style>
+  .faq {
+    display: grid;
+    max-width: 48rem;
+    background: var(--surface);
+    border-radius: var(--r-lg);
+    padding: 0.4rem clamp(1.1rem, 2.4vw, 1.9rem);
+    border: 1px solid var(--line);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq details:last-child {
+    border-bottom: 0;
+  }
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.15rem 0.25rem;
+    font: 600 1.125rem/1.35 var(--f-serif);
+    color: var(--lc-ink);
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary::after {
+    content: '+';
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    border: 1px solid var(--line-2);
+    font: 500 1.25rem/1 var(--f-sans);
+  }
+  .faq details[open] summary::after {
+    content: '–';
+    background: var(--lc-ink);
+    border-color: var(--lc-ink);
+    color: #fff;
+  }
+  .faq summary:focus-visible {
+    outline: 2px solid var(--lc-ink);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  .faq details > div {
+    padding: 0 2.5rem 1.25rem 0.25rem;
+    color: var(--ink-2);
+    line-height: 1.65;
+  }
+</style>

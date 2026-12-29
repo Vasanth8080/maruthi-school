@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BottomBar from '../components/BottomBar.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../data/site';
+import type { InstitutionId } from '../data/types';
+import { ogImage, ogImageAlt } from '../data/media';
+
+interface Props {
+  title: string;
+  description: string;
+  seoTitle?: string;
+  noindex?: boolean;
+  institution?: InstitutionId;
+  crumbs?: { label: string; href?: string }[];
+  eligibilityHref?: string;
+  jsonLd?: Record<string, unknown>;
+  overlayHeader?: boolean;
+  crumbsInHero?: boolean;
+}
+
+const {
+  title,
+  description,
+  seoTitle,
+  noindex = false,
+  institution = 'school',
+  crumbs,
+  eligibilityHref,
+  jsonLd,
+  overlayHeader = false,
+  crumbsInHero = false,
+} = Astro.props;
+
+const fullTitle = seoTitle ?? (title === site.name ? `${site.name} — Attur, Salem` : `${title} | ${site.name}`);
+const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#123123" />
+    <link rel="icon" href="/images/logos/school-200.webp" type="image/webp" />
+    <link rel="apple-touch-icon" href="/images/logos/school-200.webp" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:image" content={new URL(ogImage, Astro.site ?? site.url).href} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body data-institution={institution}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header overlay={overlayHeader} />
+    {crumbs && !crumbsInHero && <Breadcrumbs items={crumbs} strip />}
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <BottomBar eligibilityHref={eligibilityHref} admissionsHref="/admissions/" />
+    <script>
+      const io = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add('is-in');
+              io.unobserve(e.target);
+            }
+          }),
+        { rootMargin: '0px 0px -4% 0px' },
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

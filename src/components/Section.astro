@@ -1,0 +1,28 @@
+---
+import { accent } from '../lib/accent';
+interface Props {
+  title?: string;
+  /** Heading for screen readers only, so cards straight under the h1 keep the levels in order. */
+  srTitle?: string;
+  intro?: string;
+  variant?: 'default' | 'alt' | 'navy';
+  tight?: boolean;
+  id?: string;
+}
+const { title, srTitle, intro, variant = 'default', tight = false, id } = Astro.props;
+---
+
+<section id={id} class:list={['section', { 'section--alt': variant === 'alt', 'section--navy': variant === 'navy', 'section--tight': tight }]}>
+  <div class="container">
+    {
+      (title || intro) && (
+        <div class="section-head reveal">
+          {title && <h2 set:html={accent(title)} />}
+          {intro && <p>{intro}</p>}
+        </div>
+      )
+    }
+    {!title && srTitle && <h2 class="sr-only">{srTitle}</h2>}
+    <slot />
+  </div>
+</section>

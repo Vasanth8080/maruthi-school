@@ -1,0 +1,34 @@
+---
+/**
+ * A photo with rounded corners. Pass one from samplePhotos.ts and it carries
+ * a "Sample photo" label, so nobody takes it for a Maruthi picture.
+ */
+import SampleTag from './SampleTag.astro';
+interface Props {
+  photo: { src: string; alt: string; srcset?: string };
+  ratio?: string;
+  /** CSS object-position, for photos cropped tightly. */
+  pos?: string;
+  sizes?: string;
+}
+const { photo, ratio = '4 / 3', pos = '50% 50%', sizes = '(min-width: 900px) 45vw, 100vw' } = Astro.props;
+const sample = Boolean(photo.srcset);
+---
+
+<div class="fp">
+  <img src={photo.src} srcset={photo.srcset} sizes={sample ? sizes : undefined} alt={photo.alt} loading="lazy" decoding="async" style={`aspect-ratio:${ratio};object-position:${pos}`} />
+  {sample && <SampleTag />}
+</div>
+
+<style>
+  .fp {
+    position: relative;
+  }
+  .fp img {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+    border-radius: var(--r);
+    background: var(--paper-2);
+  }
+</style>

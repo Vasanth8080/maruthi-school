@@ -1,0 +1,166 @@
+---
+import Logo from './Logo.astro';
+import { footerColumns, groupSite, site, whatsappUrl } from '../data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer on-dark">
+  <div class="container">
+    <div class="cols">
+      <div class="brand">
+        <Logo inverse />
+        <p>{site.descriptor}</p>
+        <p class="group-note">
+          Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}, est. {groupSite.trustEst}).
+        </p>
+        <ul class="social" aria-label="Social media">
+          {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
+        </ul>
+      </div>
+      {
+        footerColumns.map((col) => (
+          <div>
+            <p class="col-head">{col.heading}</p>
+            <ul>
+              {col.links.map((l) => (
+                <li>
+                  <a href={l.href} {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>{l.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="contact">
+      <address>
+        {site.address.lines.join(', ')}
+        <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
+      </address>
+      <p>
+        <a href={`tel:${site.primaryPhone.tel}`}>School Office: {site.primaryPhone.display}</a>
+        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+
+    <div class="legal">
+      <p>© {year} {site.name}</p>
+      <ul>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/mandatory-disclosure/">Mandatory Disclosures</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-ink);
+    color: var(--lc-text);
+    padding-block: 4rem 2rem;
+    font-size: var(--fs-sm);
+  }
+  .cols {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+  .brand {
+    grid-column: 1 / -1;
+    max-width: 26rem;
+  }
+  .brand p {
+    margin-top: 1rem;
+    color: var(--lc-muted);
+  }
+  .group-note {
+    font-size: var(--fs-xs);
+    color: var(--lc-muted);
+  }
+  .group-note a {
+    color: var(--c-school-on-dark);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  @media (min-width: 900px) {
+    .cols {
+      grid-template-columns: 2fr repeat(4, 1fr);
+    }
+    .brand {
+      grid-column: auto;
+    }
+  }
+  .social {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .col-head {
+    font: 650 var(--fs-sm)/1.2 var(--f-sans);
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.55rem;
+  }
+  a {
+    color: var(--lc-text);
+    text-decoration: none;
+  }
+  a:hover {
+    color: #fff;
+    text-decoration: underline;
+  }
+  .contact {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+  .contact a {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  address {
+    font-style: normal;
+  }
+  address a {
+    margin-left: 0.5rem;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .contact p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+  }
+  .legal {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--lc-muted);
+    font-size: var(--fs-xs);
+  }
+  .legal p {
+    margin: 0;
+  }
+  .legal ul {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .legal a {
+    color: var(--lc-muted);
+  }
+</style>

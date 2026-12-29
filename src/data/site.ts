@@ -1,0 +1,184 @@
+/**
+ * School-level identity, contact and navigation for Maruthi Matriculation Higher Secondary School.
+ */
+import type { InstitutionId } from './types';
+
+type PhoneContact = { display: string; tel: string; whatsapp: string };
+const commonContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919751133133' };
+
+export const contacts = {
+  general: commonContact,
+  admissions: {
+    school: { ...commonContact },
+    polytechnic: { ...commonContact },
+    'college-of-education': { ...commonContact },
+    'hotel-management': { ...commonContact },
+  } satisfies Record<InstitutionId, PhoneContact>,
+  management: { display: '+91 XXXXX XXXXX', tel: '' },
+};
+
+export const admissionContact = (institution?: InstitutionId): PhoneContact =>
+  institution ? contacts.admissions[institution] : contacts.general;
+
+export const institutionFromPath = (_path: string): InstitutionId | undefined => 'school';
+export const enquiryInstitution = (_path: string): InstitutionId | undefined => 'school';
+export const contextualContact = (_path: string): PhoneContact => contacts.admissions.school;
+export const admissionEnquiryHref = (_path: string): string => '/admissions/#enquire';
+
+export const groupSite = {
+  name: 'Maruthi Institutions',
+  url: 'https://maruthiinstitutions.org',
+  trustName: 'Maruthi Educational Trust',
+  trustEst: '1996',
+};
+
+export const site = {
+  name: 'Maruthi Matriculation Higher Secondary School',
+  shortName: 'Maruthi School',
+  descriptor:
+    'Matriculation education from Pre-KG to Class 12 near Attur, Salem — with curriculum-integrated STEM, small classes and personal attention.',
+  url: 'https://maruthischool.org',
+  address: {
+    lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636 121'],
+    geo: { lat: 11.5853293, lng: 78.7198755 },
+    placeId: 'ChIJ8VIb9-h3qzsRd3va8maATks',
+    mapsUrl:
+      'https://www.google.com/maps/search/?api=1&query=Maruthi%20Group%20of%20Institutions&query_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
+    directionsUrl:
+      'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
+    mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
+  },
+  phones: [
+    { label: 'School Office & Admissions', display: contacts.general.display, tel: contacts.general.tel },
+  ],
+  primaryPhone: contacts.general,
+  whatsapp: contacts.general.whatsapp,
+  email: 'maruthigroupofinstitution@gmail.com',
+  officeHours: 'Please contact the school office to confirm opening hours and arrange a visit.',
+  social: [
+    { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
+    { label: 'Instagram', href: 'https://www.instagram.com/maruthiinstitutions/' },
+    { label: 'YouTube', href: 'https://www.youtube.com/@maruthigroupofinstitutions/' },
+  ],
+} as const;
+
+export const whatsappUrl = (
+  text = 'Hello, I have an enquiry about Maruthi Matriculation Higher Secondary School.',
+  institution?: InstitutionId,
+) => `https://wa.me/${admissionContact(institution ?? 'school').whatsapp}?text=${encodeURIComponent(text)}`;
+
+export interface NavLink {
+  label: string;
+  href: string;
+  note?: string;
+}
+export interface NavGroup {
+  heading?: string;
+  links: NavLink[];
+}
+export interface NavItem {
+  label: string;
+  href: string;
+  groups?: NavGroup[];
+}
+
+export const primaryNav: NavItem[] = [
+  { label: 'Home', href: '/' },
+  {
+    label: 'About',
+    href: '/about/',
+    groups: [
+      {
+        links: [
+          { label: 'Why Maruthi School', href: '/about/' },
+          { label: 'For Parents', href: '/parents/' },
+          { label: 'Beyond Marks', href: '/student-development/' },
+          { label: 'Activities & Sports', href: '/activities-sports/' },
+          { label: 'Student Support', href: '/student-support/' },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Academics',
+    href: '/academics/',
+    groups: [
+      {
+        heading: 'Curriculum & Approach',
+        links: [
+          { label: 'The Maruthi Learning Experience', href: '/academics/' },
+          { label: 'STEM Lab & Practical Learning', href: '/facilities/#stem-lab' },
+        ],
+      },
+      {
+        heading: 'Learning Stages',
+        links: [
+          { label: 'Kindergarten (Pre-KG, LKG, UKG)', href: '/kindergarten/' },
+          { label: 'Primary (Classes 1–5)', href: '/primary/' },
+          { label: 'Middle & Secondary (Classes 6–10)', href: '/middle-secondary/' },
+          { label: 'Higher Secondary (Classes 11–12)', href: '/higher-secondary/' },
+        ],
+      },
+    ],
+  },
+  { label: 'Admissions', href: '/admissions/' },
+  {
+    label: 'Campus',
+    href: '/facilities/',
+    groups: [
+      {
+        links: [
+          { label: 'Facilities & STEM Lab', href: '/facilities/' },
+          { label: 'School Transport', href: '/transport/' },
+        ],
+      },
+    ],
+  },
+  { label: 'Mandatory Disclosures', href: '/mandatory-disclosure/' },
+  { label: 'Contact', href: '/contact/' },
+];
+
+export const mobilePriority = ['Home', 'Academics', 'Admissions', 'Mandatory Disclosures'];
+export const mobileSecondary = ['About', 'Campus', 'Contact'];
+
+export const footerColumns: { heading: string; links: NavLink[]; soon?: string[] }[] = [
+  {
+    heading: 'Stages',
+    links: [
+      { label: 'Kindergarten (Pre-KG–UKG)', href: '/kindergarten/' },
+      { label: 'Primary (Classes 1–5)', href: '/primary/' },
+      { label: 'Middle & Secondary (6–10)', href: '/middle-secondary/' },
+      { label: 'Higher Secondary (11–12)', href: '/higher-secondary/' },
+    ],
+  },
+  {
+    heading: 'School Life',
+    links: [
+      { label: 'Academics & STEM', href: '/academics/' },
+      { label: 'Why Maruthi', href: '/about/' },
+      { label: 'Beyond Marks', href: '/student-development/' },
+      { label: 'Activities & Sports', href: '/activities-sports/' },
+      { label: 'For Parents', href: '/parents/' },
+      { label: 'Student Support', href: '/student-support/' },
+    ],
+  },
+  {
+    heading: 'Admissions & Campus',
+    links: [
+      { label: 'Admissions', href: '/admissions/' },
+      { label: 'Facilities & Hostel', href: '/facilities/' },
+      { label: 'School Transport', href: '/transport/' },
+      { label: 'Mandatory Disclosures', href: '/mandatory-disclosure/' },
+      { label: 'Contact & Directions', href: '/contact/' },
+    ],
+  },
+  {
+    heading: 'Maruthi Group',
+    links: [
+      { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/' },
+      { label: 'Polytechnic College', href: 'https://maruthiinstitutions.org/polytechnic/' },
+      { label: 'College of Education', href: 'https://maruthicollegeedu.org/' },
+      { label: 'Hotel Management', href: 'https://maruthiinstitutions.org/hotel-management/' },
+    ],
+  },
+];
