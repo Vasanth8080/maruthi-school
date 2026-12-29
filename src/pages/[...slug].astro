@@ -1,0 +1,25 @@
+---
+/**
+ * Every content page in src/data/pages/school.ts is built here from its
+ * blocks (About, the four learning stages, Academics, Facilities, Parents,
+ * Student Support, Transport and the rest). Pages with a file of their own
+ * (home, admissions, contact, mandatory disclosure) are not in that list.
+ */
+import type { GetStaticPaths } from 'astro';
+import ContentPage from '../components/ContentPage.astro';
+import { schoolPages } from '../data/pages/school';
+import type { PageContent } from '../data/pages/types';
+
+export const getStaticPaths = (() =>
+  Object.values(schoolPages).map((page) => ({
+    params: { slug: page.path.replace(/^\/|\/$/g, '') },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+interface Props {
+  page: PageContent;
+}
+const { page } = Astro.props;
+---
+
+<ContentPage page={page} />

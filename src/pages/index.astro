@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstHero from '../components/InstHero.astro';
+import Section from '../components/Section.astro';
+import Faq from '../components/Faq.astro';
+import FramedPhoto from '../components/FramedPhoto.astro';
+import NavyPoints from '../components/NavyPoints.astro';
+import VisitBand from '../components/VisitBand.astro';
+import PeopleBlock from '../components/PeopleBlock.astro';
+import AdmissionBanner from '../components/AdmissionBanner.astro';
+import { schoolFaqs, schoolHistory, schoolStatusFacts } from '../data/schoolStatus';
+import { faqJsonLd, schoolMarketingFaqs } from '../data/collegeFaqs';
+import { v, isPending, showPending } from '../lib/verify';
+import { institutionById } from '../data/institutions';
+import { schoolStages } from '../data/programmes';
+import { photos } from '../data/media';
+import { samplePhotos } from '../data/samplePhotos';
+import { whyMaruthi } from '../data/whyMaruthi';
+import { site, whatsappUrl } from '../data/site';
+import { getCurrentPeople } from '../content/repository';
+const inst = institutionById('school');
+const hasHead = getCurrentPeople({ institution: 'school', roles: ['Principal', 'Correspondent'] }).length > 0;
+
+const questions = [...schoolMarketingFaqs, ...schoolFaqs];
+const faqs = questions
+  .map((f) => ({ q: f.q, a: v(f.a), pending: isPending(f.a) }))
+  .filter((f): f is { q: string; a: string; pending: boolean } => Boolean(f.a));
+// Structured data only ever carries VERIFIED answers.
+const jsonLd = faqJsonLd(questions);
+const why = whyMaruthi.school;
+const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with my child. When can we come?', 'school');
+const kgUrl = whatsappUrl('Hello, I would like to know about Pre-KG / LKG admission at Maruthi School. My child’s age in years and months is ___; the class we are considering is ___.', 'school');
+const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)? My child will be in class ___.');
+// Written in Tamil for Tamil-reading parents, not translated. To be read once by a Tamil speaker at the school.
+// What a day includes. No clock times until the school office sends them (needs: school-timings).
+const day = [
+  { photo: photos.schoolReading, pos: '50% 35%', title: 'Read and express', text: 'Read with understanding, talk about a story and share an idea.' },
+  { photo: samplePhotos.writing, pos: '50% 50%', title: 'Practise and improve', text: 'Build clear handwriting, number skills and the habit of checking your own work.' },
+  { photo: samplePhotos.play, pos: '50% 60%', title: 'Explore and collaborate', text: 'Play, creative activities and working with friends build confidence and social skills.' },
+  { photo: photos.buses, pos: '50% 60%', title: 'The bus home', text: 'Maruthi’s own buses to the towns and villages around.' },
+];
+const beyond = [
+  { title: 'Speaking up', text: 'Reciting, answering in class, taking part in programmes.' },
+  { title: 'Finishing work on time', text: 'Punctual, neat, and careful with their own things.' },
+  { title: 'Making things', text: 'Drawing, craft, music and activities.' },
+  { title: 'Respect and kindness', text: 'Honest with elders, teachers and friends.' },
+];
+import InstitutionNews from '../components/InstitutionNews.astro';
+---
+
+<BaseLayout title={site.name} seoTitle="Maruthi Matriculation Higher Secondary School, Attur | Pre-KG to Class 12" description="Maruthi Matriculation Higher Secondary School near Attur: curriculum-integrated STEM lab, modern learning through academic partnership, personal attention and Pre-KG to Class 12." institution="school" jsonLd={jsonLd}>
+  <InstHero
+    crumbs={[]}
+    logo={inst.logo}
+    logoAlt={`${inst.officialName} logo`}
+    kicker={inst.officialName}
+    title="A school where every child is *known by name*"
+    lede="Strong academics, personal attention and learning by doing — with STEM integrated into the curriculum. Matriculation education from Pre-KG to Class 12, close to home."
+    primary={{ label: 'Admission Enquiry', href: `${inst.admissionsUrl}#enquire` }}
+    secondary={{ label: 'Plan a visit on WhatsApp', href: visitUrl }}
+    image={photos.schoolStudentsHero.src}
+    imageAlt={photos.schoolStudentsHero.alt}
+    imagePos="30% 0%"
+    imagePosNarrow="6% 0%"
+    facts={schoolStatusFacts}
+  />
+
+  <AdmissionBanner institution="school" />
+
+  <Section id="stages" variant="alt" title="Choose your child’s learning stage">
+    <ol class="step-cards">
+      {schoolStages.map((s) => (
+        <li class="card card--link">
+          <h3><a class="stretched" href={s.url}>{s.title}</a></h3>
+          <p>{s.descriptor}</p>
+          <p class="leads">{s.leadsTo}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="more"><a class="link-arrow" href="/transport/">Ask about school transport</a> · <a href="/admissions/">Admissions and entry classes</a> · <a href="/parents/">Working with parents</a></p>
+  </Section>
+
+  <Section id="stem" title="STEM experiments as part of regular lessons" intro="Maruthi invested early in STEM education and made its dedicated lab part of the curriculum. Children have the opportunity to explore concepts in science and mathematics, test ideas and discover how technology solves problems.">
+    <ol class="steps">
+      <li><strong>Ask why</strong><span>A familiar question becomes a starting point for understanding a scientific or mathematical concept.</span></li>
+      <li><strong>Try, measure and improve</strong><span>Practical exploration helps children observe results, learn from mistakes and think of a better way.</span></li>
+      <li><strong>Share what you discovered</strong><span>Explaining the result in their own words connects understanding, communication and confidence.</span></li>
+    </ol>
+    <p><a class="link-arrow" href="/facilities/#stem-lab">Explore our curriculum-integrated STEM lab</a></p>
+  </Section>
+
+  <Section id="learning-approach" variant="alt" title="The Maruthi learning experience" intro="A strong school education is measured not only by what children remember, but by what they understand, express and apply. Our approach brings useful skills into regular lessons while keeping academic foundations strong.">
+    <div class="grid grid-3">
+      <article class="card"><h3>Understand mathematics</h3><p>Move from everyday objects and pictures to calculations and reasoning. Children learn why an answer makes sense, not only how to get it.</p></article>
+      <article class="card"><h3>Communicate confidently</h3><p>Listening, speaking, reading and writing support one another. A child can gradually learn to express an idea clearly instead of only repeating a learnt answer.</p></article>
+      <article class="card"><h3>Apply learning in life</h3><p>Explore practical problems, technology, teamwork and Indian values. Knowledge becomes more useful when children connect it to the world around them.</p></article>
+    </div>
+    <p class="sb-where">The full KG–Class 12 academic enrichment programme is supported by our partnership with i-Matriq, from Discover Learning.</p>
+    <p><a class="link-arrow" href="/academics/">See how learning progresses</a></p>
+  </Section>
+
+  <Section id="why">
+    <div class="split split--mid">
+      <FramedPhoto photo={samplePhotos.teacherWithChild} />
+      <div>
+        <h2>Good teaching makes learning visible</h2>
+        <p>A teacher who knows the child can notice when a concept is unclear, encourage a question and offer useful feedback. With about 30 children in a class and ongoing teacher development, our focus is on participation, clear explanations and steady progress.</p>
+        <ul class="line-list">
+          {why.points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        </ul>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="kindergarten" variant="alt">
+    <div class="split split--mid split--flip">
+      <div>
+        <h2>Pre-KG and LKG: curiosity starts early</h2>
+        <p>A child can learn to count while sorting objects, retell a story in their own words or discover a pattern through play. Activity-based learning develops early language, number sense, coordination and confidence.</p>
+        <p>Tell us your child’s age in years and months and the class you are considering. The office can guide you on current age requirements.</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener">Ask about Pre-KG or LKG</a>
+        </div>
+        <p><a class="link-arrow" href="/kindergarten/">What children learn in kindergarten</a></p>
+      </div>
+      <FramedPhoto photo={samplePhotos.kgColouring} ratio="4 / 5" pos="50% 100%" />
+    </div>
+  </Section>
+
+  <Section id="day" title="Learning in everyday school life">
+    <ul class="photo-cards">
+      {day.map((d) => (
+        <li>
+          <FramedPhoto photo={d.photo} pos={d.pos} sizes="(min-width: 900px) 24vw, 50vw" />
+          <h3>{d.title}</h3>
+          <p>{d.text}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+
+
+  <Section title="How we prepare children for class and public examinations" intro="During each school stage, build on strong fundamentals and prepare for the next step.">
+    <div class="grid grid-3">
+      <article class="card"><h3>Build strong fundamentals</h3><p>Conceptual learning, accurate written work and regular practice help children use knowledge rather than simply recall it.</p><p><a class="link-arrow" href="/primary/">Primary learning</a></p></article>
+      <article class="card"><h3>Develop independent study habits</h3><p>Learn to review a topic, identify what is unclear and practise purposefully. Build confidence by improving over time.</p><p><a class="link-arrow" href="/middle-secondary/">Middle and secondary school</a></p></article>
+      <article class="card"><h3>Prepare for the next choice</h3><p>Class 10 is an important milestone, not the end of the journey. Explore higher secondary subject groups and options for further education.</p><p><a class="link-arrow" href="/higher-secondary/">Higher secondary</a> · <a href="https://maruthiinstitutions.org/polytechnic/why-diploma/" target="_blank" rel="noopener">Diploma pathway</a></p></article>
+    </div>
+  </Section>
+
+  <NavyPoints
+    id="beyond-h"
+    title="Skills and habits beyond the classroom"
+    link={{ label: 'How we work on this', href: '/student-development/' }}
+    points={beyond}
+  />
+
+  <Section>
+    <div class="split split--mid">
+      <FramedPhoto photo={photos.parentsMeeting} />
+      <div>
+        <h2>You are part of your child’s learning</h2>
+        <p>Ask your child to explain a new idea, tell you what they explored or show you work they are proud of. Regular assessment and conversations with teachers give families a clearer sense of understanding, confidence and areas for improvement.</p><p>When school and home work together, encouragement becomes a daily habit.</p>
+        <p><a class="link-arrow" href="/parents/">How we work with parents</a></p>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="bus" variant="alt">
+    <div class="split split--mid split--flip">
+      <div>
+        <h2>Is there a school bus near you?</h2>
+        <p>Maruthi runs its own buses. Tell us your area and your child’s class to ask about current routes.</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={busUrl} target="_blank" rel="noopener">Ask whether a bus serves your area</a>
+          <a class="btn btn--secondary" href={site.address.directionsUrl} target="_blank" rel="noopener">Directions to the school</a>
+        </div>
+        <p class="sb-where">The school is on the Maruthi campus on NH 79 at Manivizhundhan South, near Thalaivasal and Attur. {schoolHistory}</p>
+      </div>
+      <FramedPhoto photo={photos.campusAerialBuses} />
+    </div>
+  </Section>
+
+  {hasHead && (
+    <Section tight>
+      <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
+    </Section>
+  )}
+
+  <Section id="faq" title="Questions parents ask">
+    <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
+  </Section>
+
+  <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
+
+  <VisitBand
+    title="Come and see the school with your child."
+    text={`Meet the teachers, explore the STEM lab and see the classrooms. ${site.officeHours}`}
+    enquireHref={`${inst.admissionsUrl}#enquire`}
+    visitHref={visitUrl}
+    photo={photos.schoolStudentCorridor}
+  />
+</BaseLayout>
+
+<style>
+  .sb-where {
+    margin-top: 1.5rem;
+    color: var(--ink-2);
+  }
+</style>
