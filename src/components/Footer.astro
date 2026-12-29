@@ -5,6 +5,7 @@ const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer on-dark">
+  <p class="motto" lang="en"><span>Empathy</span><span>Emulate</span><span>Excel</span></p>
   <div class="container">
     <div class="cols">
       <div class="brand">
@@ -56,10 +57,33 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* The crest's motto ribbon, run across the top of the footer. */
+  .motto {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.25rem clamp(1.25rem, 4vw, 3.5rem);
+    margin: 0 0 3.5rem;
+    padding: 0.9rem var(--gutter);
+    background: var(--ribbon);
+    color: #fff;
+    font: 800 clamp(1.15rem, 0.9rem + 1.2vw, 1.75rem) / 1.1 var(--f-display);
+    letter-spacing: 0.01em;
+  }
+  .motto span + span::before {
+    content: '';
+    display: inline-block;
+    width: 0.45em;
+    height: 0.45em;
+    margin-right: clamp(1.25rem, 4vw, 3.5rem);
+    vertical-align: 0.15em;
+    background: var(--step);
+    transform: rotate(45deg);
+  }
   .site-footer {
-    background: var(--navy-ink);
+    background: var(--crest-deep);
     color: var(--lc-text);
-    padding-block: 4rem 2rem;
+    padding-block: 0 2rem;
     font-size: var(--fs-sm);
   }
   .cols {

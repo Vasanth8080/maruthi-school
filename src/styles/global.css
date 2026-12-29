@@ -1,55 +1,68 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/baloo-thambi-2';
+@import '@fontsource/mukta-malar/400.css';
+@import '@fontsource/mukta-malar/500.css';
+@import '@fontsource/mukta-malar/600.css';
+@import '@fontsource/mukta-malar/700.css';
 
+/*
+ * Maruthi School design system, taken from the school crest:
+ * crest blue (the shield), ribbon red (the motto band) and step amber
+ * (the staircase the child climbs "for better tomorrow"), on chalk white.
+ * Type: Baloo Thambi 2 for headings and Mukta Malar for text, both by Ek Type,
+ * both with Tamil letters, so Tamil lines can share the same voice later.
+ */
 :root {
   /* Palette */
-  --ink: #16241d;
-  --ink-2: #3b4a42;
-  --ink-3: #5a675f; /* ≥5:1 on paper, paper-2 and white (WCAG AA) */
-  --paper: #f6f5f0;
-  --paper-2: #ebe8dd;
+  --ink: #111a33;
+  --ink-2: #3a4566;
+  --ink-3: #4f5a7a; /* 6:1 on chalk */
+  --paper: #f5f7fc; /* chalk white */
+  --paper-2: #e8ecf7;
   --surface: #ffffff;
-  --line: #e0ddd2;
-  --line-2: #cbc7b8;
-  --line-input: #7d8797;
+  --line: #d9dfee;
+  --line-2: #bfc8df;
+  --line-input: #6f7a99;
   --focus: var(--lc-ink);
 
-  /* The one navy and the one gold. --lc-* are the values; these are the everyday names. */
-  --navy: var(--lc-ink);
-  --navy-2: var(--lc-ink-2);
-  --navy-ink: var(--lc-ink-3);
-  --marigold: var(--lc-gold);
-  --marigold-hover: #f7be6e;
+  /* Crest colours */
+  --crest: #18307a;
+  --crest-2: #223e96;
+  --crest-deep: #0f1f52;
+  --ribbon: #c2283a;
+  --ribbon-deep: #8f1726;
+  --step: #f2a93b;
+  --step-deep: #c97f12;
+  --step-tint: #fdf0da;
+
+  /* Older names that the components use, mapped onto the crest. */
+  --navy: var(--crest);
+  --navy-2: var(--crest-2);
+  --navy-ink: var(--crest-deep);
+  --marigold: var(--step);
+  --marigold-hover: #f6bb62;
   --error: #b3261e;
 
-  /* Institution colours: identity marks only, where all four appear together */
-  --c-school: #2a7052;
+  --c-school: var(--ribbon);
   --c-poly: #1f5ea8;
   --c-edu: #74418f;
   --c-hotel: #a64b26;
-  /* The logo's green: ticks, links and small accents on every page */
-  --accent: var(--brand-green-ink);
+  --accent: #1f43b0;
 
-  /* Frame system (Forest and marigold; the names say navy for history) */
-  --lc-ink: #1e4a36;
-  --lc-ink-2: #2a6047;
-  --lc-ink-3: #123123;
-  --lc-gold: #f2a341;
-  --lc-text: #e2efe6;
-  --lc-text-2: #c8dccf;
-  --lc-muted: #b8d2c2;
-  /* The same frame, shade and gold as plain RGB numbers, for see-through layers. */
-  --frame-rgb: 30 74 54;
-  --shade-rgb: 18 49 35;
-  --gold-rgb: 242 163 65;
-  /* Brand green from the Maruthi logo (the open book) and the old site.
-     Logo #00b050 for marks and fills; -ink for text on light; -on-dark for text on navy. */
-  --brand-green: #2fa866;
-  --brand-green-ink: #1b6e42;
-  --brand-green-on-dark: #f5c784;
-  --brand-green-tint: #e4f1e8;
-  /* Institution accents that read on navy */
-  --c-school-on-dark: #8fd9b0;
+  --lc-ink: var(--crest);
+  --lc-ink-2: var(--crest-2);
+  --lc-ink-3: var(--crest-deep);
+  --lc-gold: var(--step);
+  --lc-text: #e6ebfa;
+  --lc-text-2: #cbd4f0;
+  --lc-muted: #b7c3ea;
+  --frame-rgb: 24 48 122;
+  --shade-rgb: 15 31 82;
+  --gold-rgb: 242 169 59;
+  --brand-green: var(--step);
+  --brand-green-ink: var(--accent);
+  --brand-green-on-dark: var(--step);
+  --brand-green-tint: #e3e9fa;
+  --c-school-on-dark: #ffb3bc;
   --c-poly-on-dark: #9cc3f2;
   --c-edu-on-dark: #d2b2e6;
   --c-hotel-on-dark: #f2ad8a;
@@ -58,155 +71,27 @@
   --pending-ink: #7a5300;
 
   /* Type */
-  --f-sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --f-serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
-  --fs-xs: 0.8125rem;
-  --fs-sm: 0.9375rem;
-  --fs-base: 1.0625rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: clamp(1.5rem, 1.2rem + 1vw, 1.875rem);
-  --fs-2xl: clamp(1.875rem, 1.4rem + 2vw, 2.625rem);
-  --fs-3xl: clamp(2.25rem, 1.5rem + 3.4vw, 3.75rem);
+  --f-display: 'Baloo Thambi 2 Variable', 'Mukta Malar', system-ui, sans-serif;
+  --f-sans: 'Mukta Malar', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-serif: var(--f-display);
+  --fs-xs: 0.875rem;
+  --fs-sm: 1rem;
+  --fs-base: 1.125rem;
+  --fs-lg: 1.3125rem;
+  --fs-xl: clamp(1.625rem, 1.3rem + 1.1vw, 2rem);
+  --fs-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --fs-3xl: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
+  --fs-4xl: clamp(3rem, 1.2rem + 7.5vw, 7rem);
 
-  /* Space & shape */
-  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
-  --max: 76rem;
-  --r-sm: 6px;
-  --r: 12px;
-  --r-lg: 20px;
-  --shadow: 0 1px 2px rgba(22, 36, 29, 0.06), 0 8px 24px -12px rgba(22, 36, 29, 0.18);
+  /* Space & shape: soft corners and a tread under each button, like a step */
+  --gutter: clamp(1.125rem, 0.5rem + 2.5vw, 2.75rem);
+  --max: 78rem;
+  --r-sm: 8px;
+  --r: 16px;
+  --r-lg: 28px;
+  --shadow: 0 1px 0 rgba(15, 31, 82, 0.06), 0 14px 28px -18px rgba(15, 31, 82, 0.35);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --header-h: 72px;
-}
-
-/* PREVIEW ONLY: trial palettes beside the default Forest and marigold (chosen by
-   Vasanth, 29 Dec 2026). The switcher (PaletteSwitcher.astro) sets data-palette on
-   <html>; with no attribute the site is Forest and marigold. Remove these blocks and
-   the switcher once the team is done comparing. */
-html[data-palette="navy"] {
-  /* The earlier navy and gold, kept as a trial palette. */
-  --lc-ink: #1d2266;
-  --lc-ink-2: #2a2f86;
-  --lc-ink-3: #12164a;
-  --lc-gold: #f4b740;
-  --marigold-hover: #ffd36b;
-  --lc-text: #dfe2f8;
-  --lc-text-2: #c9cdee;
-  --lc-muted: #b9bde2;
-  --brand-green: #00b050;
-  --brand-green-ink: #007a3d;
-  --brand-green-on-dark: #3fd283;
-  --brand-green-tint: #e3f6ea;
-  --paper: #f5f6fb;
-  --paper-2: #e9ebf5;
-  --line: #dcdfec;
-  --line-2: #c5cadd;
-  --ink: #16202e;
-  --ink-2: #3d4a5c;
-  --ink-3: #5a6679;
-  --frame-rgb: 29 34 102;
-  --shade-rgb: 14 17 60;
-  --gold-rgb: 244 183 64;
-}
-html[data-palette="matcha"] {
-  --lc-ink: #2f4a3a;
-  --lc-ink-2: #426652;
-  --lc-ink-3: #1f3328;
-  --lc-gold: #f2ac85;
-  --marigold-hover: #f6c1a2;
-  --lc-text: #eef3ec;
-  --lc-text-2: #d7e3d5;
-  --lc-muted: #d0ddcf;
-  --brand-green: #6a9a78;
-  --brand-green-ink: #3d6b4f;
-  --brand-green-on-dark: #cfe6c9;
-  --brand-green-tint: #e6efe4;
-  --paper: #f4f1ea;
-  --paper-2: #e9e4d8;
-  --line: #ddd7c9;
-  --line-2: #c8c1b0;
-  --ink: #1d2721;
-  --ink-2: #3f4a43;
-  --ink-3: #5b645e;
-  --frame-rgb: 47 74 58;
-  --shade-rgb: 31 51 40;
-  --gold-rgb: 242 172 133;
-}
-html[data-palette="lagoon"] {
-  --lc-ink: #123f4c;
-  --lc-ink-2: #1b5566;
-  --lc-ink-3: #0b2a33;
-  --lc-gold: #c8d84a;
-  --marigold-hover: #dbe87a;
-  --lc-text: #dcecef;
-  --lc-text-2: #c2dade;
-  --lc-muted: #a9c9cf;
-  --brand-green: #1fa58f;
-  --brand-green-ink: #0b6e7a;
-  --brand-green-on-dark: #7ed6c4;
-  --brand-green-tint: #e0f1ef;
-  --paper: #f3f7f7;
-  --paper-2: #e3eeee;
-  --line: #d6e3e3;
-  --line-2: #bccfd0;
-  --ink: #13242a;
-  --ink-2: #384a4f;
-  --ink-3: #55676c;
-  --frame-rgb: 18 63 76;
-  --shade-rgb: 11 42 51;
-  --gold-rgb: 200 216 74;
-}
-/* From Coolors' trending list (Dec 27): "Olive Garden Feast" (#283618, #606c38, #fefae0, #dda15e).
-   Ochre lifted to #e6ad68 and the cream toned down so every text pair is at least 4.5:1. */
-html[data-palette="olive"] {
-  --lc-ink: #283618;
-  --lc-ink-2: #3d4d24;
-  --lc-ink-3: #18210e;
-  --lc-gold: #e6ad68;
-  --marigold-hover: #eec28d;
-  --lc-text: #e5e9c8;
-  --lc-text-2: #d3d8b2;
-  --lc-muted: #c2c8a0;
-  --brand-green: #606c38;
-  --brand-green-ink: #4f5a2a;
-  --brand-green-on-dark: #c9d48f;
-  --brand-green-tint: #eef0d8;
-  --paper: #fbf8ea;
-  --paper-2: #f1ecd4;
-  --line: #e4dfc8;
-  --line-2: #cfc8ab;
-  --ink: #22281a;
-  --ink-2: #3e4630;
-  --ink-3: #5a604a;
-  --frame-rgb: 40 54 24;
-  --shade-rgb: 24 33 14;
-  --gold-rgb: 230 173 104;
-}
-/* From Coolors' trending list (Dec 27): "Neutral Harmony Bliss" (#3d405b, #81b29a, #f2cc8f, #f4f1de).
-   Its terracotta (#e07a5f) is only 3.4:1 on the slate, so it is left out of text and buttons. */
-html[data-palette="slate"] {
-  --lc-ink: #3d405b;
-  --lc-ink-2: #4c5070;
-  --lc-ink-3: #2a2c40;
-  --lc-gold: #f2cc8f;
-  --marigold-hover: #f7dcae;
-  --lc-text: #e8e9f2;
-  --lc-text-2: #d0d2e2;
-  --lc-muted: #c8cbdc;
-  --brand-green: #81b29a;
-  --brand-green-ink: #2f6b50;
-  --brand-green-on-dark: #a9d3bd;
-  --brand-green-tint: #e5f0ea;
-  --paper: #f7f5ea;
-  --paper-2: #ece8d6;
-  --line: #dedac6;
-  --line-2: #c9c3ab;
-  --ink: #1f2130;
-  --ink-2: #41435a;
-  --ink-3: #5d6075;
-  --frame-rgb: 61 64 91;
-  --shade-rgb: 42 44 64;
-  --gold-rgb: 242 204 143;
+  --header-h: 76px;
 }
 
 *,
@@ -231,7 +116,7 @@ body {
   margin: 0;
   font-family: var(--f-sans);
   font-size: var(--fs-base);
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink);
   background: var(--paper);
   text-rendering: optimizeLegibility;
@@ -258,10 +143,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--f-serif);
-  font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.01em;
+  font-family: var(--f-display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
   margin: 0 0 0.5em;
   color: var(--navy-ink);
   text-wrap: balance;
@@ -274,9 +159,9 @@ h2 {
 }
 h3 {
   font-size: var(--fs-lg);
-  font-family: var(--f-sans);
   font-weight: 650;
-  letter-spacing: -0.005em;
+  line-height: 1.2;
+  letter-spacing: 0;
 }
 p {
   margin: 0 0 1em;
@@ -410,11 +295,12 @@ p {
   gap: 0.5rem;
   min-height: 48px;
   padding: 0.7rem 1.35rem;
-  border-radius: 999px;
-  border: 1.5px solid var(--_bd);
+  border-radius: 12px;
+  border: 2px solid var(--_bd);
   background: var(--_bg);
   color: var(--_fg);
-  font: 600 var(--fs-sm) / 1.2 var(--f-sans);
+  box-shadow: 0 4px 0 var(--_tread, var(--crest-deep));
+  font: 700 var(--fs-sm) / 1.2 var(--f-sans);
   text-decoration: none;
   cursor: pointer;
   transition:
@@ -428,12 +314,14 @@ p {
   color: var(--_fg);
 }
 .btn:active {
-  transform: scale(0.97);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--_tread, var(--crest-deep));
 }
 .btn--primary {
   --_bg: var(--marigold);
   --_bd: var(--marigold);
-  --_fg: var(--navy);
+  --_fg: var(--ink);
+  --_tread: var(--step-deep);
 }
 .btn--primary:hover {
   --_bg: var(--marigold-hover);
@@ -441,9 +329,10 @@ p {
   --_fg: var(--navy);
 }
 .btn--secondary {
-  --_bg: transparent;
+  --_bg: var(--surface);
   --_fg: var(--navy);
   --_bd: var(--line-2);
+  --_tread: var(--line-2);
 }
 .btn--secondary:hover {
   --_bg: var(--surface);
@@ -452,8 +341,10 @@ p {
 }
 .section--navy .btn--secondary,
 .on-dark .btn--secondary {
+  --_bg: transparent;
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.35);
+  --_bd: rgba(255, 255, 255, 0.5);
+  --_tread: rgba(0, 0, 0, 0.25);
 }
 .section--navy .btn--secondary:hover,
 .on-dark .btn--secondary:hover {
@@ -648,10 +539,9 @@ tr:last-child td {
 /* Accent word in a heading (marked *like this* in the page data, see lib/accent.ts):
    the Nature homepage's italic serif, in the palette's green on light and its gold on dark. */
 em.acc {
-  font-family: var(--f-serif);
-  font-style: italic;
+  font-style: normal;
   font-weight: inherit;
-  color: var(--brand-green-ink);
+  color: inherit;
 }
 .on-dark em.acc,
 .section--navy em.acc {

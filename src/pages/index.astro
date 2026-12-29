@@ -1,26 +1,25 @@
 ---
+/**
+ * School homepage. It reads as one climb, the staircase on the school crest:
+ * who we are, the four stages as steps from Pre-KG to Class 12, how children
+ * learn on the way, and the practical answers parents need (bus, questions, visit).
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import InstHero from '../components/InstHero.astro';
-import Section from '../components/Section.astro';
 import Faq from '../components/Faq.astro';
 import FramedPhoto from '../components/FramedPhoto.astro';
-import NavyPoints from '../components/NavyPoints.astro';
-import VisitBand from '../components/VisitBand.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
-import AdmissionBanner from '../components/AdmissionBanner.astro';
+import InstitutionNews from '../components/InstitutionNews.astro';
 import { schoolFaqs, schoolHistory, schoolStatusFacts } from '../data/schoolStatus';
 import { faqJsonLd, schoolMarketingFaqs } from '../data/collegeFaqs';
 import { v, isPending, showPending } from '../lib/verify';
-import { institutionById } from '../data/institutions';
 import { schoolStages } from '../data/programmes';
 import { photos } from '../data/media';
 import { samplePhotos } from '../data/samplePhotos';
 import { whyMaruthi } from '../data/whyMaruthi';
 import { site, whatsappUrl } from '../data/site';
 import { getCurrentPeople } from '../content/repository';
-const inst = institutionById('school');
-const hasHead = getCurrentPeople({ institution: 'school', roles: ['Principal', 'Correspondent'] }).length > 0;
 
+const hasHead = getCurrentPeople({ institution: 'school', roles: ['Principal', 'Correspondent'] }).length > 0;
 const questions = [...schoolMarketingFaqs, ...schoolFaqs];
 const faqs = questions
   .map((f) => ({ q: f.q, a: v(f.a), pending: isPending(f.a) }))
@@ -31,181 +30,646 @@ const why = whyMaruthi.school;
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with my child. When can we come?', 'school');
 const kgUrl = whatsappUrl('Hello, I would like to know about Pre-KG / LKG admission at Maruthi School. My child’s age in years and months is ___; the class we are considering is ___.', 'school');
 const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)? My child will be in class ___.');
-// Written in Tamil for Tamil-reading parents, not translated. To be read once by a Tamil speaker at the school.
-// What a day includes. No clock times until the school office sends them (needs: school-timings).
+
+// The four stages as the four steps of the crest's staircase.
+const classes = ['Pre-KG to UKG', 'Classes 1 to 5', 'Classes 6 to 10', 'Classes 11 and 12'];
+const steps = schoolStages.map((s, i) => ({ ...s, n: i + 1, name: s.title.replace(/\s*\(.*\)$/, ''), classes: classes[i] }));
+
+// What a school day holds. No clock times until the office sends them (needs: school-timings).
 const day = [
-  { photo: photos.schoolReading, pos: '50% 35%', title: 'Read and express', text: 'Read with understanding, talk about a story and share an idea.' },
-  { photo: samplePhotos.writing, pos: '50% 50%', title: 'Practise and improve', text: 'Build clear handwriting, number skills and the habit of checking your own work.' },
-  { photo: samplePhotos.play, pos: '50% 60%', title: 'Explore and collaborate', text: 'Play, creative activities and working with friends build confidence and social skills.' },
-  { photo: photos.buses, pos: '50% 60%', title: 'The bus home', text: 'Maruthi’s own buses to the towns and villages around.' },
+  { photo: photos.schoolReading, pos: '50% 35%', title: 'Read and talk', text: 'Read with understanding, talk about a story, share an idea in class.' },
+  { photo: samplePhotos.writing, pos: '50% 50%', title: 'Practise', text: 'Neat handwriting, number work and the habit of checking your own answers.' },
+  { photo: samplePhotos.play, pos: '50% 60%', title: 'Play together', text: 'Games, craft and time with friends build confidence and coordination.' },
+  { photo: photos.buses, pos: '50% 60%', title: 'The bus home', text: 'Maruthi’s own buses run to the towns and villages around Attur.' },
 ];
-const beyond = [
-  { title: 'Speaking up', text: 'Reciting, answering in class, taking part in programmes.' },
-  { title: 'Finishing work on time', text: 'Punctual, neat, and careful with their own things.' },
+const habits = [
+  { title: 'Speaking up', text: 'Reciting, answering in class and taking part in programmes.' },
+  { title: 'Finishing work on time', text: 'Punctual, neat and careful with their own things.' },
   { title: 'Making things', text: 'Drawing, craft, music and activities.' },
   { title: 'Respect and kindness', text: 'Honest with elders, teachers and friends.' },
 ];
-import InstitutionNews from '../components/InstitutionNews.astro';
+const hero = photos.schoolStudentsHero;
 ---
 
-<BaseLayout title={site.name} seoTitle="Maruthi Matriculation Higher Secondary School, Attur | Pre-KG to Class 12" description="Maruthi Matriculation Higher Secondary School near Attur: curriculum-integrated STEM lab, modern learning through academic partnership, personal attention and Pre-KG to Class 12." institution="school" jsonLd={jsonLd}>
-  <InstHero
-    crumbs={[]}
-    logo={inst.logo}
-    logoAlt={`${inst.officialName} logo`}
-    kicker={inst.officialName}
-    title="A school where every child is *known by name*"
-    lede="Strong academics, personal attention and learning by doing — with STEM integrated into the curriculum. Matriculation education from Pre-KG to Class 12, close to home."
-    primary={{ label: 'Admission Enquiry', href: `${inst.admissionsUrl}#enquire` }}
-    secondary={{ label: 'Plan a visit on WhatsApp', href: visitUrl }}
-    image={photos.schoolStudentsHero.src}
-    imageAlt={photos.schoolStudentsHero.alt}
-    imagePos="30% 0%"
-    imagePosNarrow="6% 0%"
-    facts={schoolStatusFacts}
-  />
-
-  <AdmissionBanner institution="school" />
-
-  <Section id="stages" variant="alt" title="Choose your child’s learning stage">
-    <ol class="step-cards">
-      {schoolStages.map((s) => (
-        <li class="card card--link">
-          <h3><a class="stretched" href={s.url}>{s.title}</a></h3>
-          <p>{s.descriptor}</p>
-          <p class="leads">{s.leadsTo}</p>
-        </li>
-      ))}
-    </ol>
-    <p class="more"><a class="link-arrow" href="/transport/">Ask about school transport</a> · <a href="/admissions/">Admissions and entry classes</a> · <a href="/parents/">Working with parents</a></p>
-  </Section>
-
-  <Section id="stem" title="STEM experiments as part of regular lessons" intro="Maruthi invested early in STEM education and made its dedicated lab part of the curriculum. Children have the opportunity to explore concepts in science and mathematics, test ideas and discover how technology solves problems.">
-    <ol class="steps">
-      <li><strong>Ask why</strong><span>A familiar question becomes a starting point for understanding a scientific or mathematical concept.</span></li>
-      <li><strong>Try, measure and improve</strong><span>Practical exploration helps children observe results, learn from mistakes and think of a better way.</span></li>
-      <li><strong>Share what you discovered</strong><span>Explaining the result in their own words connects understanding, communication and confidence.</span></li>
-    </ol>
-    <p><a class="link-arrow" href="/facilities/#stem-lab">Explore our curriculum-integrated STEM lab</a></p>
-  </Section>
-
-  <Section id="learning-approach" variant="alt" title="The Maruthi learning experience" intro="A strong school education is measured not only by what children remember, but by what they understand, express and apply. Our approach brings useful skills into regular lessons while keeping academic foundations strong.">
-    <div class="grid grid-3">
-      <article class="card"><h3>Understand mathematics</h3><p>Move from everyday objects and pictures to calculations and reasoning. Children learn why an answer makes sense, not only how to get it.</p></article>
-      <article class="card"><h3>Communicate confidently</h3><p>Listening, speaking, reading and writing support one another. A child can gradually learn to express an idea clearly instead of only repeating a learnt answer.</p></article>
-      <article class="card"><h3>Apply learning in life</h3><p>Explore practical problems, technology, teamwork and Indian values. Knowledge becomes more useful when children connect it to the world around them.</p></article>
-    </div>
-    <p class="sb-where">The full KG–Class 12 academic enrichment programme is supported by our partnership with i-Matriq, from Discover Learning.</p>
-    <p><a class="link-arrow" href="/academics/">See how learning progresses</a></p>
-  </Section>
-
-  <Section id="why">
-    <div class="split split--mid">
-      <FramedPhoto photo={samplePhotos.teacherWithChild} />
-      <div>
-        <h2>Good teaching makes learning visible</h2>
-        <p>A teacher who knows the child can notice when a concept is unclear, encourage a question and offer useful feedback. With about 30 children in a class and ongoing teacher development, our focus is on participation, clear explanations and steady progress.</p>
-        <ul class="line-list">
-          {why.points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
-        </ul>
+<BaseLayout
+  title={site.name}
+  seoTitle="Maruthi Matriculation Higher Secondary School, Attur | Pre-KG to Class 12"
+  description="Maruthi Matriculation Higher Secondary School near Attur: classes of about 30, a STEM lab that is part of lessons, and one school from Pre-KG to Class 12."
+  institution="school"
+  jsonLd={jsonLd}
+>
+  <section class="hello" aria-labelledby="hello-title">
+    <div class="container hello-grid">
+      <div class="hello-copy">
+        <p class="hello-school">Maruthi Matriculation Higher Secondary School, Attur</p>
+        <h1 id="hello-title">Every child here is known by name.</h1>
+        <p class="hello-lede">Classes of about 30, teachers who check every notebook, and one school from the first day of Pre-KG to the Class 12 public exam.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+          <a class="btn btn--secondary" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
+        </div>
       </div>
+      <figure class="crest-photo">
+        <img src={hero.src} alt={hero.alt} width="1280" height="960" fetchpriority="high" decoding="async" />
+      </figure>
     </div>
-  </Section>
+    <dl class="report container" aria-label="The school at a glance">
+      {schoolStatusFacts.map((f) => (
+        <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+      ))}
+    </dl>
+  </section>
 
-  <Section id="kindergarten" variant="alt">
-    <div class="split split--mid split--flip">
+  <section class="climb" id="stages" aria-labelledby="climb-title" data-climb>
+    <div class="container">
+      <div class="climb-head">
+        <h2 id="climb-title">Four steps, one school</h2>
+        <p>Choose your child’s stage. Each step leads straight to the next, so there is no new school to find after Class 5, 8 or 10.</p>
+      </div>
+      <ol class="stair">
+        {steps.map((s) => (
+          <li class="stair-step" style={`--n:${s.n}`}>
+            <a href={s.url}>
+              <span class="stair-n">Step {s.n}</span>
+              <span class="stair-title">{s.name}</span>
+              <span class="stair-classes">{s.classes}</span>
+              <span class="stair-text">{s.descriptor}</span>
+              <span class="stair-next">{s.leadsTo}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <p class="climb-more"><a href="/admissions/">Admissions and entry classes</a> · <a href="/transport/">School transport</a> · <a href="/parents/">Working with parents</a></p>
+    </div>
+  </section>
+
+  <section class="section kg" id="kindergarten">
+    <div class="container split split--mid">
       <div>
-        <h2>Pre-KG and LKG: curiosity starts early</h2>
-        <p>A child can learn to count while sorting objects, retell a story in their own words or discover a pattern through play. Activity-based learning develops early language, number sense, coordination and confidence.</p>
-        <p>Tell us your child’s age in years and months and the class you are considering. The office can guide you on current age requirements.</p>
+        <h2>Pre-KG and LKG: the best time to join</h2>
+        <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Activities build early language, number sense, coordination and confidence.</p>
+        <p>Tell us your child’s age in years and months and the class you are considering. The office will guide you on age rules for this year.</p>
         <div class="btn-row">
           <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener">Ask about Pre-KG or LKG</a>
+          <a class="link-arrow" href="/kindergarten/">What children learn in kindergarten</a>
         </div>
-        <p><a class="link-arrow" href="/kindergarten/">What children learn in kindergarten</a></p>
       </div>
       <FramedPhoto photo={samplePhotos.kgColouring} ratio="4 / 5" pos="50% 100%" />
     </div>
-  </Section>
+  </section>
 
-  <Section id="day" title="Learning in everyday school life">
-    <ul class="photo-cards">
+  <section class="section stem" id="stem" aria-labelledby="stem-title">
+    <div class="container">
+      <h2 id="stem-title">The STEM lab is part of the timetable</h2>
+      <p class="stem-intro">Maruthi set up its own STEM lab early and built it into regular lessons, so children test ideas in science and mathematics instead of only reading about them.</p>
+      <ol class="stem-steps">
+        <li><strong>Ask why</strong><span>A familiar question becomes the way into a science or maths idea.</span></li>
+        <li><strong>Try and measure</strong><span>Children test it, see what happens and think of a better way.</span></li>
+        <li><strong>Explain it</strong><span>Saying the result in their own words joins understanding to confidence.</span></li>
+      </ol>
+      <p class="stem-partner">The KG to Class 12 enrichment programme is supported by our partnership with i-Matriq, from Discover Learning. <a href="/facilities/#stem-lab">See the STEM lab</a></p>
+    </div>
+  </section>
+
+  <section class="section day" id="day" aria-labelledby="day-title">
+    <div class="container">
+      <h2 id="day-title">What a school day holds</h2>
+    </div>
+    <ul class="day-rail" tabindex="0" aria-label="Moments from a school day">
       {day.map((d) => (
         <li>
-          <FramedPhoto photo={d.photo} pos={d.pos} sizes="(min-width: 900px) 24vw, 50vw" />
+          <FramedPhoto photo={d.photo} pos={d.pos} ratio="4 / 5" sizes="(min-width: 900px) 24vw, 75vw" />
           <h3>{d.title}</h3>
           <p>{d.text}</p>
         </li>
       ))}
     </ul>
-  </Section>
+  </section>
 
-
-
-  <Section title="How we prepare children for class and public examinations" intro="During each school stage, build on strong fundamentals and prepare for the next step.">
-    <div class="grid grid-3">
-      <article class="card"><h3>Build strong fundamentals</h3><p>Conceptual learning, accurate written work and regular practice help children use knowledge rather than simply recall it.</p><p><a class="link-arrow" href="/primary/">Primary learning</a></p></article>
-      <article class="card"><h3>Develop independent study habits</h3><p>Learn to review a topic, identify what is unclear and practise purposefully. Build confidence by improving over time.</p><p><a class="link-arrow" href="/middle-secondary/">Middle and secondary school</a></p></article>
-      <article class="card"><h3>Prepare for the next choice</h3><p>Class 10 is an important milestone, not the end of the journey. Explore higher secondary subject groups and options for further education.</p><p><a class="link-arrow" href="/higher-secondary/">Higher secondary</a> · <a href="https://maruthiinstitutions.org/polytechnic/why-diploma/" target="_blank" rel="noopener">Diploma pathway</a></p></article>
+  <section class="section teach" id="why">
+    <div class="container split split--mid">
+      <FramedPhoto photo={samplePhotos.teacherWithChild} />
+      <div>
+        <h2>Good teaching makes progress visible</h2>
+        <p>A teacher who knows the child notices when an idea is unclear, invites the question and gives useful feedback. With about 30 children in a class, that happens every day.</p>
+        <ul class="line-list">
+          {why.points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
+        </ul>
+        <p><a class="link-arrow" href="/academics/">How learning grows from class to class</a></p>
+      </div>
     </div>
-  </Section>
+  </section>
 
-  <NavyPoints
-    id="beyond-h"
-    title="Skills and habits beyond the classroom"
-    link={{ label: 'How we work on this', href: '/student-development/' }}
-    points={beyond}
-  />
+  <section class="habits on-dark" aria-labelledby="habits-title">
+    <div class="container">
+      <h2 id="habits-title">Habits that last longer than marks</h2>
+      <ul class="habit-list">
+        {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+      </ul>
+      <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
+    </div>
+  </section>
 
-  <Section>
-    <div class="split split--mid">
-      <FramedPhoto photo={photos.parentsMeeting} />
+  <section class="section parents">
+    <div class="container split split--mid split--flip">
       <div>
         <h2>You are part of your child’s learning</h2>
-        <p>Ask your child to explain a new idea, tell you what they explored or show you work they are proud of. Regular assessment and conversations with teachers give families a clearer sense of understanding, confidence and areas for improvement.</p><p>When school and home work together, encouragement becomes a daily habit.</p>
+        <p>Ask your child to explain a new idea or show you work they are proud of. Regular tests and talks with the class teacher show you what is understood and what needs more practice.</p>
         <p><a class="link-arrow" href="/parents/">How we work with parents</a></p>
       </div>
+      <FramedPhoto photo={photos.parentsMeeting} />
     </div>
-  </Section>
+  </section>
 
-  <Section id="bus" variant="alt">
-    <div class="split split--mid split--flip">
+  <section class="bus" id="bus" aria-labelledby="bus-title">
+    <div class="container bus-grid">
       <div>
-        <h2>Is there a school bus near you?</h2>
-        <p>Maruthi runs its own buses. Tell us your area and your child’s class to ask about current routes.</p>
+        <h2 id="bus-title">Is there a school bus near you?</h2>
+        <p class="bus-lede">Maruthi runs its own buses. Send your area and your child’s class on WhatsApp and the office will tell you the nearest stop.</p>
         <div class="btn-row">
-          <a class="btn btn--secondary" href={busUrl} target="_blank" rel="noopener">Ask whether a bus serves your area</a>
+          <a class="btn btn--primary" href={busUrl} target="_blank" rel="noopener">Ask about the bus</a>
           <a class="btn btn--secondary" href={site.address.directionsUrl} target="_blank" rel="noopener">Directions to the school</a>
         </div>
-        <p class="sb-where">The school is on the Maruthi campus on NH 79 at Manivizhundhan South, near Thalaivasal and Attur. {schoolHistory}</p>
+        <p class="bus-where">The school is on the Maruthi campus on NH 79 at Manivizhundhan South, near Thalaivasal and Attur. {schoolHistory}</p>
       </div>
-      <FramedPhoto photo={photos.campusAerialBuses} />
+      <svg class="bus-route" viewBox="0 0 320 220" aria-hidden="true" focusable="false">
+        <path class="road" d="M12 200C60 200 70 120 130 120S190 40 250 40 300 20 304 14" />
+        <circle cx="12" cy="200" r="9" class="stop" />
+        <circle cx="130" cy="120" r="9" class="stop" />
+        <circle cx="250" cy="40" r="9" class="stop" />
+        <rect x="290" y="0" width="28" height="28" rx="6" class="school" />
+      </svg>
     </div>
-  </Section>
+  </section>
 
   {hasHead && (
-    <Section tight>
-      <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
-    </Section>
+    <section class="section section--tight">
+      <div class="container"><PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} /></div>
+    </section>
   )}
 
-  <Section id="faq" title="Questions parents ask">
-    <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
-  </Section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <h2 id="faq-title">Questions parents ask</h2>
+      <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
+    </div>
+  </section>
 
   <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
 
-  <VisitBand
-    title="Come and see the school with your child."
-    text={`Meet the teachers, explore the STEM lab and see the classrooms. ${site.officeHours}`}
-    enquireHref={`${inst.admissionsUrl}#enquire`}
-    visitHref={visitUrl}
-    photo={photos.schoolStudentCorridor}
-  />
+  <section class="visit on-dark" aria-labelledby="visit-title">
+    <div class="container visit-grid">
+      <div>
+        <h2 id="visit-title">Come and see the school with your child</h2>
+        <p>Meet the teachers, see the STEM lab and the classrooms, and ask anything. {site.officeHours}</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+          <a class="btn btn--secondary" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
+        </div>
+      </div>
+      <FramedPhoto photo={photos.schoolStudentCorridor} ratio="1 / 1" pos="50% 30%" />
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .sb-where {
-    margin-top: 1.5rem;
+  /* Hello: big friendly type beside the students, framed in the crest's shield. */
+  .hello {
+    background: var(--paper);
+    padding-block: clamp(2rem, 1rem + 4vw, 4.5rem) 0;
+    overflow: hidden;
+  }
+  .hello-grid {
+    display: grid;
+    gap: 2.5rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+  }
+  @media (min-width: 960px) {
+    .hello-grid {
+      grid-template-columns: 1.2fr 0.8fr;
+    }
+  }
+  .hello-school {
+    margin: 0 0 1rem;
+    color: var(--ribbon);
+    font-weight: 700;
+  }
+  .hello h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--crest-deep);
+    max-width: 12ch;
+    margin-bottom: 1.5rem;
+  }
+  .hello-lede {
+    max-width: 34rem;
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    color: var(--ink-2);
+    margin-bottom: 2rem;
+  }
+  .crest-photo {
+    --shield: polygon(0 0, 50% 5%, 100% 0, 100% 64%, 50% 100%, 0 64%);
+    position: relative;
+    margin: 0 auto;
+    width: min(calc(100% - 18px), 28rem);
+  }
+  /* An amber step behind the shield, offset down and right. */
+  .crest-photo::before {
+    content: '';
+    position: absolute;
+    inset: 18px -18px -18px 18px;
+    background: var(--step);
+    clip-path: var(--shield);
+  }
+  .crest-photo img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 30% 0;
+    clip-path: var(--shield);
+    background: var(--crest-2);
+  }
+  /* A report-card strip of the four facts parents check first. */
+  .report {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+    margin-bottom: 0;
+    border-top: 3px solid var(--crest-deep);
+  }
+  .report div {
+    padding: 1rem 1.25rem 1.25rem 0;
+  }
+  .report div + div {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--line-2);
+  }
+  @media (max-width: 719px) {
+    .report {
+      grid-template-columns: 1fr 1fr;
+    }
+    .report div,
+    .report div + div {
+      padding: 0.9rem 0.75rem 0.9rem 0;
+      border-left: 0;
+      border-bottom: 1px solid var(--line);
+    }
+  }
+  .report dt {
+    font-size: var(--fs-xs);
+    color: var(--ink-3);
+  }
+  .report dd {
+    margin: 0;
+    font: 700 clamp(1.2rem, 1rem + 0.8vw, 1.5rem) / 1.2 var(--f-display);
+    color: var(--crest-deep);
+  }
+
+  /* The climb: four amber steps rising to the right, set in turn as they come into view. */
+  .climb {
+    background: var(--crest);
+    color: var(--lc-text);
+    padding-block: clamp(3.5rem, 2rem + 5vw, 7rem) 0;
+    margin-top: clamp(2.5rem, 1.5rem + 3vw, 4rem);
+  }
+  .climb-head {
+    max-width: 40rem;
+    margin-bottom: clamp(2rem, 1rem + 3vw, 3.5rem);
+  }
+  .climb h2 {
+    color: #fff;
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .climb-head p {
+    font-size: var(--fs-lg);
+    margin: 0;
+  }
+  .stair {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    align-items: end;
+  }
+  .stair-step a {
+    display: grid;
+    gap: 0.35rem;
+    align-content: start;
+    height: 100%;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: var(--step);
+    color: var(--ink);
+    text-decoration: none;
+    box-shadow: inset 0 6px 0 rgb(255 255 255 / 35%);
+    transition: background-color 180ms var(--ease);
+  }
+  .stair-step a:hover {
+    background: var(--marigold-hover);
+  }
+  .stair-step a:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .stair-n {
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    color: var(--crest-deep);
+  }
+  .stair-title {
+    font: 800 clamp(1.5rem, 1.2rem + 1vw, 2rem) / 1 var(--f-display);
+    color: var(--crest-deep);
+    letter-spacing: -0.02em;
+  }
+  .stair-classes {
+    font-weight: 700;
+  }
+  .stair-text {
+    color: #3a2a06;
+    font-size: var(--fs-sm);
+  }
+  .stair-next {
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+    border-top: 2px solid rgb(17 26 51 / 18%);
+    font-weight: 700;
+    font-size: var(--fs-sm);
+  }
+  @media (min-width: 900px) {
+    .stair {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+    /* Each step stands one riser higher than the last. */
+    .stair-step {
+      height: calc(16rem + (var(--n) - 1) * 4.5rem);
+    }
+    .stair-step a {
+      border-left: 2px solid rgb(17 26 51 / 12%);
+    }
+    .stair-step:first-child a {
+      border-left: 0;
+      border-top-left-radius: 14px;
+    }
+    .stair-step:last-child a {
+      border-top-right-radius: 14px;
+    }
+  }
+  @media (max-width: 899px) {
+    /* On phones each step sets in a little further, like stairs seen from the side. */
+    .stair-step {
+      margin-left: calc((var(--n) - 1) * 0.9rem);
+    }
+    .stair-step a {
+      border-radius: 14px;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .stair-step {
+      transform: translateY(1.5rem);
+      opacity: 0;
+      transition:
+        transform 520ms var(--ease) calc((var(--n) - 1) * 110ms),
+        opacity 520ms var(--ease) calc((var(--n) - 1) * 110ms);
+    }
+    .js .climb.is-in .stair-step {
+      transform: none;
+      opacity: 1;
+    }
+  }
+  .climb-more {
+    margin: 0;
+    padding: 1.25rem 0 1.5rem;
+    color: var(--lc-text);
+  }
+  .climb-more a {
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* STEM: a real three-step sequence, so it is numbered. */
+  .stem h2 {
+    max-width: 18ch;
+  }
+  .stem-intro {
+    max-width: 40rem;
+    font-size: var(--fs-lg);
     color: var(--ink-2);
   }
+  .stem-steps {
+    counter-reset: stem;
+    list-style: none;
+    margin: 2.5rem 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+  .stem-steps li {
+    counter-increment: stem;
+    display: grid;
+    gap: 0.35rem;
+    padding-top: 1rem;
+    border-top: 3px solid var(--crest);
+  }
+  .stem-steps li::before {
+    content: counter(stem);
+    font: 800 3.5rem/1 var(--f-display);
+    color: var(--ribbon);
+  }
+  .stem-steps strong {
+    font: 700 var(--fs-xl) / 1.15 var(--f-display);
+    color: var(--crest-deep);
+  }
+  .stem-steps span {
+    color: var(--ink-2);
+  }
+  .stem-partner {
+    color: var(--ink-2);
+    max-width: 44rem;
+  }
+
+  /* A day: a sideways rail of moments on phones, four across on wide screens. */
+  .day {
+    background: var(--paper-2);
+  }
+  .day-rail {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0.5rem var(--gutter) 1rem;
+    max-width: var(--max);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(14rem, 72%);
+    gap: 1.25rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    overscroll-behavior-x: contain;
+  }
+  .day-rail:focus-visible {
+    outline-offset: -3px;
+  }
+  .day-rail li {
+    scroll-snap-align: start;
+  }
+  @media (min-width: 900px) {
+    .day-rail {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+  .day-rail h3 {
+    margin: 0.9rem 0 0.25rem;
+    font: 700 1.35rem/1.15 var(--f-display);
+    color: var(--crest-deep);
+  }
+  .day-rail p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
+  }
+
+  /* Habits on deep crest blue, as plain ruled lines. */
+  .habits {
+    background: var(--crest-deep);
+    color: var(--lc-text);
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .habits h2 {
+    color: #fff;
+    max-width: 16ch;
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .habit-list {
+    list-style: none;
+    margin: 2.5rem 0 1.5rem;
+    padding: 0;
+    display: grid;
+    gap: 0 clamp(2rem, 5vw, 4rem);
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  }
+  .habit-list li {
+    padding-block: 1.1rem;
+    border-top: 1px solid rgb(255 255 255 / 22%);
+  }
+  .habit-list h3 {
+    color: var(--step);
+    margin: 0 0 0.2rem;
+    font: 700 1.4rem/1.15 var(--f-display);
+  }
+  .habit-list p {
+    margin: 0;
+  }
+
+  /* The bus: a short dotted route ending at the school. */
+  .bus {
+    background: var(--step-tint);
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .bus-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .bus-grid {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+  .bus h2 {
+    font-size: var(--fs-3xl);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--crest-deep);
+    max-width: 14ch;
+  }
+  .bus-lede {
+    font-size: var(--fs-lg);
+    max-width: 36rem;
+    color: var(--ink-2);
+  }
+  .bus-where {
+    margin-top: 1.75rem;
+    color: var(--ink-2);
+    max-width: 38rem;
+  }
+  .bus-route {
+    width: min(100%, 22rem);
+    justify-self: center;
+    overflow: visible;
+  }
+  .bus-route .road {
+    fill: none;
+    stroke: var(--crest);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 2 14;
+  }
+  .bus-route .stop {
+    fill: var(--step);
+    stroke: var(--crest-deep);
+    stroke-width: 4;
+  }
+  .bus-route .school {
+    fill: var(--ribbon);
+  }
+
+  /* Visit */
+  .visit {
+    background: var(--crest);
+    color: var(--lc-text);
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .visit-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .visit-grid {
+      grid-template-columns: 1.4fr 0.6fr;
+    }
+  }
+  .visit h2 {
+    color: #fff;
+    font-size: var(--fs-2xl);
+    font-weight: 800;
+    max-width: 18ch;
+  }
+  .visit p {
+    max-width: 36rem;
+    margin-bottom: 1.75rem;
+  }
 </style>
+
+<script>
+  // The stair rises once, the first time it comes into view.
+  const climb = document.querySelector<HTMLElement>('[data-climb]');
+  if (climb && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          climb.classList.add('is-in');
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(climb);
+  } else {
+    climb?.classList.add('is-in');
+  }
+</script>

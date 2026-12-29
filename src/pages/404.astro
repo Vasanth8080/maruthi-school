@@ -1,27 +1,84 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Section from '../components/Section.astro';
+import { site, whatsappUrl } from '../data/site';
 ---
 
 <BaseLayout title="Page not found" description="This page could not be found on the Maruthi School website." noindex>
-  <PageHero title="We couldn’t find that page" lede="The link may be old, or the page may have moved. These are the pages parents look for most." />
-  <Section tight srTitle="Pages parents look for">
-    <ul class="link-list">
-      <li><a class="link-arrow" href="/">Home</a></li>
-      <li><a class="link-arrow" href="/admissions/">Admissions</a></li>
-      <li><a class="link-arrow" href="/kindergarten/">Kindergarten (Pre-KG, LKG, UKG)</a></li>
-      <li><a class="link-arrow" href="/transport/">School transport</a></li>
-      <li><a class="link-arrow" href="/contact/">Contact and directions</a></li>
-    </ul>
-  </Section>
+  <section class="lost">
+    <div class="container lost-grid">
+      <div>
+        <h1>This step isn’t here.</h1>
+        <p>The link may be old, or the page may have moved. These are the pages parents look for most.</p>
+        <ul class="lost-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/admissions/">Admissions</a></li>
+          <li><a href="/kindergarten/">Kindergarten (Pre-KG, LKG, UKG)</a></li>
+          <li><a href="/transport/">School transport</a></li>
+          <li><a href="/contact/">Contact and directions</a></li>
+        </ul>
+        <p class="lost-ask">Still stuck? Call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a> or <a href={whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.')} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
+      </div>
+      <svg class="lost-stair" viewBox="0 0 240 200" aria-hidden="true" focusable="false">
+        <path d="M0 200V160h60v-40h60V80h0" class="tread" />
+        <path d="M150 80h30V40h60" class="gap" />
+      </svg>
+    </div>
+  </section>
 </BaseLayout>
 
 <style>
-  .link-list {
+  .lost {
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem);
+  }
+  .lost-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .lost-grid {
+      grid-template-columns: 1.3fr 0.7fr;
+    }
+  }
+  h1 {
+    font-size: var(--fs-4xl);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--crest-deep);
+    max-width: 10ch;
+  }
+  .lost-links {
     list-style: none;
     padding: 0;
+    margin: 1.5rem 0;
     display: grid;
-    gap: 0.75rem;
+    gap: 0.25rem;
+  }
+  .lost-links a {
+    display: inline-block;
+    padding-block: 0.35rem;
+    font: 700 var(--fs-lg) / 1.3 var(--f-display);
+    color: var(--crest);
+  }
+  .lost-ask {
+    color: var(--ink-2);
+  }
+  /* Three steps, then a gap where the page should be. */
+  .lost-stair {
+    width: min(100%, 18rem);
+    justify-self: center;
+  }
+  .lost-stair .tread {
+    fill: none;
+    stroke: var(--step);
+    stroke-width: 16;
+    stroke-linejoin: round;
+  }
+  .lost-stair .gap {
+    fill: none;
+    stroke: var(--line-2);
+    stroke-width: 6;
+    stroke-dasharray: 6 10;
   }
 </style>
