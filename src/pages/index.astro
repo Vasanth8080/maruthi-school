@@ -18,7 +18,6 @@ import { v, isPending, showPending } from '../lib/verify';
 import { schoolStages } from '../data/programmes';
 import { photos } from '../data/media';
 import { samplePhotos } from '../data/samplePhotos';
-import { whyMaruthi } from '../data/whyMaruthi';
 import { site, whatsappUrl } from '../data/site';
 import { getCurrentPeople } from '../content/repository';
 
@@ -44,8 +43,6 @@ const faqs = questions
 // Structured data only ever carries VERIFIED answers.
 const jsonLd = faqJsonLd(questions);
 
-const why = whyMaruthi.school;
-const points = [why.points[0], why.points[2]].filter(Boolean) as typeof why.points;
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with my child. When can we come?', 'school');
 const kgUrl = whatsappUrl('Hello, I would like to know about Pre-KG / LKG admission at Maruthi School. My child’s age in years and months is ___; the class we are considering is ___.', 'school');
 const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)? My child will be in class ___.');
@@ -121,15 +118,13 @@ const hero = photos.schoolStudentsHero;
 
   <section class="section known" id="why" aria-labelledby="known-title">
     <div class="container split-wide">
-      <figure class="floor">
-        <img src={photos.parentsMeeting.src} alt={photos.parentsMeeting.alt} width="1200" height="900" loading="lazy" decoding="async" />
+      <figure class="floor floor--sample">
+        <img src={samplePhotos.classroom.src} srcset={samplePhotos.classroom.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.classroom.alt} width="800" height="600" loading="lazy" decoding="async" />
+        <span class="stage-sample">Sample photo</span>
       </figure>
       <div>
         <h2 id="known-title">Small classes, so the teacher notices</h2>
-        <p class="lede-p">A teacher who knows the child notices when an idea is unclear, invites the question and gives useful feedback. With about 30 children in a class, that happens every day.</p>
-        <ul class="points">
-          {points.map((p) => <li><h3>{p.title}</h3><p>{p.text}</p></li>)}
-        </ul>
+        <p class="lede-p">With about 30 children in a class, the teacher checks each child’s notebook, hears each child read and notices when an idea is unclear.</p>
         <p>You are part of it too. Ask your child to explain a new idea or show you work they are proud of. Regular tests and talks with the class teacher show you what is understood and what needs more practice.</p>
         <p><a class="link-arrow" href="/parents/">How we work with parents</a></p>
       </div>
@@ -445,6 +440,7 @@ const hero = photos.schoolStudentsHero;
   /* The mint floor: every photo on the page stands on a mint strip with a
      navy rule, the way the students stand on the strip in the hero. */
   .floor {
+    position: relative;
     margin: 0;
   }
   .floor img {
@@ -507,35 +503,6 @@ const hero = photos.schoolStudentsHero;
     line-height: 1.5;
     color: var(--ink-2);
   }
-  .points {
-    list-style: none;
-    margin: 1.75rem 0;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-  }
-  @media (min-width: 600px) {
-    .points {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  .points li {
-    padding: 1.25rem;
-    background: var(--mint-tint);
-    border-top: 3px solid var(--mint);
-  }
-  .points h3 {
-    margin-bottom: 0.35rem;
-    font-size: var(--fs-lg);
-    font-stretch: var(--w-display);
-    color: var(--vest-deep);
-  }
-  .points p {
-    margin: 0;
-    font-size: var(--fs-sm);
-    color: var(--ink-2);
-  }
-
   /* The four stages are the way in. The class numbers are set at poster
      size and stand over the bottom of each photo, the way the students
      stand over MARUTHI. The colour deepens from shirt mint to vest navy as
