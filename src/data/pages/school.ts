@@ -16,7 +16,7 @@ export const schoolPages: Record<string, PageContent> = {
     path: '/about/',
     title: 'Why Maruthi School',
     description:
-      'Why families around Attur choose Maruthi Matriculation Higher Secondary School: classes of about 30, individual care, strong basics, good handwriting, discipline and learning by doing.',
+      'Why families around Attur choose Maruthi School: classes of about 30, individual care, strong basics, good handwriting, discipline and learning by doing.',
     heading: 'A school where your child is known',
     lede: 'From a child’s first steps in Pre-KG to the choices they make after Class 10 and 12, the aim is the same: strong fundamentals, personal attention and the confidence to move forward.',
     photo: photos.schoolReading,
@@ -427,7 +427,7 @@ export const schoolPages: Record<string, PageContent> = {
   academics: {
     path: '/academics/',
     title: 'Academics',
-    description: 'How learning progresses at Maruthi Matriculation Higher Secondary School from Pre-KG to Class 12: Matriculation education, curriculum-integrated STEM, modern teaching and public-exam preparation.',
+    description: 'How learning grows at Maruthi School from Pre-KG to Class 12: Matriculation syllabus, STEM built into lessons and steady preparation for public exams.',
     heading: 'The Maruthi learning experience',
     lede: 'Understand the idea, put it into practice and explain what you have learnt. Maruthi brings skill-based resources, practical STEM learning and individual attention into a strong Matriculation education from Pre-KG to Class 12.',
     photo: photos.schoolReading,

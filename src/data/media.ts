@@ -40,5 +40,5 @@ export const logos = {
   school: '/images/logos/school-200.webp',
 } as const;
 
-export const ogImage = '/images/og/maruthi-campus.jpg';
-export const ogImageAlt = 'Aerial view of the Maruthi campus on NH 79 near Attur';
+export const ogImage = '/images/og/maruthi-school.jpg';
+export const ogImageAlt = 'Four Maruthi School pupils in uniform reading together at a desk';
