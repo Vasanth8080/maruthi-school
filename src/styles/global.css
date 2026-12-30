@@ -100,7 +100,6 @@
 
   /* The vest check: a woven navy tartan with blue bands, one mint thread
      and a fine twill, drawn as one 48px tile (public/images/vest-check.svg). */
-  --check: url('/images/vest-check.svg') 0 0 / 64px 64px repeat #1b2550;
 }
 
 *,

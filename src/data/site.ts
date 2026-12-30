@@ -36,7 +36,7 @@ export const site = {
   name: 'Maruthi Matriculation Higher Secondary School',
   shortName: 'Maruthi School',
   descriptor:
-    'Matriculation education from Pre-KG to Class 12 near Attur, Salem — with curriculum-integrated STEM, small classes and personal attention.',
+    'Matriculation education from Pre-KG to Class 12 near Attur, Salem, with curriculum-integrated STEM, small classes and personal attention.',
   url: 'https://maruthischool.org',
   address: {
     lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636 121'],

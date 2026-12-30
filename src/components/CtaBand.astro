@@ -21,14 +21,14 @@ const { headline, text, primary, secondary } = Astro.props;
 </section>
 
 <style>
-  /* The one place the vest check shows: the closing band of each page. */
+  /* The closing band of each page: a navy panel on shirt mint, the same
+     pair as the home page's motto band. */
   .cta-band {
-    background: var(--check);
+    background: var(--mint);
     color: var(--lc-text);
     padding-block: clamp(3.5rem, 2.5rem + 5vw, 7rem);
   }
 
-  /* A solid navy panel sits on the check, so the words never sit on threads. */
   .inner {
     display: grid;
     gap: 1.75rem;

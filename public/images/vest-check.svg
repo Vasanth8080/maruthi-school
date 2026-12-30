@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-<rect width="48" height="48" fill="#1b2550"/>
-<rect x="12" width="16" height="48" fill="#3b5799" fill-opacity=".5"/>
-<rect y="12" width="48" height="16" fill="#3b5799" fill-opacity=".42"/>
-<rect x="39" width="1.5" height="48" fill="#8fd3c1" fill-opacity=".55"/>
-<rect y="39" width="48" height="1.5" fill="#8fd3c1" fill-opacity=".4"/>
-<g stroke="#0b1230" stroke-opacity=".22" stroke-width="1"><path d="M-48 0L0 48"/><path d="M-45 0L3 48"/><path d="M-42 0L6 48"/><path d="M-39 0L9 48"/><path d="M-36 0L12 48"/><path d="M-33 0L15 48"/><path d="M-30 0L18 48"/><path d="M-27 0L21 48"/><path d="M-24 0L24 48"/><path d="M-21 0L27 48"/><path d="M-18 0L30 48"/><path d="M-15 0L33 48"/><path d="M-12 0L36 48"/><path d="M-9 0L39 48"/><path d="M-6 0L42 48"/><path d="M-3 0L45 48"/><path d="M0 0L48 48"/><path d="M3 0L51 48"/><path d="M6 0L54 48"/><path d="M9 0L57 48"/><path d="M12 0L60 48"/><path d="M15 0L63 48"/><path d="M18 0L66 48"/><path d="M21 0L69 48"/><path d="M24 0L72 48"/><path d="M27 0L75 48"/><path d="M30 0L78 48"/><path d="M33 0L81 48"/><path d="M36 0L84 48"/><path d="M39 0L87 48"/><path d="M42 0L90 48"/><path d="M45 0L93 48"/></g>
-</svg>
