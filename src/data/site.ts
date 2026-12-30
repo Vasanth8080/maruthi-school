@@ -60,7 +60,7 @@ export const site = {
   email: 'maruthigroupofinstitution@gmail.com',
   /** The school office's own email, from the school team (Dec 2026). */
   schoolEmail: 'maruthimatric20@gmail.com',
-  officeHours: 'Please contact the school office to confirm opening hours and arrange a visit.',
+  officeHours: 'Call the school office before you visit, and they will suggest a time.',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
     { label: 'Instagram', href: 'https://www.instagram.com/maruthiinstitutions/' },

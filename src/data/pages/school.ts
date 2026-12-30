@@ -71,13 +71,22 @@ export const schoolPages: Record<string, PageContent> = {
         variant: 'alt',
       },
       {
+        kind: 'prose',
+        title: 'From the Principal’s Desk',
+        paras: [
+          '“Every morning at Maruthi brings a new opportunity, not just to complete a syllabus, but to spark a question, encourage an experiment and help a young mind grow with confidence. While strong academics give students direction, it is curiosity, character and real-world experience that stay with them for life.”',
+          '“Behind every successful student is a dedicated mentor. That is why we build our teaching team carefully, looking for educators who genuinely love to learn themselves and know how to pass that enthusiasm on to children. We view discipline not as strictness, but as guiding a child’s natural energy toward focus, responsibility and achievement.”',
+          'Mrs. M. Suganthi, M.A., B.Ed., Principal',
+        ],
+      },
+      {
         kind: 'cards',
         title: 'What we stand for',
         intro: 'Our motto is Empathy, Emulate, Excel. The school emblem shows a student climbing the steps in front of the globe, with the words “For better tomorrow”.',
         cols: 3,
         items: [
           { title: 'Vision', text: 'A community where all children feel loved, respected and encouraged to develop to their fullest potential.' },
-          { title: 'Mission', text: 'High quality education and care in a safe, respectful and inclusive place that builds a foundation for lifelong learning.' },
+          { title: 'Mission', text: 'High quality education and childcare in a safe, respectful and inclusive environment that builds a foundation for lifelong learning.' },
           { title: 'Values', text: 'Leadership, moral responsibility, excellence, innovation, partnership and hospitality.' },
         ],
       },
@@ -198,7 +207,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'cards',
         title: 'Learning that makes sense',
         cols: 3,
-        intro: 'Our enhanced primary curriculum complements the prescribed Matriculation syllabus.',
+        intro: 'Each subject in Classes 1 to 5 builds on what the child learnt the year before.',
         items: [
           {
             title: 'English as communication',
@@ -206,7 +215,7 @@ export const schoolPages: Record<string, PageContent> = {
           },
           {
             title: 'Mathematics through understanding',
-            text: 'Explore a number problem using objects or pictures, then move towards calculations and symbols. This Singapore-informed approach helps children connect the method with its meaning.',
+            text: 'Explore a number problem using objects or pictures, then move towards calculations and symbols. This helps children connect the method with its meaning.',
           },
           {
             title: 'Science, culture and technology',
@@ -259,13 +268,13 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'links',
         title: 'Also useful',
         items: [
-          { label: 'How the school works with parents', href: '/parents/' },
+          { label: 'How the school works with parents', href: '/parents/', text: 'Talking to teachers and following your child’s progress.' },
           { label: 'Beyond marks', href: '/student-development/', text: 'Discipline, confidence and good habits.' },
-          { label: 'School transport', href: '/transport/' },
+          { label: 'School transport', href: '/transport/', text: 'Ask whether a Maruthi bus passes near you.' },
         ],
       },
     ],
-    cta: { headline: 'Joining in Classes 1–5?', text: 'Bring the previous school’s report card and transfer certificate.', primary: enquiry, secondary: visit },
+    cta: { headline: 'Joining in Classes 1–5?', text: 'For Class 1, bring the birth certificate. For Classes 2 to 5, bring the transfer certificate (TC) with the EMIS number.', primary: enquiry, secondary: visit },
   },
 
   'middle-secondary': {
@@ -286,7 +295,7 @@ export const schoolPages: Record<string, PageContent> = {
         items: [
           {
             title: 'Classes 6–8: life readiness',
-            text: 'Practise expressing an opinion respectfully, working towards a shared goal, planning study time and making responsible digital choices. Structured life-skills sessions help students build independence.',
+            text: 'Practise expressing an opinion respectfully, working towards a shared goal, planning study time and making responsible digital choices.',
           },
           {
             title: 'STEM across learning',
@@ -359,7 +368,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Aim high with structured preparation',
         paras: [
-          'The final two years bring subject depth and important academic choices. Structured study techniques, subject-specific revision and exam-readiness workshops help students organise their preparation and work towards their best performance.',
+          'The final two years bring subject depth and important academic choices. Regular revision in each subject helps students organise their preparation and work towards their best performance.',
           'The aim is to help each student identify weaker topics, review concepts, practise model questions and learn from errors. That builds the habits needed for the HSC examination and higher studies.',
         ],
       },
@@ -378,8 +387,8 @@ export const schoolPages: Record<string, PageContent> = {
             text: 'If your child is interested in biology and healthcare, check the science subjects required by the courses they hope to pursue.',
           },
           {
-            title: 'Business and commerce',
-            text: 'If they enjoy accounts, numbers, business and organisation, compare commerce-related degrees and professional routes.',
+            title: 'Arts and other degrees',
+            text: 'If your child leans towards languages, social subjects or teaching, ask the office which subjects the Arts group covers.',
           },
         ],
       },
@@ -387,22 +396,10 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Choosing a group',
         paras: [
-          'Maruthi offers four groups in Classes 11 and 12: Biology, Computer Science, Science and Arts. Each group opens different doors: engineering, medicine and allied health, commerce and accounts, arts and teaching, and many others.',
+          'Maruthi offers four groups in Classes 11 and 12: Biology, Computer Science, Science and Arts. The application form and the school office give the subjects in each group and the seats for this year.',
           'Tell us what your child enjoys and is good at, and what they hope to do. We will explain which groups fit and what each one leads to.',
         ],
         needs: ['school-hsc-groups'],
-      },
-      {
-        kind: 'cards',
-        title: 'What the usual groups keep open',
-        intro: 'These are the usual subject groups in Tamil Nadu. Ask the office which subjects make up each of Maruthi’s four groups.',
-        cols: 2,
-        items: [
-          { title: 'Physics, Chemistry, Maths, Biology', text: 'Keeps both engineering and medical courses open. It requires commitment across both Mathematics and Biology.' },
-          { title: 'Physics, Chemistry, Maths, Computer Science', text: 'Suits engineering, computer science and pure science degrees. Not medicine.' },
-          { title: 'Economics, Commerce, Accountancy, Computer Applications', text: 'Suits B.Com, BBA, accounts, banking and business.' },
-          { title: 'Economics, Commerce, Accountancy, Business Maths', text: 'As above, with more maths. Useful for chartered accountancy and statistics.' },
-        ],
       },
       {
         kind: 'cards',
@@ -419,7 +416,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'links',
         title: 'Routes after Class 12 at Maruthi Group',
         items: [
-          { label: 'Direct second-year diploma', href: 'https://maruthiinstitutions.org/polytechnic/after-12th/', text: 'With a pass in any three subjects on the State’s list, which includes Computer Science, Biology and Business Studies.' },
+          { label: 'Direct second-year diploma', href: 'https://maruthiinstitutions.org/polytechnic/after-12th/', text: 'Students who pass Class 12 can join the second year of a diploma at Maruthi Polytechnic College.' },
           { label: 'Diploma or Class 11?', href: 'https://maruthiinstitutions.org/polytechnic/why-diploma/', text: 'Compare the routes if your child is interested in engineering.' },
           { label: 'All pathways', href: 'https://maruthiinstitutions.org/pathways/', text: 'See every route across the Maruthi Group.' },
         ],
@@ -535,9 +532,9 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Life readiness is learned step by step',
         paras: [
-          'In Classes 6–8, the structured life-readiness programme supports study skills, teamwork, emotional awareness, critical thinking, responsible digital behaviour and leadership.',
+          'From Classes 6 to 8, children work on study habits, teamwork, clear thinking and sensible use of phones and the internet.',
           'Life skills become meaningful when students can listen to a different viewpoint, take responsibility in a group, manage a disagreement or try again when work is difficult. These are capabilities that matter at school, at home and in future study.',
-          'Our school motto, “Love, Learn and Serve”, reflects the connection between learning, kindness, responsibility and service to others.',
+          'Our school motto is “Empathy, Emulate, Excel”, and the school emblem carries the words “For better tomorrow”.',
         ],
       },
       {
@@ -556,9 +553,9 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'photos',
         title: 'Moments from campus life',
         photos: [
-          { photo: photos.lifePongal, caption: 'Pongal celebrations on campus' },
-          { photo: photos.lifeFest, caption: 'A campus festival' },
-          { photo: photos.lifeKabaddi, caption: 'Sport and teamwork' },
+          { photo: photos.fancyDressLeaders, caption: 'Fancy dress: freedom fighters and leaders' },
+          { photo: photos.pongalKolam, caption: 'Pongal kolam on the school ground' },
+          { photo: photos.traditionalBoys, caption: 'Traditional dress day' },
         ],
         variant: 'alt',
         needs: ['school-activities', 'gallery-photos'],
@@ -583,7 +580,6 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'photos',
         title: 'Across the Maruthi campus',
         photos: [
-          { photo: photos.lifePongal, caption: 'Pongal celebrations' },
           { photo: photos.lifeKabaddi, caption: 'A Maruthi kabaddi team with a trophy' },
           { photo: photos.lifeFest, caption: 'A campus festival' },
         ],
@@ -654,7 +650,6 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'photos',
         title: 'Around the school',
         photos: [
-          { photo: photos.schoolBuilding, caption: 'The school building' },
           { photo: photos.nurseryBuilding, caption: 'The nursery school building' },
           { photo: photos.campusGround, caption: 'The campus sports ground' },
           { photo: photos.campusAerialWide, caption: 'The wider Maruthi campus beside NH 79' },
