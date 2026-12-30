@@ -73,6 +73,17 @@ export const schoolPages: Record<string, PageContent> = {
       },
       {
         kind: 'cards',
+        title: 'What we stand for',
+        intro: 'Our motto is Empathy, Emulate, Excel. The school emblem shows a student climbing the steps in front of the globe, with the words “For better tomorrow”.',
+        cols: 3,
+        items: [
+          { title: 'Vision', text: 'A community where all children feel loved, respected and encouraged to develop to their fullest potential.' },
+          { title: 'Mission', text: 'High quality education and care in a safe, respectful and inclusive place that builds a foundation for lifelong learning.' },
+          { title: 'Values', text: 'Leadership, moral responsibility, excellence, innovation, partnership and hospitality.' },
+        ],
+      },
+      {
+        kind: 'cards',
         title: 'From the first day of Pre-KG to Class 12',
         cols: 4,
         items: [
@@ -150,7 +161,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'faq',
         title: 'Questions parents ask about Pre-KG and LKG',
         items: [
-          { q: 'Which class should my child join?', a: 'Tell us your child’s age in years and months, the class you are considering and whether they have attended preschool. The office can guide you on current age requirements. Bring the birth certificate when applying.' },
+          { q: 'Which class should my child join?', a: 'For LKG, your child must have completed 3 years of age as on 31 July. For Pre-KG and UKG, tell us your child’s age in years and months and whether they have attended preschool, and the office will guide you. Bring the birth certificate when applying.' },
           { q: 'My child has never been away from home. Will they cope?', a: 'Most children feel shy in the first few days. Teachers help them settle gently, and you can talk to the teacher about how your child is doing.' },
           { q: 'Can we visit before deciding?', a: 'Yes. Arrange a visit with the office to see the kindergarten classrooms and meet the teachers.' },
           { q: 'Is there a school bus near us?', a: 'Maruthi runs its own buses. Tell us your area and your child’s class to ask about current routes.' },
@@ -306,7 +317,7 @@ export const schoolPages: Record<string, PageContent> = {
           { title: 'Regular tests', text: 'Unit tests and term exams show where each student is strong and where they need more practice.' },
           { title: 'Writing answers well', text: 'Students practise writing clear, well-presented answers, because neat handwriting matters in a public exam.' },
           { title: 'Help before it’s too late', text: 'With classes of about 30, teachers can spot a student who is falling behind and help early.' },
-          { title: 'SSLC public exam', text: 'Class 10 ends with the Tamil Nadu SSLC public examination, conducted by the Directorate of Government Examinations.' },
+          { title: 'SSLC public exam', text: 'Class 10 ends with the Tamil Nadu SSLC public examination. Every Maruthi student passed it in 2024–25 and again in 2025–26.' },
           { title: 'Choosing what comes next', text: 'In Class 10 we help students and parents choose between Class 11 groups, a diploma, or other routes.' },
         ],
         needs: ['school-results'],
@@ -329,7 +340,7 @@ export const schoolPages: Record<string, PageContent> = {
         ],
       },
     ],
-    cta: { headline: 'Joining in Classes 6–9?', text: 'Talk to us about seats in your child’s class.', primary: enquiry, secondary: visit },
+    cta: { headline: 'Joining in Classes 6–10?', text: 'Talk to us about seats in your child’s class.', primary: enquiry, secondary: visit },
   },
 
   'higher-secondary': {
@@ -377,7 +388,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Choosing a group',
         paras: [
-          'In Class 11 students choose a group of subjects, for example a science group with Mathematics, or with Biology, or a commerce group. Each group opens different doors: engineering, medicine and allied health, commerce and accounts, arts and teaching, and many others.',
+          'Maruthi offers four groups in Classes 11 and 12: Biology, Computer Science, Science and Arts. Each group opens different doors: engineering, medicine and allied health, commerce and accounts, arts and teaching, and many others.',
           'Tell us what your child enjoys and is good at, and what they hope to do. We will explain which groups fit and what each one leads to.',
         ],
         needs: ['school-hsc-groups'],
@@ -385,7 +396,7 @@ export const schoolPages: Record<string, PageContent> = {
       {
         kind: 'cards',
         title: 'What the usual groups keep open',
-        intro: 'These are common higher secondary subject groups in Tamil Nadu. Ask us which ones run at Maruthi this year.',
+        intro: 'These are the usual subject groups in Tamil Nadu. Ask the office which subjects make up each of Maruthi’s four groups.',
         cols: 2,
         items: [
           { title: 'Physics, Chemistry, Maths, Biology', text: 'Keeps both engineering and medical courses open. It requires commitment across both Mathematics and Biology.' },

@@ -29,9 +29,11 @@ export const generalInformation: DisclosureRow[] = [
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
   { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'PENDING', note: 'Medium for each stage to be confirmed by the school office (needs: school-medium).' },
   { label: 'Affiliating / Recognising Authority', value: 'Directorate of Matriculation Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
-  { label: 'School Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
-  { label: 'Official Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
-  { label: 'Principal / Head of School', value: 'Name and qualification details — available at the school office (awaiting web publication confirmation)', status: 'PENDING' },
+  { label: 'Admissions Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
+  { label: 'School Office Phone', value: '+91 98438 00102, +91 98438 08107', status: 'VERIFIED' },
+  { label: 'School Office Email', value: 'maruthimatric20@gmail.com', status: 'VERIFIED' },
+  { label: 'Admissions Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
+  { label: 'Principal / Head of School', value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED' },
   { label: 'UDISE+ Code & Recognition Number', value: 'Maintained at the school office; published online once verified with office records', status: 'PENDING' },
 ];
 

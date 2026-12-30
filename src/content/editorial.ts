@@ -16,6 +16,20 @@ export const editorialItems: EditorialItem[] = [];
  */
 export const people: PersonRecord[] = [
   {
+    id: 'school-principal-suganthi',
+    name: 'Mrs. M. Suganthi',
+    qualification: 'M.A., B.Ed.',
+    role: 'Principal',
+    institution: 'school',
+    state: 'published',
+    verification: 'VERIFIED',
+    message: [
+      'Every learner carries unique potential, and our role is to help them recognise their own strengths and step forward with pride.',
+      'We know how deeply parents trust us with their children’s formative years, and we honour that trust every day by making sure every student feels valued, supported and challenged to do their best.',
+    ],
+    source: "From the Principal’s Desk, School team's mock website, shared by Vasanth on 30 Dec 2026. Portrait to follow from the school.",
+  },
+  {
     id: 'poly-principal-dharmalingam',
     name: 'N. Dharmalingam',
     qualification: 'M.E.',
