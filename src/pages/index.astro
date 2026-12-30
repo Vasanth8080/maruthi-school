@@ -68,6 +68,8 @@ const stopExtras: { classes: string; photo: StopPhoto; pos: string }[] = [
 ];
 const stops = schoolStages.map((s, i) => ({
   ...s,
+  // The chip already names the classes, so the line under it does not.
+  descriptor: s.descriptor.replace(/^[^:]+:\s*(.)/, (_m, c: string) => c.toUpperCase()),
   name: s.title.replace(/\s*\(.*\)$/, ''),
   ...stopExtras[i]!,
 }));
@@ -150,7 +152,7 @@ const habits = [
   <section class="section" id="why" aria-labelledby="known-title">
     <div class="container split">
       <figure class="photo">
-        <img src={samplePhotos.teacherWithChild.src} srcset={samplePhotos.teacherWithChild.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.teacherWithChild.alt} width="800" height="600" loading="lazy" decoding="async" />
+        <img src={samplePhotos.classroom.src} srcset={samplePhotos.classroom.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.classroom.alt} width="800" height="600" loading="lazy" decoding="async" />
         <span class="sample-tag">Sample photo</span>
       </figure>
       <div class="split-text">
@@ -169,7 +171,7 @@ const habits = [
       </figure>
       <div class="split-text">
         <h2 id="kg-title">Pre-KG and LKG are the easiest time to join</h2>
-        <p class="lede">The nursery has its own building on the campus, with classrooms for the youngest children.</p>
+        <p class="lede">The nursery has its own building on the campus.</p>
         <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Tell us your child’s age in years and months, and the office will guide you on the right class for this year.</p>
         <div class="btn-row">
           <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener"><WaIcon />Ask about Pre-KG or LKG</a>
@@ -196,8 +198,8 @@ const habits = [
   <section class="section" aria-labelledby="life-title">
     <div class="container split">
       <figure class="photo">
-        <img src={photos.lifePongal.src} alt={photos.lifePongal.alt} width="1200" height="800" loading="lazy" decoding="async" />
-        <figcaption>Pongal on the Maruthi campus</figcaption>
+        <img src={samplePhotos.play.src} srcset={samplePhotos.play.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.play.alt} width="800" height="600" loading="lazy" decoding="async" />
+        <span class="sample-tag">Sample photo</span>
       </figure>
       <div class="split-text">
         <h2 id="life-title">Habits that last longer than marks</h2>
@@ -238,12 +240,14 @@ const habits = [
 
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-grid">
-      <div class="faq-side">
-        <h2 id="faq-title">Questions parents ask</h2>
+      <h2 id="faq-title" class="faq-title">Questions parents ask</h2>
+      <div class="faq-list">
+        <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
+      </div>
+      <div class="faq-ask">
         <p>Didn’t find your question?</p>
         <a class="btn btn--secondary" href={askUrl} target="_blank" rel="noopener"><WaIcon />Ask on WhatsApp</a>
       </div>
-      <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
     </div>
   </section>
 
@@ -709,22 +713,31 @@ const habits = [
     display: grid;
     gap: 1.5rem clamp(2rem, 6vw, 6rem);
   }
+  .faq-title {
+    margin: 0;
+    max-width: 10ch;
+  }
+  .faq-ask p {
+    margin: 0 0 0.75rem;
+    color: var(--ink-2);
+  }
+  /* Wide screens: the heading and the WhatsApp ask stay in the left
+     column while the questions scroll past on the right. */
   @media (min-width: 960px) {
     .faq-grid {
       grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+      grid-template-rows: auto 1fr;
       align-items: start;
     }
-    .faq-side {
-      position: sticky;
-      top: calc(var(--header-h) + 2rem);
+    .faq-title {
+      grid-area: 1 / 1;
     }
-  }
-  .faq-side h2 {
-    max-width: 10ch;
-  }
-  .faq-side p {
-    margin: 1.25rem 0 0.75rem;
-    color: var(--ink-2);
+    .faq-ask {
+      grid-area: 2 / 1;
+    }
+    .faq-list {
+      grid-area: 1 / 2 / 3 / 3;
+    }
   }
 
   /* The close: a marigold band, the colour of the route, with the main
