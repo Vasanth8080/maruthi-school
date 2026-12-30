@@ -47,7 +47,8 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
         <h3>Message</h3>
         <ul class="plain">
           <li><a href={visitUrl} target="_blank" rel="noopener">WhatsApp the school office</a></li>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>School office</span> <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></li>
+          <li><span>Admissions</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
         <h3 class="follow">Follow us</h3>
         <ul class="plain">

@@ -48,12 +48,18 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
+  // Admissions line (also WhatsApp) plus the school office's own numbers, from the school team (Dec 2026).
   phones: [
-    { label: 'School Office & Admissions', display: contacts.general.display, tel: contacts.general.tel },
+    { label: 'Admissions, call or WhatsApp', display: contacts.general.display, tel: contacts.general.tel },
+    { label: 'School office', display: '+91 98438 00102', tel: '+919843800102' },
+    { label: 'School office', display: '+91 98438 08107', tel: '+919843808107' },
   ],
+  schoolOffice: { display: '+91 98438 00102', tel: '+919843800102' },
   primaryPhone: contacts.general,
   whatsapp: contacts.general.whatsapp,
   email: 'maruthigroupofinstitution@gmail.com',
+  /** The school office's own email, from the school team (Dec 2026). */
+  schoolEmail: 'maruthimatric20@gmail.com',
   officeHours: 'Please contact the school office to confirm opening hours and arrange a visit.',
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/maruthigroupofinstitution' },
