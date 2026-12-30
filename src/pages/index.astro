@@ -325,7 +325,7 @@ const habits = [
   .hero h1 {
     max-width: 14ch;
     margin-bottom: 1.25rem;
-    font-size: clamp(2.6rem, 1.6rem + 4vw, 5rem);
+    font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.5rem);
     line-height: 1.02;
     letter-spacing: -0.025em;
   }
@@ -369,6 +369,7 @@ const habits = [
   .stop-sign strong {
     font-size: var(--fs-xl);
     line-height: 1.1;
+    white-space: nowrap;
   }
   .stop-sign > span:last-child {
     font-size: var(--fs-sm);
@@ -384,6 +385,9 @@ const habits = [
     }
     .stop-sign > span:last-child {
       display: none;
+    }
+    .stop-sign strong {
+      font-size: 1.3rem;
     }
     .hero-grid {
       padding-top: 2.5rem;
@@ -416,8 +420,9 @@ const habits = [
     .stop-sign {
       grid-column: 2;
       justify-self: start;
+      max-width: 21rem;
       margin-left: -3rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: -0.25rem;
     }
   }
   .facts {
