@@ -37,7 +37,7 @@ const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)
 const stagePhotos = [
   { photo: samplePhotos.kgColouring, pos: '50% 70%', classes: 'Pre-KG, LKG, UKG' },
   { photo: photos.schoolReading, pos: '55% 30%', classes: 'Classes 1 to 5' },
-  { photo: samplePhotos.classroom, pos: '50% 40%', classes: 'Classes 6 to 10' },
+  { photo: photos.schoolStudents, pos: '50% 30%', classes: 'Classes 6 to 10' },
   { photo: photos.schoolStudentCorridor, pos: '50% 25%', classes: 'Classes 11 and 12' },
 ];
 const stages = schoolStages.map((s, i) => ({
@@ -127,7 +127,7 @@ const hero = photos.schoolStudentsHero;
 
   <section class="section teach" id="why">
     <div class="container split-wide">
-      <FramedPhoto photo={photos.schoolReading} ratio="4 / 5" pos="45% 40%" sizes="(min-width: 900px) 40vw, 100vw" />
+      <FramedPhoto photo={samplePhotos.classroom} ratio="4 / 5" pos="50% 50%" sizes="(min-width: 900px) 40vw, 100vw" />
       <div>
         <h2>Small classes, so the teacher notices</h2>
         <p class="lede-p">A teacher who knows the child notices when an idea is unclear, invites the question and gives useful feedback. With about 30 children in a class, that happens every day.</p>
@@ -490,7 +490,7 @@ const hero = photos.schoolStudentsHero;
   .stage-photo img {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     background: var(--paper-2);
   }
@@ -542,6 +542,10 @@ const hero = photos.schoolStudentsHero;
   }
   .classes-more {
     margin: 2rem 0 0;
+  }
+  /* With no news between them, the two white sections share one gap. */
+  .classes + .teach {
+    padding-top: 0;
   }
   .classes-more a {
     font-weight: 600;
@@ -859,7 +863,7 @@ const hero = photos.schoolStudentsHero;
   .visit-kid {
     display: block;
     justify-self: center;
-    width: min(70vw, 22rem);
+    width: min(58vw, 18rem);
     height: auto;
   }
   @media (min-width: 900px) {
