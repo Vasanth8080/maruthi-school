@@ -1,11 +1,12 @@
 ---
 /**
- * School homepage, made like a school poster. Two devices carry it from top
- * to bottom: big condensed words with students standing in front of them
- * (the name in the hero, the class numbers on the stage cards, the motto at
- * the close), and the mint floor that people and photos stand on. The order
- * follows a parent's questions: is my child known here, which class, what
- * do they learn, and how do we come and see it.
+ * School homepage, in daylight. The page follows a parent's questions in
+ * order: who are you, which class is my child's, will the teacher know my
+ * child, what do they learn, how do we get there, and how do we come and
+ * see it. One device carries it: the school route, a marigold road (the
+ * colour of the crest and of the school buses) with a stop for each stage
+ * from Pre-KG to Class 12. Real school photos are used wherever one fits;
+ * where none does yet, a free sample photo is used and labelled as one.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
@@ -23,8 +24,7 @@ import { getCurrentPeople } from '../content/repository';
 
 const hasHead = getCurrentPeople({ institution: 'school', roles: ['Principal', 'Correspondent'] }).length > 0;
 
-// The home page keeps the questions a parent asks before a visit; the rest
-// are answered by the sections themselves.
+// The home page keeps the questions a parent asks before a visit.
 const homeQuestions = [
   'My child is small. Which class should they join?',
   'What if my child cries in the first few days?',
@@ -48,24 +48,28 @@ const kgUrl = whatsappUrl('Hello, I would like to know about Pre-KG / LKG admiss
 const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)? My child will be in class ___.');
 const askUrl = whatsappUrl('Hello, I have a question about Maruthi School: ___', 'school');
 
-// The strip under the students. "Education: Matriculation" says less to a
-// parent than the public exams the school prepares for.
+// "Education: Matriculation" says less to a parent than the public exams.
 const facts = schoolStatusFacts.map((f) =>
   f.label === 'Education' ? { label: 'Public exams', value: 'SSLC and HSC' } : f,
 );
 
-// The four stages. The class numbers are the poster type here, the way
-// MARUTHI is in the hero, and the colour deepens as the child grows.
-const stageExtras = [
-  { range: 'KG', photo: samplePhotos.kgColouring, pos: '50% 70%' },
-  { range: '1–5', photo: photos.schoolReading, pos: '55% 30%' },
-  { range: '6–10', photo: samplePhotos.schoolKids, pos: '50% 35%' },
-  { range: '11–12', photo: photos.schoolStudentCorridor, pos: '50% 22%' },
+interface StopPhoto {
+  src: string;
+  srcset?: string;
+  alt: string;
+}
+// A stop on the school route for each stage, with the classes it covers
+// and a photo of children about that age.
+const stopExtras: { classes: string; photo: StopPhoto; pos: string }[] = [
+  { classes: 'Pre-KG, LKG and UKG', photo: samplePhotos.kgColouring, pos: '50% 65%' },
+  { classes: 'Classes 1 to 5', photo: samplePhotos.writing, pos: '50% 40%' },
+  { classes: 'Classes 6 to 10', photo: photos.schoolStudents, pos: '50% 30%' },
+  { classes: 'Classes 11 and 12', photo: photos.schoolStudentCorridor, pos: '50% 22%' },
 ];
-const stages = schoolStages.map((s, i) => ({
+const stops = schoolStages.map((s, i) => ({
   ...s,
   name: s.title.replace(/\s*\(.*\)$/, ''),
-  ...stageExtras[i]!,
+  ...stopExtras[i]!,
 }));
 
 const habits = [
@@ -74,7 +78,6 @@ const habits = [
   { title: 'Making things', text: 'Drawing, craft, music and activities.' },
   { title: 'Respect and kindness', text: 'Honest with elders, teachers and friends.' },
 ];
-const hero = photos.schoolStudentsHero;
 ---
 
 <BaseLayout
@@ -84,90 +87,104 @@ const hero = photos.schoolStudentsHero;
   institution="school"
   jsonLd={jsonLd}
 >
-  <section class="poster on-dark" aria-labelledby="hero-title">
-    <div class="container poster-stage">
-      <p class="poster-word" aria-hidden="true">Maruthi</p>
-      <div class="poster-kids">
-        <img
-          src="/images/school/students-cutout.webp"
-          srcset="/images/school/students-cutout-720.webp 720w, /images/school/students-cutout.webp 1195w"
-          sizes="(min-width: 960px) 56vw, 100vw"
-          alt={hero.alt}
-          width="1195"
-          height="808"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </div>
-      <div class="poster-text">
-        <h1 id="hero-title">Every child here is known by name.</h1>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <h1 id="hero-title">Your child, known by name, from Pre-KG to Class 12</h1>
+        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Classes are about 30 children, the STEM lab is part of the timetable, and your child stays in one school all the way.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="btn btn--secondary" href="/admissions/#enquire">Admission Enquiry</a>
         </div>
       </div>
+      <figure class="hero-photo">
+        <img
+          src={photos.schoolReading.src}
+          alt={photos.schoolReading.alt.replace('School students', 'Maruthi students in uniform')}
+          width="1600"
+          height="1068"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </figure>
     </div>
-    <dl class="strip" aria-label="The school at a glance">
-      <div class="container strip-row">
+    <div class="container">
+      <dl class="facts" aria-label="The school at a glance">
         {facts.map((f) => (
           <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
         ))}
-      </div>
-    </dl>
+      </dl>
+    </div>
   </section>
 
-  <section class="section known" id="why" aria-labelledby="known-title">
-    <div class="container split-wide">
-      <figure class="floor floor--sample">
-        <img src={samplePhotos.classroom.src} srcset={samplePhotos.classroom.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.classroom.alt} width="800" height="600" loading="lazy" decoding="async" />
-        <span class="stage-sample">Sample photo</span>
+  <section class="section route-sec" id="stages" aria-labelledby="route-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="route-title">One school, all the way to Class 12</h2>
+        <p>There is no new school to find after Class 5, 8 or 10. Choose your child’s stop to see what they learn there.</p>
+      </div>
+      <ol class="route" data-reveal>
+        {stops.map((s) => (
+          <li class="stop">
+            <span class="stop-dot" aria-hidden="true"></span>
+            <a class="stop-card" href={s.url}>
+              <span class="stop-photo">
+                <img src={s.photo.src} srcset={s.photo.srcset} sizes="(min-width: 960px) 22vw, 80vw" alt="" width="800" height="560" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
+                {s.photo.srcset && <span class="sample-tag">Sample photo</span>}
+              </span>
+              <span class="stop-body">
+                <span class="stop-classes">{s.classes}</span>
+                <span class="stop-name">{s.name}</span>
+                <span class="stop-text">{s.descriptor}</span>
+                <span class="stop-next">{s.leadsTo}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
+
+  <section class="section" id="why" aria-labelledby="known-title">
+    <div class="container split">
+      <figure class="photo">
+        <img src={samplePhotos.teacherWithChild.src} srcset={samplePhotos.teacherWithChild.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.teacherWithChild.alt} width="800" height="600" loading="lazy" decoding="async" />
+        <span class="sample-tag">Sample photo</span>
       </figure>
-      <div>
+      <div class="split-text">
         <h2 id="known-title">Small classes, so the teacher notices</h2>
-        <p class="lede-p">With about 30 children in a class, the teacher checks each child’s notebook, hears each child read and notices when an idea is unclear.</p>
+        <p class="lede">With about 30 children in a class, the teacher checks each child’s notebook, hears each child read and notices when an idea is unclear.</p>
         <p>You are part of it too. Ask your child to explain a new idea or show you work they are proud of. Regular tests and talks with the class teacher show you what is understood and what needs more practice.</p>
         <p><a class="link-arrow" href="/parents/">How we work with parents</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section classes" id="stages" aria-labelledby="classes-title">
-    <div class="container">
-      <div class="classes-head">
-        <h2 id="classes-title">Find your child’s class</h2>
-        <p>One school all the way, so there is no new school to find after Class 5, 8 or 10. Choose a stage to see what children learn there.</p>
+  <section class="section section--sky" id="kindergarten" aria-labelledby="kg-title">
+    <div class="container split split--flip">
+      <figure class="photo">
+        <img src={photos.nurseryBuilding.src} alt={photos.nurseryBuilding.alt} width="1280" height="960" loading="lazy" decoding="async" />
+      </figure>
+      <div class="split-text">
+        <h2 id="kg-title">Pre-KG and LKG are the easiest time to join</h2>
+        <p class="lede">The nursery has its own building on the campus, with classrooms for the youngest children.</p>
+        <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Tell us your child’s age in years and months, and the office will guide you on the right class for this year.</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener"><WaIcon />Ask about Pre-KG or LKG</a>
+        </div>
       </div>
-      <ul class="stages" data-reveal>
-        {stages.map((s) => (
-          <li>
-            <a class="stage" href={s.url}>
-              <span class="stage-photo">
-                <img src={s.photo.src} srcset={s.photo.srcset} sizes="(min-width: 1100px) 25vw, (min-width: 640px) 50vw, 82vw" alt="" width="800" height="600" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
-                {s.photo.srcset && <span class="stage-sample">Sample photo</span>}
-              </span>
-              <span class="stage-body">
-                <span class="stage-range" aria-hidden="true">{s.range}</span>
-                <span class="stage-name">{s.name}</span>
-                <span class="stage-text">{s.descriptor}</span>
-                <span class="stage-next">{s.leadsTo}</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
     </div>
   </section>
 
-  <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
-
-  <section class="section stem on-dark" id="stem" aria-labelledby="stem-title">
+  <section class="section stem" id="stem" aria-labelledby="stem-title">
     <div class="container">
-      <div class="stem-head">
+      <div class="sec-head sec-head--dark">
         <h2 id="stem-title">The STEM lab is part of the timetable</h2>
         <p>Maruthi set up its own STEM lab early and built it into regular lessons, so children test ideas in science and mathematics instead of only reading about them.</p>
       </div>
-      <p class="stem-line" aria-hidden="true"><span>Ask why.</span> <span>Try it.</span> <span>Explain it.</span></p>
-      <ul class="stem-steps">
+      <ul class="verbs">
         <li><h3>Ask why</h3><p>A familiar question becomes the way into a science or maths idea.</p></li>
         <li><h3>Try it</h3><p>Children test it, measure what happens and think of a better way.</p></li>
         <li><h3>Explain it</h3><p>Saying the result in their own words joins understanding to confidence.</p></li>
@@ -176,33 +193,40 @@ const hero = photos.schoolStudentsHero;
     </div>
   </section>
 
-  <section class="section kg" id="kindergarten" aria-labelledby="kg-title">
-    <div class="container split-wide split-wide--flip">
-      <figure class="floor">
-        <img src={photos.nurseryBuilding.src} alt={photos.nurseryBuilding.alt} width="1280" height="960" loading="lazy" decoding="async" />
+  <section class="section" aria-labelledby="life-title">
+    <div class="container split">
+      <figure class="photo">
+        <img src={photos.lifePongal.src} alt={photos.lifePongal.alt} width="1200" height="800" loading="lazy" decoding="async" />
+        <figcaption>Pongal on the Maruthi campus</figcaption>
       </figure>
-      <div>
-        <h2 id="kg-title">Pre-KG and LKG: the best time to join</h2>
-        <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Activities build early language, number sense, coordination and confidence.</p>
-        <p>Tell us your child’s age in years and months and the class you are considering. The office will guide you on age rules for this year.</p>
-        <div class="btn-row">
-          <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener"><WaIcon />Ask about Pre-KG or LKG</a>
-        </div>
+      <div class="split-text">
+        <h2 id="life-title">Habits that last longer than marks</h2>
+        <ul class="habits">
+          {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+        </ul>
+        <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
     </div>
   </section>
 
-  <section class="section life" aria-labelledby="life-title">
+  <section class="section section--sky campus" id="getting-here" aria-labelledby="campus-title">
     <div class="container">
-      <h2 id="life-title">Habits that last longer than marks</h2>
-      <figure class="floor floor--wide">
-        <img src={photos.lifePongal.src} alt={photos.lifePongal.alt} width="1200" height="800" loading="lazy" decoding="async" />
-        <figcaption>Pongal on the Maruthi campus</figcaption>
+      <figure class="campus-photo">
+        <img src={photos.campusAerialFront.src} alt={photos.schoolBuilding.alt} width="1920" height="1080" loading="lazy" decoding="async" />
       </figure>
-      <ul class="habit-list">
-        {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
-      </ul>
-      <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
+      <div class="campus-grid">
+        <div>
+          <h2 id="campus-title">On NH 79, with the hills behind</h2>
+          <p>The school is at Manivizhundhan South, near Thalaivasal and Attur, with a large playground in front of the main building.</p>
+          <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Directions on Google Maps</a></p>
+        </div>
+        <div class="bus">
+          <img class="bus-photo" src={photos.buses.src} alt={photos.buses.alt} width="1200" height="545" loading="lazy" decoding="async" />
+          <h3>School buses</h3>
+          <p>Maruthi buses bring children in from nearby towns and villages. Tell us your area, and the office will tell you if a bus passes near you.</p>
+          <a class="btn btn--secondary" href={busUrl} target="_blank" rel="noopener"><WaIcon />Ask about a bus</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -223,39 +247,26 @@ const hero = photos.schoolStudentsHero;
     </div>
   </section>
 
-  <section class="closing on-dark" aria-labelledby="visit-title" data-reveal>
-    <div class="container closing-grid">
-      <div class="closing-stage">
-        <p class="motto-label">Our school motto</p>
-        <p class="motto-words"><span>Empathy</span> <span>Emulate</span> <span>Excel</span></p>
-        <img
-          class="closing-kid"
-          src="/images/school/student-thumbsup-cutout.webp"
-          srcset="/images/school/student-thumbsup-cutout-480.webp 480w, /images/school/student-thumbsup-cutout.webp 818w"
-          sizes="(min-width: 900px) 24rem, 60vw"
-          alt={photos.schoolStudentCorridor.alt.replace(' in a corridor', '')}
-          width="818"
-          height="1025"
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-      <div class="closing-text">
+  <section class="visit" aria-labelledby="visit-title">
+    <div class="container visit-grid">
+      <div class="visit-text">
         <h2 id="visit-title">Come and see the school with your child</h2>
         <p>Meet the teachers, see the STEM lab and the classrooms, and ask anything. {site.officeHours}</p>
         <div class="btn-row">
-          <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
-          <a class="btn btn--secondary" href={busUrl} target="_blank" rel="noopener"><WaIcon />Is there a bus near you?</a>
+          <a class="btn btn--dark" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
+          <a class="link-arrow" href="/contact/">Contact the school office</a>
         </div>
-        <p class="closing-where">On NH 79 at Manivizhundhan South, near Thalaivasal and Attur. <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a></p>
+        <p class="motto">The school motto: Empathy, Emulate, Excel.</p>
       </div>
+      <figure class="visit-photo">
+        <img src={photos.campusMain.src} alt={photos.campusMain.alt} width="1920" height="1233" loading="lazy" decoding="async" />
+      </figure>
     </div>
   </section>
 </BaseLayout>
 
 <script>
-  // The stage ladder and the closing poster play once, when they come into
-  // view. Without IntersectionObserver they are shown at once.
+  // The school route draws itself once, when it comes into view.
   const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
   if (!('IntersectionObserver' in window)) {
     els.forEach((el) => el.classList.add('is-in'));
@@ -269,479 +280,361 @@ const hero = photos.schoolStudentsHero;
           }
         }
       },
-      { threshold: 0.3 },
+      { threshold: 0.2 },
     );
     els.forEach((el) => io.observe(el));
   }
 </script>
 
 <style>
-  /* The poster. "Maruthi" is set to fill the container width (the word is
-     3.06em wide in Anek Tamil at its narrowest), and the students stand in
-     front of it. The photo was taken on a dark ground, so it sits on the
-     vest navy without a halo. */
-  .poster {
-    --word: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 3.06);
-    position: relative;
-    overflow: hidden;
-    background: var(--vest);
-    color: var(--lc-text);
+  /* Hero: the words on the left, a real photo of Maruthi students on the
+     right, and the four facts a parent asks first underneath. */
+  .hero {
+    padding-block: clamp(1.75rem, 1rem + 3vw, 4rem) 0;
   }
-  .poster-stage {
+  .hero-grid {
     display: grid;
-    padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
-  }
-  .poster-word {
-    grid-area: 1 / 1;
-    margin: 0;
-    font-family: var(--f-display);
-    font-size: var(--word);
-    font-stretch: 75%;
-    font-weight: 800;
-    line-height: 0.72;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    color: #fff;
-    white-space: nowrap;
-    user-select: none;
-  }
-  .poster-kids {
-    position: relative;
-    z-index: 1;
-    grid-area: 2 / 1;
-    margin: calc(var(--word) * -0.34) auto 0;
-    width: 100%;
-  }
-  .poster-kids img {
-    display: block;
-    width: 100%;
-    height: auto;
-    /* The photo ends at the girls' skirts; the mint strip covers that edge. */
-    mask-image: linear-gradient(to bottom, #000 88%, transparent);
-  }
-  .poster-text {
-    grid-area: 3 / 1;
-    position: relative;
-    z-index: 2;
-    padding-block: 1.75rem 2.5rem;
-  }
-  .poster h1 {
-    margin: 0 0 1.75rem;
-    max-width: 12ch;
-    font-size: clamp(2.75rem, 1.6rem + 3.6vw, 5rem);
-    font-weight: 750;
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-    color: #fff;
-  }
-  .poster-text .btn-row {
-    gap: 0.75rem 1.5rem;
-  }
-  .poster .link-arrow {
-    color: #fff;
-  }
-  /* Wide screens: the words on the left, the students on the right,
-     standing on the mint strip and over the lower half of the name. */
-  @media (min-width: 960px) {
-    .poster-stage {
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      grid-template-rows: auto auto;
-      column-gap: clamp(1.5rem, 3vw, 3rem);
-    }
-    .poster-word {
-      grid-area: 1 / 1 / 2 / 3;
-    }
-    /* The students span both columns from the right, tall enough that
-       their heads come up over the lower half of the name. */
-    .poster-kids {
-      grid-area: 1 / 1 / 3 / 3;
-      align-self: end;
-      justify-self: end;
-      width: min(66%, 54rem);
-      margin: 0;
-    }
-    .poster-kids img {
-      mask-image: none;
-    }
-    .poster-text {
-      grid-area: 2 / 1;
-      align-self: end;
-      max-width: 27rem;
-      padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
-    }
-  }
-
-  /* The mint strip: the four facts, set in the poster's type, on the
-     shirt colour, with the students standing on it. */
-  .strip {
-    position: relative;
-    z-index: 3;
-    margin: 0;
-    background: var(--mint);
-    color: var(--vest-deep);
-    border-top: 3px solid var(--vest-deep);
-  }
-  .strip-row {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem 1.5rem;
-    padding-block: 1.25rem;
-  }
-  @media (min-width: 720px) {
-    .strip-row {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding-block: 1.5rem;
-    }
-  }
-  .strip dt {
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--vest-2);
-  }
-  .strip dd {
-    margin: 0.1rem 0 0;
-    font-size: clamp(1.35rem, 1rem + 1.4vw, 2.25rem);
-    font-stretch: 75%;
-    font-weight: 800;
-    line-height: 1.05;
-    color: var(--vest-deep);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    /* The entrance: the name rises, then the students step up. The
-       students move without fading, so on a slow connection the photo
-       never waits on the animation. */
-    .poster-word {
-      animation: rise 900ms var(--ease-out) both;
-    }
-    .poster-kids {
-      animation: step 900ms 180ms var(--ease-out) both;
-    }
-    @keyframes rise {
-      from {
-        opacity: 0;
-        transform: translateY(12%);
-      }
-    }
-    @keyframes step {
-      from {
-        transform: translateY(6%);
-      }
-    }
-  }
-
-  /* Section headings sit one clear step below the hero. Poster scale is
-     kept for three things only: the name, the class numbers and the motto. */
-  h2 {
-    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
-    line-height: 0.95;
-    letter-spacing: -0.015em;
-  }
-
-  /* The mint floor: every photo on the page stands on a mint strip with a
-     navy rule, the way the students stand on the strip in the hero. */
-  .floor {
-    position: relative;
-    margin: 0;
-  }
-  .floor img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background: var(--paper-2);
-  }
-  .floor::after {
-    content: '';
-    display: block;
-    height: clamp(0.75rem, 1vw, 1.25rem);
-    border-top: 3px solid var(--vest-deep);
-    background: var(--mint);
-  }
-  .floor figcaption {
-    order: 3;
-    margin-top: 0.75rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-  .floor--wide {
-    display: flex;
-    flex-direction: column;
-    margin-block: clamp(1.75rem, 1rem + 2vw, 2.75rem);
-  }
-  .floor--wide::after {
-    order: 2;
-  }
-  .floor--wide img {
-    aspect-ratio: 4 / 3;
-    object-position: 80% 50%;
-  }
-  @media (min-width: 720px) {
-    .floor--wide img {
-      aspect-ratio: 21 / 9;
-    }
-  }
-
-  /* Photo and words side by side. */
-  .split-wide {
-    display: grid;
-    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
     align-items: center;
   }
-  @media (min-width: 900px) {
-    .split-wide {
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
-    }
-    .split-wide--flip > :first-child {
-      order: 2;
+  @media (min-width: 960px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
     }
   }
-  .split-wide h2 {
-    max-width: 16ch;
+  .hero h1 {
+    max-width: 15ch;
+    margin-bottom: 1.25rem;
   }
-  .lede-p {
+  .hero-lede {
+    max-width: 34rem;
+    margin-bottom: 1.75rem;
     font-size: var(--fs-lg);
     line-height: 1.5;
     color: var(--ink-2);
   }
-  /* The four stages are the way in. The class numbers are set at poster
-     size and stand over the bottom of each photo, the way the students
-     stand over MARUTHI. The colour deepens from shirt mint to vest navy as
-     the child grows. */
-  .classes {
-    padding-top: 0;
+  .hero-photo {
+    position: relative;
+    isolation: isolate;
+    margin: 0 0.75rem 0.75rem 0;
   }
-  .classes-head {
+  .hero-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    background: var(--paper-2);
+  }
+  /* The school route starts here: a marigold block behind the photo. */
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0.75rem -0.75rem -0.75rem 0.75rem;
+    border-radius: var(--r-lg);
+    background: var(--mint);
+    z-index: -1;
+  }
+  .facts {
     display: grid;
-    gap: 1rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-    margin-bottom: clamp(1.5rem, 1rem + 2vw, 3rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
   }
-  @media (min-width: 960px) {
-    .classes-head {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    }
-  }
-  .classes-head h2 {
-    margin: 0;
-  }
-  .classes-head p {
-    margin: 0;
-    max-width: 30rem;
-    color: var(--ink-2);
-  }
-  .stages {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-  }
-  /* Phones: one row that scrolls sideways, so all four stages fit in about
-     one screen and the next card peeks in. */
-  @media (max-width: 639px) {
-    .stages {
-      grid-auto-flow: column;
-      grid-auto-columns: 82%;
-      overflow-x: auto;
-      overscroll-behavior-x: contain;
-      scroll-snap-type: x mandatory;
-      scroll-padding-inline: var(--gutter);
-      margin-inline: calc(-1 * var(--gutter));
-      padding-inline: var(--gutter);
-      padding-bottom: 0.5rem;
-    }
-    .stages > li {
-      scroll-snap-align: start;
-    }
-  }
-  @media (min-width: 640px) {
-    .stages {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1100px) {
-    .stages {
+  @media (min-width: 720px) {
+    .facts {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
-  .stages > li {
+  .facts dt {
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+  .facts dd {
+    margin: 0.15rem 0 0;
+    font-size: var(--fs-lg);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .sec-head {
+    display: grid;
+    gap: 0.75rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem);
+  }
+  @media (min-width: 960px) {
+    .sec-head {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    }
+  }
+  .sec-head h2 {
+    margin: 0;
+    max-width: 18ch;
+  }
+  .sec-head p {
+    margin: 0;
+    max-width: 32rem;
+    color: var(--ink-2);
+  }
+  .section--sky {
+    background: var(--paper-2);
+  }
+
+  /* The school route. A marigold road with a dashed centre line runs past a
+     stop for each stage: down the left side on phones, across the top on
+     wide screens. Each stop is a card with a photo of children that age. */
+  .route-sec {
+    background: var(--paper-2);
+  }
+  .route {
+    --road: 14px;
+    --dot: 26px;
+    position: relative;
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 calc(var(--dot) + 1.25rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .route::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc((var(--dot) - var(--road)) / 2);
+    width: var(--road);
+    border-radius: var(--road);
+    background:
+      repeating-linear-gradient(to bottom, #fff 0 10px, transparent 10px 22px) center / 2px 100% no-repeat,
+      var(--mint);
+    transform-origin: top;
+  }
+  .stop {
+    position: relative;
     display: flex;
   }
-  .stage {
-    --tone: var(--mint);
-    --tone-ink: var(--vest-deep);
-    --tone-soft: var(--vest-2);
+  .stop-dot {
+    position: absolute;
+    left: calc(-1 * (var(--dot) + 1.25rem));
+    top: 1.25rem;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: #fff;
+    border: 5px solid var(--vest);
+  }
+  @media (min-width: 960px) {
+    .route {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      padding: calc(var(--dot) + 1.25rem) 0 0;
+    }
+    .route::before {
+      top: calc((var(--dot) - var(--road)) / 2);
+      bottom: auto;
+      left: 0;
+      right: 0;
+      width: auto;
+      height: var(--road);
+      background:
+        repeating-linear-gradient(to right, #fff 0 10px, transparent 10px 22px) center / 100% 2px no-repeat,
+        var(--mint);
+      transform-origin: left;
+    }
+    .stop-dot {
+      left: 1.25rem;
+      top: calc(-1 * (var(--dot) + 1.25rem));
+    }
+  }
+  .stop-card {
     flex: 1;
     display: flex;
     flex-direction: column;
-    background: var(--tone);
-    color: var(--tone-soft);
-    text-decoration: none;
-  }
-  .stages > li:nth-child(2) .stage {
-    --tone: var(--mint-2);
-  }
-  .stages > li:nth-child(3) .stage {
-    --tone: var(--thread);
-    --tone-ink: #fff;
-    --tone-soft: #e8edf8;
-  }
-  .stages > li:nth-child(4) .stage {
-    --tone: var(--vest);
-    --tone-ink: #fff;
-    --tone-soft: var(--lc-text);
-  }
-  .stage:hover {
-    color: var(--tone-soft);
-  }
-  .stage-photo {
-    position: relative;
-    display: block;
     overflow: hidden;
-  }
-  .stage-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    background: var(--paper-2);
-    transition: transform 400ms var(--ease-out);
+    border-radius: var(--r);
+    background: #fff;
+    color: var(--ink-2);
+    text-decoration: none;
+    box-shadow: var(--shadow);
+    transition: transform 200ms var(--ease-out);
   }
   @media (hover: hover) and (pointer: fine) {
-    .stage:hover .stage-photo img {
-      transform: scale(1.04);
+    .stop-card:hover {
+      transform: translateY(-4px);
+      color: var(--ink-2);
+    }
+    .stop-card:hover .stop-name {
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.15em;
     }
   }
-  .stage-sample {
+  .stop-card:active {
+    transform: scale(0.98);
+  }
+  .stop-photo {
+    position: relative;
+    display: block;
+  }
+  .stop-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    background: var(--paper-2);
+  }
+  .stop-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1.25rem 1.4rem;
+  }
+  .stop-classes {
+    align-self: flex-start;
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--vest-deep);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  .stop-name {
+    margin-top: 0.3rem;
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .stop-text {
+    font-size: var(--fs-sm);
+    line-height: 1.5;
+  }
+  .stop-next {
+    margin-top: auto;
+    padding-top: 0.75rem;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    color: var(--vest);
+  }
+  .sample-tag {
     position: absolute;
     left: 0.75rem;
     top: 0.75rem;
     padding: 0.2rem 0.6rem;
     border-radius: 999px;
-    background: rgb(17 25 57 / 82%);
+    background: rgb(27 25 70 / 82%);
     color: #fff;
     font-size: 0.75rem;
     font-weight: 600;
   }
-  .stage-body {
-    position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-    padding: 0 clamp(1.25rem, 1rem + 1vw, 1.75rem) clamp(1.25rem, 1rem + 1vw, 1.75rem);
-  }
-  .stage-range {
-    margin-top: -0.42em;
-    font-size: clamp(4rem, 2.6rem + 4vw, 6.5rem);
-    font-stretch: 75%;
-    font-weight: 800;
-    line-height: 0.8;
-    letter-spacing: -0.02em;
-    color: var(--tone-ink);
-  }
-  .stage-name {
-    margin-top: 0.4rem;
-    font-size: 1.35rem;
-    font-stretch: var(--w-display);
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--tone-ink);
-  }
-  .stage:hover .stage-name {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.15em;
-  }
-  .stage-text {
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-  }
-  .stage-next {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--tone-ink);
-  }
-  /* The ladder fills in as it comes into view: each stage's colour rises
-     from its floor, one after another, as a child moves up the school. */
+  /* The road draws along, then each stop lights up in turn. */
   @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .stages[data-reveal]:not(.is-in) .stage {
-      clip-path: inset(100% 0 0 0);
+    :global(html.js) .route[data-reveal]:not(.is-in)::before {
+      transform: scaleY(0);
     }
-    :global(html.js) .stages[data-reveal]:not(.is-in) .stage-range {
-      transform: translateY(18%);
+    :global(html.js) .route[data-reveal]:not(.is-in) .stop-dot {
+      transform: scale(0.4);
+      opacity: 0;
     }
-    .stages[data-reveal] .stage {
-      transition: clip-path 560ms var(--ease-out);
+    .route[data-reveal]::before {
+      transition: transform 900ms var(--ease-out);
     }
-    .stages[data-reveal] .stage-range {
-      transition: transform 480ms var(--ease-out);
+    .route[data-reveal] .stop-dot {
+      transition:
+        transform 300ms var(--ease-out),
+        opacity 300ms var(--ease-out);
     }
-    .stages > li:nth-child(2) .stage { transition-delay: 70ms; }
-    .stages > li:nth-child(3) .stage { transition-delay: 140ms; }
-    .stages > li:nth-child(4) .stage { transition-delay: 210ms; }
-    .stages > li:nth-child(1) .stage-range { transition-delay: 240ms; }
-    .stages > li:nth-child(2) .stage-range { transition-delay: 310ms; }
-    .stages > li:nth-child(3) .stage-range { transition-delay: 380ms; }
-    .stages > li:nth-child(4) .stage-range { transition-delay: 450ms; }
+    .stop:nth-of-type(1) .stop-dot { transition-delay: 150ms; }
+    .stop:nth-of-type(2) .stop-dot { transition-delay: 350ms; }
+    .stop:nth-of-type(3) .stop-dot { transition-delay: 550ms; }
+    .stop:nth-of-type(4) .stop-dot { transition-delay: 750ms; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 960px) {
+    :global(html.js) .route[data-reveal]:not(.is-in)::before {
+      transform: scaleX(0);
+    }
   }
 
-  /* STEM: the three verbs are one line at poster scale, with the plain
-     explanations under them. */
+  /* Photo and words side by side. */
+  .split {
+    display: grid;
+    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  @media (min-width: 900px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .split--flip > :first-child {
+      order: 2;
+    }
+  }
+  .split-text h2 {
+    max-width: 16ch;
+  }
+  .lede {
+    font-size: var(--fs-lg);
+    line-height: 1.5;
+    color: var(--ink);
+  }
+  .photo {
+    position: relative;
+    margin: 0;
+  }
+  .photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    background: var(--paper-2);
+  }
+  .photo figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-3);
+  }
+
+  /* STEM: the one indigo band in the page, with the three verbs large. */
   .stem {
     background: var(--vest);
     color: var(--lc-text);
   }
-  .stem-head {
-    display: grid;
-    gap: 1rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-  }
-  @media (min-width: 960px) {
-    .stem-head {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    }
-  }
-  .stem h2 {
-    margin: 0;
-    max-width: 18ch;
+  .sec-head--dark h2 {
     color: #fff;
   }
-  .stem-head p {
-    margin: 0;
-    max-width: 32rem;
+  .sec-head--dark p {
+    color: var(--lc-text);
   }
-  .stem-line {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.3em;
-    margin: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0 clamp(1.25rem, 1rem + 1vw, 2rem);
-    font-size: clamp(3rem, 1.8rem + 4.6vw, 6.5rem);
-    font-stretch: 75%;
-    font-weight: 800;
-    line-height: 0.9;
-    letter-spacing: -0.015em;
-    color: var(--mint);
-  }
-  .stem-steps {
+  .verbs {
     list-style: none;
-    margin: 0 0 1.5rem;
+    margin: 0 0 1.75rem;
     padding: 0;
     display: grid;
-    gap: 1.25rem 2rem;
+    gap: 1.5rem 2.5rem;
   }
   @media (min-width: 720px) {
-    .stem-steps {
+    .verbs {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .stem-steps h3 {
-    margin: 0 0 0.25rem;
+  .verbs li {
+    padding-top: 1.25rem;
+    border-top: 4px solid var(--mint);
+  }
+  .verbs h3 {
+    margin-bottom: 0.4rem;
+    font-size: var(--fs-2xl);
+    font-weight: 700;
+    line-height: 1.05;
     color: #fff;
   }
-  .stem-steps p {
+  .verbs p {
     margin: 0;
     color: var(--lc-text);
   }
@@ -749,33 +642,67 @@ const hero = photos.schoolStudentsHero;
     color: #fff;
   }
 
-  /* School life: the Pongal photo on its floor, then the habits as a plain
-     list on white. */
-  .life h2 {
-    max-width: 16ch;
-  }
-  .habit-list {
+  .habits {
     list-style: none;
     margin: 0 0 1.5rem;
     padding: 0;
     display: grid;
-    gap: 1.5rem 3rem;
+    gap: 1.25rem;
   }
-  @media (min-width: 720px) {
-    .habit-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .habits li {
+    padding-left: 1rem;
+    border-left: 4px solid var(--mint);
   }
-  .habit-list h3 {
-    margin-bottom: 0.25rem;
-    font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
-    font-stretch: 75%;
-    font-weight: 800;
-    color: var(--vest-deep);
+  .habits h3 {
+    margin-bottom: 0.2rem;
   }
-  .habit-list p {
+  .habits p {
     margin: 0;
     color: var(--ink-2);
+  }
+
+  /* Getting here: the real campus from the air, then the road and the bus. */
+  .campus-photo {
+    margin: 0 0 clamp(2rem, 1.5rem + 2vw, 3rem);
+  }
+  .campus-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
+    background: #fff;
+  }
+  @media (min-width: 720px) {
+    .campus-photo img {
+      aspect-ratio: 21 / 9;
+    }
+  }
+  .campus-grid {
+    display: grid;
+    gap: 2.5rem clamp(2.5rem, 6vw, 6rem);
+  }
+  @media (min-width: 900px) {
+    .campus-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+  }
+  .campus h2 {
+    max-width: 14ch;
+  }
+  .bus {
+    padding: 1.5rem;
+    border-radius: var(--r);
+    background: #fff;
+    border-top: 6px solid var(--mint);
+  }
+  .bus-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    object-fit: cover;
+    border-radius: var(--r-sm);
+    margin-bottom: 1.25rem;
   }
 
   .faq-grid {
@@ -800,102 +727,57 @@ const hero = photos.schoolStudentsHero;
     color: var(--ink-2);
   }
 
-  /* The closing poster answers the hero: the motto set large on vest navy,
-     with a student standing in front of it, then the visit. */
-  .closing {
-    overflow: hidden;
-    background: var(--vest-deep);
-    color: var(--lc-text);
+  /* The close: a marigold band, the colour of the route, with the main
+     building beside the invitation. */
+  .visit {
+    background: var(--mint);
+    color: var(--vest-deep);
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
   }
-  .closing-grid {
+  .visit-grid {
     display: grid;
-    gap: 0 clamp(2rem, 5vw, 4rem);
+    gap: 2rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
   }
   @media (min-width: 900px) {
-    .closing-grid {
+    .visit-grid {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
     }
   }
-  .closing-stage {
-    --size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 3.1);
-    display: grid;
-    padding-top: clamp(3rem, 2rem + 4vw, 6rem);
-  }
-  @media (min-width: 900px) {
-    .closing-stage {
-      --size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 6.6);
-      order: 2;
-    }
-  }
-  .motto-label {
-    grid-area: 1 / 1;
-    margin: 0 0 0.75rem;
-    font-weight: 600;
-    color: var(--mint);
-  }
-  .motto-words {
-    grid-area: 2 / 1;
-    display: grid;
-    margin: 0;
-    font-size: var(--size);
-    font-stretch: 75%;
-    font-weight: 800;
-    line-height: 0.82;
-    letter-spacing: -0.01em;
-    text-transform: uppercase;
-    color: #fff;
-  }
-  .closing-kid {
-    grid-area: 2 / 1;
-    position: relative;
-    align-self: end;
-    justify-self: end;
-    width: min(62%, 22rem);
-    height: auto;
-    margin-top: calc(var(--size) * 1.1);
-  }
-  .closing-text {
-    padding-block: 2.5rem clamp(3rem, 2rem + 4vw, 6rem);
-  }
-  @media (min-width: 900px) {
-    .closing-text {
-      align-self: center;
-    }
-  }
-  .closing h2 {
+  .visit h2 {
     max-width: 14ch;
-    color: #fff;
+    color: var(--vest-deep);
   }
-  .closing p {
+  .visit p {
     max-width: 32rem;
   }
-  .closing .btn-row {
+  .visit .btn-row {
     margin-block: 1.75rem 1.5rem;
   }
-  .closing-where {
-    font-size: var(--fs-sm);
+  .btn--dark {
+    --_bg: var(--vest-deep);
+    --_bd: var(--vest-deep);
+    --_fg: #fff;
   }
-  .closing-where a {
-    color: #fff;
+  .btn--dark:hover {
+    --_bg: var(--vest);
+    --_bd: var(--vest);
   }
-  /* The close replays the hero's entrance: the motto rises, then the
-     student steps up in front of it. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .closing[data-reveal]:not(.is-in) .motto-words {
-      opacity: 0;
-      transform: translateY(14%);
-    }
-    :global(html.js) .closing[data-reveal]:not(.is-in) .closing-kid {
-      transform: translateY(6%);
-    }
-    .closing[data-reveal] .motto-words {
-      transition:
-        opacity 800ms var(--ease-out),
-        transform 800ms var(--ease-out);
-    }
-    .closing[data-reveal] .closing-kid {
-      transition: transform 800ms 160ms var(--ease-out);
-    }
+  .visit .link-arrow {
+    color: var(--vest-deep);
+  }
+  .motto {
+    margin: 0;
+    font-weight: 600;
+  }
+  .visit-photo {
+    margin: 0;
+  }
+  .visit-photo img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--r-lg);
   }
 </style>

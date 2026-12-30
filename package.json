@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
-    "@fontsource-variable/anek-tamil": "^6.0.0",
+    "@fontsource/hind-madurai": "^6.0.0",
     "astro": "^7.3.4"
   },
   "devDependencies": {
