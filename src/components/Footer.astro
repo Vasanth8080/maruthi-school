@@ -10,6 +10,7 @@ const year = new Date().getFullYear();
       <div class="brand">
         <Logo inverse />
         <p>{site.descriptor}</p>
+        <p class="motto">Empathy, Emulate, Excel</p>
         <p class="group-note">
           Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}, est. {groupSite.trustEst}).
         </p>
@@ -56,10 +57,17 @@ const year = new Date().getFullYear();
 </footer>
 
 <style>
+  /* The motto from the crest, quietly under the school's description. */
+  .brand .motto {
+    margin-top: 0.75rem;
+    color: var(--mint);
+    font-weight: 600;
+  }
   .site-footer {
-    background: var(--navy-ink);
+    overflow: hidden;
+    background: var(--vest-deep);
     color: var(--lc-text);
-    padding-block: 4rem 2rem;
+    padding-block: clamp(3.5rem, 2.5rem + 3vw, 5.5rem) 2rem;
     font-size: var(--fs-sm);
   }
   .cols {
