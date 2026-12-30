@@ -1,10 +1,10 @@
 ---
 /**
- * School homepage, dressed in the school uniform: vest navy, shirt mint and
- * white. It reads top to bottom as a parent's questions: who is this school,
- * which class is my child in (the class ruler), is it busy and well taught,
- * how do we get there, and how do we come and see it.
- * The vest check appears once, on the closing visit band.
+ * School homepage, made like a school poster: the students in their uniform
+ * stand in front of the school's name, set as large as the screen allows.
+ * Under them a mint ribbon runs every class from Pre-KG to 12, then the
+ * class ruler grows like a height chart, the colour deepening as the child
+ * grows. The school motto closes the page at poster size.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
@@ -40,11 +40,14 @@ const classMarks = [
   ['6', '7', '8', '9', '10'],
   ['11', '12'],
 ];
+const ranges = ['KG', '1–5', '6–10', '11–12'];
 const stages = schoolStages.map((s, i) => ({
   ...s,
   name: s.title.replace(/\s*\(.*\)$/, ''),
   marks: classMarks[i] ?? [],
+  range: ranges[i] ?? '',
 }));
+const allClasses = classMarks.flat();
 
 const habits = [
   { title: 'Speaking up', text: 'Reciting, answering in class and taking part in programmes.' },
@@ -62,28 +65,47 @@ const hero = photos.schoolStudentsHero;
   institution="school"
   jsonLd={jsonLd}
 >
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="container">
-      <div class="hero-head">
+  <section class="poster on-dark" aria-labelledby="hero-title">
+    <div class="container poster-stage">
+      <p class="poster-word" aria-hidden="true">Maruthi</p>
+      <div class="poster-kids">
+        <img
+          src="/images/school/students-cutout.webp"
+          srcset="/images/school/students-cutout-720.webp 720w, /images/school/students-cutout.webp 1195w"
+          sizes="(min-width: 960px) 56vw, 100vw"
+          alt={hero.alt}
+          width="1195"
+          height="808"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <p class="sticker" aria-hidden="true"><span>Pre-KG</span> to Class 12</p>
+      </div>
+      <div class="poster-text">
         <h1 id="hero-title">Every child here is known by name.</h1>
-        <div class="hero-side">
-          <p>Classes of about 30, teachers who check every notebook, and one school from the first day of Pre-KG to the Class 12 public exam.</p>
-          <div class="btn-row">
-            <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
-            <a class="link-arrow" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
-          </div>
+        <p>Classes of about 30, teachers who check every notebook, and one school from the first day of Pre-KG to the Class 12 public exam.</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
+          <a class="link-arrow" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
         </div>
       </div>
-      <figure class="hero-photo">
-        <img src={hero.src} alt={hero.alt} width="1240" height="830" sizes="(min-width: 1280px) 1200px, 100vw" fetchpriority="high" decoding="async" />
-      </figure>
-      <dl class="facts" aria-label="The school at a glance">
-        {schoolStatusFacts.map((f) => (
-          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+    </div>
+    <div class="ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        {[0, 1].map(() => (
+          <span class="ribbon-run">
+            {allClasses.map((c) => <span class="ribbon-class">{c}</span>)}
+          </span>
         ))}
-      </dl>
+      </div>
     </div>
   </section>
+
+  <dl class="container facts" aria-label="The school at a glance">
+    {schoolStatusFacts.map((f) => (
+      <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
+    ))}
+  </dl>
 
   <section class="section classes" id="stages" aria-labelledby="classes-title">
     <div class="container">
@@ -98,6 +120,7 @@ const hero = photos.schoolStudentsHero;
               {s.marks.map((m) => <li>{m}</li>)}
             </ol>
             <a class="stage" href={s.url}>
+              <span class="stage-range" aria-hidden="true">{s.range}</span>
               <span class="stage-name">{s.name}</span>
               <span class="stage-text">{s.descriptor}</span>
               <span class="stage-next">{s.leadsTo}</span>
@@ -212,6 +235,13 @@ const hero = photos.schoolStudentsHero;
     </div>
   </section>
 
+  <section class="motto" aria-labelledby="motto-title">
+    <div class="container">
+      <h2 id="motto-title" class="motto-label">The school motto</h2>
+      <p class="motto-words"><span>Empathy</span> <span>Emulate</span> <span>Excel</span></p>
+    </div>
+  </section>
+
   <section class="visit" aria-labelledby="visit-title">
     <div class="visit-panel on-dark">
       <div>
@@ -228,79 +258,210 @@ const hero = photos.schoolStudentsHero;
 </BaseLayout>
 
 <style>
-  /* Hero: the headline and the one action first, then the students, wide. */
-  .hero {
-    padding-block: clamp(1.75rem, 1rem + 3vw, 4.5rem) clamp(3rem, 2rem + 4vw, 6rem);
+  /* The poster. "Maruthi" is set to fill the container width (the word is
+     3.06em wide in Anek Tamil at its narrowest), and the students stand in
+     front of it. The photo was taken on a dark ground, so it sits on the
+     vest navy without a halo. */
+  .poster {
+    --word: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 3.06);
+    position: relative;
+    overflow: hidden;
+    background: var(--vest);
+    color: var(--lc-text);
   }
-  .hero-head {
+  .poster-stage {
     display: grid;
-    gap: 1.5rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-    margin-bottom: clamp(2rem, 1.25rem + 3vw, 3.75rem);
+    padding-top: clamp(1rem, 0.5rem + 2vw, 2.5rem);
   }
-  @media (min-width: 960px) {
-    .hero-head {
-      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-    }
-  }
-  .hero h1 {
+  .poster-word {
+    grid-area: 1 / 1;
     margin: 0;
-    max-width: 11ch;
-    font-size: var(--fs-4xl);
-    font-weight: 750;
-    line-height: 0.88;
-    letter-spacing: -0.02em;
+    font-family: var(--f-display);
+    font-size: var(--word);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.72;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: #fff;
+    white-space: nowrap;
+    user-select: none;
   }
-  .hero-side p {
+  .poster-kids {
+    position: relative;
+    z-index: 1;
+    grid-area: 2 / 1;
+    margin: calc(var(--word) * -0.34) auto 0;
+    width: 100%;
+  }
+  .poster-kids img {
+    display: block;
+    width: 100%;
+    height: auto;
+    /* The photo ends at the girls' skirts; the ribbon covers that edge. */
+    mask-image: linear-gradient(to bottom, #000 88%, transparent);
+  }
+  .sticker {
+    position: absolute;
+    top: 4%;
+    right: 0;
+    display: grid;
+    place-content: center;
+    width: clamp(5.5rem, 4rem + 6vw, 9.5rem);
+    aspect-ratio: 1;
+    margin: 0;
+    padding: 0.75rem;
+    border-radius: 50%;
+    background: var(--mint);
+    color: var(--vest-deep);
+    font-size: clamp(0.8rem, 0.6rem + 0.7vw, 1.15rem);
+    font-weight: 700;
+    line-height: 1.05;
+    text-align: center;
+    transform: rotate(-10deg);
+  }
+  .sticker span {
+    display: block;
+    font-size: 1.6em;
+    font-stretch: 75%;
+    font-weight: 800;
+  }
+  .poster-text {
+    grid-area: 3 / 1;
+    position: relative;
+    z-index: 2;
+    padding-block: 1.75rem 2.5rem;
+  }
+  .poster h1 {
+    margin: 0 0 1.25rem;
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+    font-weight: 750;
+    line-height: 0.95;
+    letter-spacing: -0.015em;
+    color: #fff;
+  }
+  .poster-text p {
     max-width: 30rem;
     margin-bottom: 1.75rem;
     font-size: var(--fs-lg);
     line-height: 1.5;
-    color: var(--ink-2);
+    color: var(--lc-text);
   }
-  .hero-side .btn-row {
+  .poster-text .btn-row {
     gap: 0.75rem 1.5rem;
   }
-  .hero-photo {
-    margin: 0;
+  .poster .link-arrow {
+    color: #fff;
+  }
+  /* Wide screens: the words on the left, the students on the right,
+     standing on the ribbon and over the lower half of the name. */
+  @media (min-width: 960px) {
+    .poster-stage {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      grid-template-rows: auto auto;
+      column-gap: clamp(1.5rem, 3vw, 3rem);
+    }
+    .poster-word {
+      grid-area: 1 / 1 / 2 / 3;
+    }
+    .poster-kids {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: end;
+      margin: calc(var(--word) * 0.36) 0 0;
+    }
+    .poster-kids img {
+      mask-image: none;
+    }
+    .sticker {
+      top: 8%;
+      right: auto;
+      left: -2%;
+    }
+    .poster-text {
+      grid-area: 2 / 1;
+      align-self: end;
+      padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 4vw, 4rem);
+    }
+  }
+
+  /* The ribbon: every class in order, running slowly past, the way a child
+     moves through the school. It stops for anyone who prefers less motion. */
+  .ribbon {
+    position: relative;
+    z-index: 3;
     overflow: hidden;
-    border-radius: var(--r-lg);
-    background: var(--vest);
+    background: var(--mint);
+    color: var(--vest-deep);
+    border-block: 3px solid var(--vest-deep);
   }
-  .hero-photo img {
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 50% 20%;
+  .ribbon-track {
+    display: flex;
+    width: max-content;
   }
-  @media (min-width: 720px) {
-    .hero-photo img {
-      aspect-ratio: 16 / 9;
-      object-position: 50% 12%;
-    }
+  .ribbon-run {
+    display: flex;
+    flex: none;
   }
-  /* The one moment of motion: the photo settles in as the page opens. */
+  .ribbon-class {
+    display: flex;
+    align-items: center;
+    padding: 0.35rem clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    font-size: clamp(2rem, 1.25rem + 3vw, 4.25rem);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  /* A ruler tick between classes. */
+  .ribbon-class::after {
+    content: '';
+    width: 3px;
+    height: 0.5em;
+    margin-left: clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    background: currentColor;
+  }
   @media (prefers-reduced-motion: no-preference) {
-    .hero-photo img {
-      animation: settle 1100ms var(--ease) both;
+    .ribbon-track {
+      animation: run 48s linear infinite;
     }
-    @keyframes settle {
+    .ribbon:hover .ribbon-track {
+      animation-play-state: paused;
+    }
+    @keyframes run {
+      to {
+        transform: translateX(-50%);
+      }
+    }
+    /* The one entrance: the name rises, then the students step up. */
+    .poster-word {
+      animation: rise 900ms var(--ease) both;
+    }
+    .poster-kids {
+      animation: rise 900ms 180ms var(--ease) both;
+    }
+    @keyframes rise {
       from {
         opacity: 0;
-        transform: scale(1.05);
+        transform: translateY(12%);
       }
     }
   }
+
   .facts {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem 2rem;
-    margin: clamp(1.5rem, 1rem + 2vw, 2.5rem) 0 0;
+    margin-block: clamp(2rem, 1.5rem + 2vw, 3.5rem) 0;
   }
   @media (min-width: 720px) {
     .facts {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
+  }
+  .facts > div {
+    padding-left: 1rem;
+    border-left: 3px solid var(--mint);
   }
   .facts dt {
     font-size: var(--fs-sm);
@@ -308,17 +469,17 @@ const hero = photos.schoolStudentsHero;
   }
   .facts dd {
     margin: 0.1rem 0 0;
-    font-size: var(--fs-lg);
-    font-weight: 600;
-    line-height: 1.25;
+    font-size: var(--fs-xl);
+    font-stretch: var(--w-display);
+    font-weight: 700;
+    line-height: 1.1;
     color: var(--ink);
   }
 
   /* The class ruler, like a height chart on a classroom wall: every class
-     from Pre-KG to 12 marked on one line, grouped into the four stages. */
-  .classes {
-    background: var(--mint-tint);
-  }
+     from Pre-KG to 12 marked on one line, grouped into the four stages.
+     On wide screens each stage stands taller than the one before, and the
+     colour deepens from shirt mint to vest navy as the child grows. */
   .classes-head {
     display: grid;
     gap: 1rem clamp(2rem, 5vw, 5rem);
@@ -332,6 +493,8 @@ const hero = photos.schoolStudentsHero;
   }
   .classes-head h2 {
     margin: 0;
+    font-size: var(--fs-3xl);
+    line-height: 0.95;
   }
   .classes-head p {
     margin: 0;
@@ -354,12 +517,13 @@ const hero = photos.schoolStudentsHero;
   @media (min-width: 1100px) {
     .ruler {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+      align-items: end;
     }
   }
   .marks {
     list-style: none;
     display: flex;
-    margin: 0 0 1rem;
+    margin: 0 0 0.75rem;
     padding: 0;
     border-top: 3px solid var(--vest);
   }
@@ -387,27 +551,63 @@ const hero = photos.schoolStudentsHero;
     flex-direction: column;
   }
   .stage {
+    --tone: var(--mint);
+    --tone-ink: var(--vest-deep);
+    --tone-soft: var(--vest-2);
     flex: 1;
     display: grid;
-    grid-template-rows: auto auto 1fr;
+    grid-template-rows: auto auto auto 1fr;
     gap: 0.5rem;
-    padding: 1.25rem;
-    border-radius: var(--r);
-    background: var(--surface);
-    color: var(--ink-2);
+    padding: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    border-radius: var(--r-lg);
+    background: var(--tone);
+    color: var(--tone-soft);
     text-decoration: none;
-    transition: box-shadow 200ms var(--ease);
+    transition: transform 220ms var(--ease);
+  }
+  .ruler > li:nth-child(2) .stage {
+    --tone: var(--mint-2);
+  }
+  .ruler > li:nth-child(3) .stage {
+    --tone: var(--thread);
+    --tone-ink: #fff;
+    --tone-soft: #e8edf8;
+  }
+  .ruler > li:nth-child(4) .stage {
+    --tone: var(--vest);
+    --tone-ink: #fff;
+    --tone-soft: var(--lc-text);
+  }
+  @media (min-width: 1100px) {
+    .ruler > li:nth-child(1) .stage { min-height: 19rem; }
+    .ruler > li:nth-child(2) .stage { min-height: 23rem; }
+    .ruler > li:nth-child(3) .stage { min-height: 27rem; }
+    .ruler > li:nth-child(4) .stage { min-height: 31rem; }
   }
   .stage:hover {
-    box-shadow: inset 0 0 0 2px var(--vest);
-    color: var(--ink-2);
+    color: var(--tone-soft);
+    transform: translateY(-6px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage:hover {
+      transform: none;
+    }
+  }
+  .stage-range {
+    font-size: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: var(--tone-ink);
   }
   .stage-name {
+    margin-top: 0.5rem;
     font-size: var(--fs-xl);
     font-stretch: var(--w-display);
     font-weight: 700;
     line-height: 1.05;
-    color: var(--ink);
+    color: var(--tone-ink);
   }
   .stage:hover .stage-name {
     text-decoration: underline;
@@ -422,8 +622,8 @@ const hero = photos.schoolStudentsHero;
     align-self: end;
     margin-top: 0.75rem;
     font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--mint-ink);
+    font-weight: 700;
+    color: var(--tone-ink);
   }
   .classes-more {
     margin: 2rem 0 0;
@@ -633,6 +833,40 @@ const hero = photos.schoolStudentsHero;
   }
   .faq-grid h2 {
     max-width: 10ch;
+  }
+
+  /* The motto at poster size: three words that fill the width, in navy
+     on shirt mint. On phones they stack, one word to a line. */
+  .motto {
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+    background: var(--mint);
+    color: var(--vest-deep);
+  }
+  .motto-label {
+    margin: 0 0 1rem;
+    font-size: var(--fs-lg);
+    font-stretch: 100%;
+    font-weight: 600;
+    color: var(--vest-deep);
+  }
+  .motto-words {
+    --size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 3.1);
+    display: grid;
+    margin: 0;
+    font-size: var(--size);
+    font-stretch: 75%;
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  @media (min-width: 960px) {
+    .motto-words {
+      /* The three words together are about 8.2em wide on one line. */
+      --size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 8.3);
+      display: flex;
+      justify-content: space-between;
+    }
   }
 
   /* Closing band: the vest check, the one bold surface on the page,
