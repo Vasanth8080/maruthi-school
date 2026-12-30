@@ -86,7 +86,7 @@
   --fs-xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
   --fs-2xl: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
   --fs-3xl: clamp(2.75rem, 1.4rem + 5.6vw, 5.75rem);
-  --fs-4xl: clamp(3.5rem, 1.2rem + 9.2vw, 9rem);
+  --fs-4xl: clamp(3.25rem, 1.4rem + 6.4vw, 6rem);
 
   /* Space & shape */
   --gutter: clamp(1.125rem, 0.5rem + 2.5vw, 2.75rem);
@@ -98,13 +98,9 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --header-h: 72px;
 
-  /* The vest check: navy ground, blue threads both ways, one mint thread. */
-  --check:
-    repeating-linear-gradient(90deg, transparent 0 46px, rgb(143 211 193 / 55%) 46px 48px, transparent 48px 96px),
-    repeating-linear-gradient(0deg, transparent 0 46px, rgb(143 211 193 / 40%) 46px 48px, transparent 48px 96px),
-    repeating-linear-gradient(90deg, transparent 0 14px, rgb(59 87 153 / 70%) 14px 30px, transparent 30px 48px),
-    repeating-linear-gradient(0deg, transparent 0 14px, rgb(59 87 153 / 55%) 14px 30px, transparent 30px 48px),
-    #1b2550;
+  /* The vest check: a woven navy tartan with blue bands, one mint thread
+     and a fine twill, drawn as one 48px tile (public/images/vest-check.svg). */
+  --check: url('/images/vest-check.svg') 0 0 / 64px 64px repeat #1b2550;
 }
 
 *,
@@ -124,6 +120,14 @@ html:has(.inst-nav) {
   html {
     scroll-behavior: smooth;
   }
+}
+::selection {
+  background: var(--mint-2);
+  color: var(--vest-deep);
+}
+html {
+  accent-color: var(--vest);
+  caret-color: var(--vest);
 }
 body {
   margin: 0;
@@ -203,6 +207,9 @@ p {
   background: var(--navy);
   color: #fff;
   border-radius: var(--r-sm);
+}
+.skip-link:hover {
+  color: #fff;
 }
 .skip-link:focus {
   top: 1rem;
@@ -352,7 +359,7 @@ p {
 .btn--secondary {
   --_bg: transparent;
   --_fg: var(--vest);
-  --_bd: var(--line-2);
+  --_bd: var(--line-input);
 }
 .btn--secondary:hover {
   --_bg: transparent;
@@ -391,6 +398,11 @@ p {
 .on-dark .link-arrow,
 .section--navy .link-arrow {
   color: #fff;
+}
+/* On navy, a hovered link stays light instead of taking the ink colour. */
+.on-dark a:not(.btn):hover,
+.section--navy a:not(.btn):hover {
+  color: var(--mint-2);
 }
 
 /* Card base: one even border, never a coloured edge */
@@ -507,7 +519,7 @@ td {
 th {
   font-weight: 650;
   color: var(--ink-2);
-  background: var(--paper);
+  background: var(--mint-tint);
   font-size: var(--fs-xs);
 }
 tr:last-child td {
