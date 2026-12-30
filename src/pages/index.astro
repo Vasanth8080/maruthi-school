@@ -49,8 +49,9 @@ const busUrl = whatsappUrl('Hello, is there a Maruthi school bus near ___ (area)
 const askUrl = whatsappUrl('Hello, I have a question about Maruthi School: ___', 'school');
 
 // "Education: Matriculation" says less to a parent than the public exams.
+// Source: the school team's mock site (Dec 2026): 100% in the Class 10 public exam in 2024–25 and 2025–26.
 const facts = schoolStatusFacts.map((f) =>
-  f.label === 'Education' ? { label: 'Public exams', value: 'SSLC and HSC' } : f,
+  f.label === 'Education' ? { label: 'Class 10 result', value: '100%, two years running' } : f,
 );
 
 interface StopPhoto {

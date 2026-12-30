@@ -31,7 +31,7 @@ export const generalInformation: DisclosureRow[] = [
   { label: 'Affiliating / Recognising Authority', value: 'Directorate of Matriculation Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
   { label: 'School Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
   { label: 'Official Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
-  { label: 'Principal / Head of School', value: 'Name and qualification details — available at the school office (awaiting web publication confirmation)', status: 'PENDING' },
+  { label: 'Principal / Head of School', value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED' },
   { label: 'UDISE+ Code & Recognition Number', value: 'Maintained at the school office; published online once verified with office records', status: 'PENDING' },
 ];
 

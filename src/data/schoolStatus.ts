@@ -27,9 +27,9 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'My child is small. Which class should they join?',
     a: {
-      value: `It depends on your child’s age on the date set for the school year. Tell us your child’s age in years and months and the class you are considering, or call ${admissionContact('school').display}. The office will guide you on the class and age requirements. Bring the birth certificate when applying.`,
+      value: `For LKG, your child must have completed 3 years of age as on 31 July. For Pre-KG, UKG and Class 1, tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will guide you. Bring the birth certificate when applying.`,
       status: 'VERIFIED',
-      source: 'Kindergarten page; entry ages confirmed by school office',
+      source: "School team's mock website, shared by Vasanth on 30 Dec 2026 (LKG age rule)",
     },
   },
   {
@@ -53,9 +53,9 @@ export const schoolFaqs: SchoolFaq[] = [
     q: 'What should we bring for admission?',
     a: {
       value:
-        'Your child’s birth certificate, Aadhaar cards of the child and a parent, four passport-size photos, and the community certificate if you have one. From Class 1, also bring the transfer certificate and the latest report card.',
+        'For Pre-KG to Class 1, your child’s birth certificate. For Classes 2 to 10, the transfer certificate (TC) with the EMIS number. For Classes 11 and 12, the papers listed on the application form, which you collect from the school office.',
       status: 'VERIFIED',
-      source: 'src/data/admissions.ts (school documents)',
+      source: "School team's mock website, shared by Vasanth on 30 Dec 2026 (admission papers)",
     },
   },
   {

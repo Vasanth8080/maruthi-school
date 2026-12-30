@@ -18,7 +18,7 @@ export const institutions: Institution[] = [
     image: photos.schoolBuilding.src,
     imageAlt: photos.schoolBuilding.alt,
     logo: logos.school,
-    headName: { value: '', status: 'PENDING', source: 'Principal name to be confirmed by school office' },
+    headName: { value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED', source: "School team's mock website, shared by Vasanth on 30 Dec 2026" },
     headTitle: 'Principal',
     phones: [admissionContact('school').display],
     email: site.email,
