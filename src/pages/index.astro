@@ -302,7 +302,7 @@ const hero = photos.schoolStudentsHero;
   }
   .sticker {
     position: absolute;
-    top: 4%;
+    bottom: 12%;
     right: 0;
     display: grid;
     place-content: center;
@@ -371,6 +371,7 @@ const hero = photos.schoolStudentsHero;
     }
     .sticker {
       top: 8%;
+      bottom: auto;
       right: auto;
       left: -2%;
     }
@@ -382,8 +383,10 @@ const hero = photos.schoolStudentsHero;
     }
   }
 
-  /* The ribbon: every class in order, running slowly past, the way a child
-     moves through the school. It stops for anyone who prefers less motion. */
+  /* The ribbon: every class in order. It slides along as the page scrolls,
+     the way a child moves through the school, so it only moves when the
+     reader does. Without scroll timelines, or with reduced motion, it
+     stays still. */
   .ribbon {
     position: relative;
     z-index: 3;
@@ -419,15 +422,16 @@ const hero = photos.schoolStudentsHero;
     background: currentColor;
   }
   @media (prefers-reduced-motion: no-preference) {
-    .ribbon-track {
-      animation: run 48s linear infinite;
-    }
-    .ribbon:hover .ribbon-track {
-      animation-play-state: paused;
-    }
-    @keyframes run {
-      to {
-        transform: translateX(-50%);
+    @supports (animation-timeline: view()) {
+      .ribbon-track {
+        animation: run linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 100%;
+      }
+      @keyframes run {
+        to {
+          transform: translateX(-30%);
+        }
       }
     }
     /* The one entrance: the name rises, then the students step up. */
