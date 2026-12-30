@@ -114,8 +114,8 @@ export const academicOverview: DisclosureRow[] = [
   },
   {
     label: 'Board Examination Results (Class 10 & Class 12)',
-    value: 'Year-wise pass percentages and subject summaries — awaiting verified DGE result abstract from the school office.',
-    status: 'PENDING',
+    value: 'Class 10 (SSLC): 100% pass in 2024–25 and 2025–26. Class 12 results available at the school office on request.',
+    status: 'VERIFIED',
   },
   {
     label: 'Teaching Staff & Qualification Summary',

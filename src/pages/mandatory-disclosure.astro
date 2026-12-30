@@ -97,7 +97,7 @@ const pending = (status: Verification) => status !== 'VERIFIED' && showPending;
   </Section>
 
   <Section tight>
-    <p class="fine">To inspect a certificate or ask about any item on this page, call the school office on <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a> or write to <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p class="fine">To inspect a certificate or ask about any item on this page, call the school office on <a href={`tel:${site.schoolOffice.tel}`}>{site.schoolOffice.display}</a> or write to <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>.</p>
   </Section>
 </BaseLayout>
 

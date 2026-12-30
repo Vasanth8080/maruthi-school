@@ -24,7 +24,6 @@ export const admissions: Partial<Record<InstitutionId, AdmissionInfo>> & { schoo
     ],
     steps: [
       { title: 'Enquire or visit', detail: 'Call, WhatsApp or visit the school office. We will show you the classrooms and answer your questions.' },
-      { title: 'Meet the school', detail: 'A short, friendly interaction with the child and parents so we understand their needs.' },
       { title: 'Get the application form', detail: 'Collect the application form from the school office. A form is issued in your child’s name and cannot be transferred.' },
       { title: 'Submit the form and papers', detail: 'Hand in the filled form with the papers listed here at the school office.' },
       { title: 'Confirm admission', detail: 'Complete the admission formalities and fee payment to confirm admission. The school then shares the start date, uniform and book lists.' },
