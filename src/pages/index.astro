@@ -226,8 +226,11 @@ const habits = [
   </section>
 
   {hasHead && (
-    <section class="section section--tight">
-      <div class="container"><PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} /></div>
+    <section class="section section--tight" aria-labelledby="principal-title">
+      <div class="container principal">
+        <h2 id="principal-title">From our principal</h2>
+        <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
+      </div>
     </section>
   )}
 
@@ -950,5 +953,10 @@ const habits = [
     aspect-ratio: 4 / 3;
     object-fit: cover;
     border-radius: var(--r-lg);
+  }
+  .principal {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 52rem;
   }
 </style>
