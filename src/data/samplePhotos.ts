@@ -51,6 +51,13 @@ export const samplePhotos = {
     'Ronald Felton on Unsplash',
   ),
   // School page. Shot to take: two primary children in our uniform writing in their notebooks, close up.
+  // Home page, small classes. Shot to take: one of our own classes, children at their desks, the teacher in view.
+  attentiveClass: s(
+    'photo-1692269725836-fbd72e98883f',
+    'https://unsplash.com/photos/nFx5TuNxz64',
+    'Sample photo: young children in school uniform sitting at their desks, listening in class',
+    'Swastik Arora on Unsplash',
+  ),
   writing: s(
     'photo-1692269725827-699e04a11cdf',
     'https://unsplash.com/photos/xMYq46yAetM',
