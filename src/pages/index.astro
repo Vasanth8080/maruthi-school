@@ -178,7 +178,7 @@ const hero = photos.schoolStudentsHero;
     </div>
   </section>
 
-  <section class="section habits" aria-labelledby="habits-title">
+  <section class="section habits on-dark" aria-labelledby="habits-title">
     <div class="container">
       <h2 id="habits-title">Habits that last longer than marks</h2>
       <figure class="wide-photo">
@@ -365,10 +365,14 @@ const hero = photos.schoolStudentsHero;
     .poster-word {
       grid-area: 1 / 1 / 2 / 3;
     }
+    /* The students span both columns from the right, tall enough that
+       their heads come up over the lower half of the name. */
     .poster-kids {
-      grid-area: 1 / 2 / 3 / 3;
+      grid-area: 1 / 1 / 3 / 3;
       align-self: end;
-      margin: calc(var(--word) * 0.36) 0 0;
+      justify-self: end;
+      width: min(64%, 52rem);
+      margin: 0;
     }
     .poster-kids img {
       mask-image: none;
@@ -580,9 +584,9 @@ const hero = photos.schoolStudentsHero;
   }
   @media (min-width: 1100px) {
     .ruler > li:nth-child(1) .stage { min-height: 19rem; }
-    .ruler > li:nth-child(2) .stage { min-height: 23rem; }
-    .ruler > li:nth-child(3) .stage { min-height: 27rem; }
-    .ruler > li:nth-child(4) .stage { min-height: 31rem; }
+    .ruler > li:nth-child(2) .stage { min-height: 20.75rem; }
+    .ruler > li:nth-child(3) .stage { min-height: 22.5rem; }
+    .ruler > li:nth-child(4) .stage { min-height: 24.25rem; }
   }
   .stage:hover {
     color: var(--tone-soft);
@@ -759,8 +763,24 @@ const hero = photos.schoolStudentsHero;
     font-size: var(--fs-sm);
     color: var(--ink-3);
   }
+  .habits {
+    background: var(--vest-deep);
+    color: var(--lc-text);
+  }
   .habits h2 {
-    max-width: 16ch;
+    max-width: 14ch;
+    font-size: var(--fs-3xl);
+    line-height: 0.95;
+    color: #fff;
+  }
+  .habits .wide-photo figcaption {
+    color: var(--lc-muted);
+  }
+  .habits .habit-list h3 {
+    color: var(--mint);
+  }
+  .habits .habit-list p {
+    color: var(--lc-text);
   }
   .habit-list {
     list-style: none;
@@ -789,10 +809,6 @@ const hero = photos.schoolStudentsHero;
     color: var(--ink-2);
   }
 
-  .parents {
-    background: var(--mint-tint);
-  }
-
   .bus-grid {
     display: grid;
     gap: 1rem clamp(2rem, 5vw, 5rem);
@@ -802,8 +818,13 @@ const hero = photos.schoolStudentsHero;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     }
   }
+  .bus {
+    background: var(--mint-tint);
+  }
   .bus-grid h2 {
     max-width: 12ch;
+    font-size: var(--fs-3xl);
+    line-height: 0.95;
   }
   .bus-grid p {
     max-width: 34rem;
