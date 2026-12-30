@@ -93,7 +93,7 @@ const habits = [
     <div class="container hero-grid">
       <div class="hero-text">
         <h1 id="hero-title">Your child, known by name, from Pre&#8209;KG to Class&nbsp;12</h1>
-        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Your child can stay with us from Pre-KG to Class 12, with a STEM lab that is part of regular lessons.</p>
+        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Your child can stay with us through every class, with a STEM lab that is part of regular lessons.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="btn btn--secondary" href="/admissions/#enquire">Admission Enquiry</a>
@@ -154,7 +154,7 @@ const habits = [
       </figure>
       <div class="split-text">
         <p class="first-stop"><span class="stop-dot stop-dot--inline" aria-hidden="true"></span>First stop: Pre-KG, LKG and UKG</p>
-        <h2 id="kg-title">Join in Pre-KG or LKG</h2>
+        <h2 id="kg-title">Join in Pre&#8209;KG or LKG</h2>
         <p class="lede">The nursery has its own building on the campus.</p>
         <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Tell us your child’s age in years and months, and the office will guide you on the right class for this year.</p>
         <div class="btn-row">
@@ -600,14 +600,13 @@ const habits = [
     background: var(--paper-2);
   }
   /* The sample classroom is cropped to the teacher and the front desks. */
-  .photo .crop-front {
-    aspect-ratio: 1 / 1;
-    object-position: 72% 70%;
+  .photo:has(.crop-front) {
+    overflow: hidden;
+    border-radius: var(--r-lg);
   }
-  @media (min-width: 900px) {
-    .photo .crop-front {
-      aspect-ratio: 4 / 3;
-    }
+  .photo .crop-front {
+    transform: scale(1.9);
+    transform-origin: 78% 78%;
   }
   /* The nursery building, cropped to the ground floor and the garden. */
   .photo .crop-ground {
