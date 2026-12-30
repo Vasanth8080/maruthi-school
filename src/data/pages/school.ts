@@ -340,7 +340,7 @@ export const schoolPages: Record<string, PageContent> = {
         ],
       },
     ],
-    cta: { headline: 'Joining in Classes 6–9?', text: 'Talk to us about seats in your child’s class.', primary: enquiry, secondary: visit },
+    cta: { headline: 'Joining in Classes 6–10?', text: 'Talk to us about seats in your child’s class.', primary: enquiry, secondary: visit },
   },
 
   'higher-secondary': {
