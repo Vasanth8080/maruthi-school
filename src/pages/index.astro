@@ -93,7 +93,7 @@ const hero = photos.schoolStudentsHero;
       </div>
       <ol class="ruler">
         {stages.map((s) => (
-          <li style={`--span:${s.marks.length}`}>
+          <li>
             <ol class="marks" aria-label={`Classes in ${s.name}`}>
               {s.marks.map((m) => <li>{m}</li>)}
             </ol>
@@ -345,13 +345,15 @@ const hero = photos.schoolStudentsHero;
     display: grid;
     gap: 1rem;
   }
-  @media (min-width: 960px) {
+  @media (min-width: 640px) {
     .ruler {
-      grid-template-columns: repeat(15, minmax(0, 1fr));
-      gap: 0 0.75rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.75rem 0.75rem;
     }
-    .ruler > li {
-      grid-column: span var(--span);
+  }
+  @media (min-width: 1100px) {
+    .ruler {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
   .marks {
@@ -380,10 +382,15 @@ const hero = photos.schoolStudentsHero;
     height: 0.5rem;
     background: var(--vest);
   }
+  .ruler > li {
+    display: flex;
+    flex-direction: column;
+  }
   .stage {
+    flex: 1;
     display: grid;
-    gap: 0.35rem;
-    height: 100%;
+    grid-template-rows: auto auto 1fr;
+    gap: 0.5rem;
     padding: 1.25rem;
     border-radius: var(--r);
     background: var(--surface);
@@ -413,7 +420,7 @@ const hero = photos.schoolStudentsHero;
   }
   .stage-next {
     align-self: end;
-    margin-top: 0.5rem;
+    margin-top: 0.75rem;
     font-size: var(--fs-sm);
     font-weight: 600;
     color: var(--mint-ink);
@@ -476,7 +483,7 @@ const hero = photos.schoolStudentsHero;
   }
   .stem h2 {
     color: #fff;
-    max-width: 14ch;
+    max-width: 17ch;
   }
   .stem-grid {
     display: grid;

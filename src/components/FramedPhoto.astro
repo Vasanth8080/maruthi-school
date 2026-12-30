@@ -13,10 +13,14 @@ interface Props {
 }
 const { photo, ratio = '4 / 3', pos = '50% 50%', sizes = '(min-width: 900px) 45vw, 100vw' } = Astro.props;
 const sample = Boolean(photo.srcset);
+// Intrinsic size from the crop ratio, so the space is held before CSS loads.
+const [rw, rh] = ratio.split('/').map((n) => Number(n.trim()) || 1);
+const width = 1200;
+const height = Math.round((width * rh) / rw);
 ---
 
 <div class="fp">
-  <img src={photo.src} srcset={photo.srcset} sizes={sample ? sizes : undefined} alt={photo.alt} loading="lazy" decoding="async" style={`aspect-ratio:${ratio};object-position:${pos}`} />
+  <img src={photo.src} srcset={photo.srcset} width={width} height={height} sizes={sample ? sizes : undefined} alt={photo.alt} loading="lazy" decoding="async" style={`aspect-ratio:${ratio};object-position:${pos}`} />
   {sample && <SampleTag />}
 </div>
 

@@ -128,6 +128,13 @@ html:has(.inst-nav) {
 html {
   accent-color: var(--vest);
   caret-color: var(--vest);
+  -webkit-tap-highlight-color: rgb(143 211 193 / 35%);
+}
+a,
+button,
+summary,
+label {
+  touch-action: manipulation;
 }
 body {
   margin: 0;
