@@ -412,9 +412,13 @@ p {
   color: var(--mint-2);
 }
 
-/* Card base: one even border, never a coloured edge */
+/* A card that links nowhere is plain text in its grid, not a box, so pages
+   don't read as a kit of identical tiles. A linked card keeps its box. */
 .card {
   position: relative;
+}
+.card--link,
+.card--panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--r);
@@ -427,16 +431,9 @@ p {
 .card > :last-child {
   margin-bottom: 0;
 }
-/* A card that links nowhere is plain text in the grid, not a box,
-   so pages don't read as a kit of identical tiles. */
-.card:not(.card--link) {
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
 @media (max-width: 599px) {
-  .card--link {
+  .card--link,
+  .card--panel {
     padding: 1.05rem 1.15rem;
   }
 }
