@@ -156,7 +156,7 @@ const hero = photos.schoolStudentsHero;
 
   <section class="section kg" id="kindergarten">
     <div class="container split-wide split-wide--flip">
-      <FramedPhoto photo={samplePhotos.kgColouring} ratio="4 / 5" pos="50% 100%" sizes="(min-width: 900px) 40vw, 100vw" />
+      <FramedPhoto photo={photos.nurseryBuilding} ratio="4 / 5" pos="40% 50%" sizes="(min-width: 900px) 40vw, 100vw" />
       <div>
         <h2>Pre-KG and LKG: the best time to join</h2>
         <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Activities build early language, number sense, coordination and confidence.</p>
@@ -553,7 +553,7 @@ const hero = photos.schoolStudentsHero;
 
   /* Every section heading on the home page uses the poster's big type. */
   h2 {
-    font-size: var(--fs-3xl);
+    font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.5rem);
     line-height: 0.95;
     letter-spacing: -0.015em;
   }
@@ -616,7 +616,7 @@ const hero = photos.schoolStudentsHero;
   }
   .stem h2 {
     color: #fff;
-    max-width: 17ch;
+    max-width: 20ch;
   }
   .stem-grid {
     display: grid;
