@@ -61,7 +61,7 @@ interface StopPhoto {
 // A stop on the school route for each stage, with the classes it covers
 // and a photo of children about that age.
 const stopExtras: { classes: string; photo: StopPhoto; pos: string }[] = [
-  { classes: 'Pre-KG, LKG and UKG', photo: samplePhotos.kgColouring, pos: '50% 65%' },
+  { classes: 'Pre-KG, LKG and UKG', photo: samplePhotos.kgColouring, pos: '50% 12%' },
   { classes: 'Classes 1 to 5', photo: samplePhotos.writing, pos: '50% 40%' },
   { classes: 'Classes 6 to 10', photo: photos.schoolStudents, pos: '50% 30%' },
   { classes: 'Classes 11 and 12', photo: photos.schoolStudentCorridor, pos: '50% 22%' },
@@ -92,8 +92,8 @@ const habits = [
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title">Your child, known by name, from Pre-KG to Class 12</h1>
-        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Classes are about 30 children, the STEM lab is part of the timetable, and your child stays in one school all the way.</p>
+        <h1 id="hero-title">Your child, known by name, from Pre&#8209;KG to Class&nbsp;12</h1>
+        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Your child can stay with us from Pre-KG to Class 12, with a STEM lab that is part of regular lessons.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="btn btn--secondary" href="/admissions/#enquire">Admission Enquiry</a>
@@ -147,12 +147,29 @@ const habits = [
     </div>
   </section>
 
+  <section class="section kg" id="kindergarten" aria-labelledby="kg-title">
+    <div class="container split split--flip">
+      <figure class="photo">
+        <img class="crop-ground" src={photos.nurseryBuilding.src} alt={photos.nurseryBuilding.alt} width="1280" height="960" loading="lazy" decoding="async" />
+      </figure>
+      <div class="split-text">
+        <p class="first-stop"><span class="stop-dot stop-dot--inline" aria-hidden="true"></span>First stop: Pre-KG, LKG and UKG</p>
+        <h2 id="kg-title">Join in Pre-KG or LKG</h2>
+        <p class="lede">The nursery has its own building on the campus.</p>
+        <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Tell us your child’s age in years and months, and the office will guide you on the right class for this year.</p>
+        <div class="btn-row">
+          <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener"><WaIcon />Ask about Pre-KG or LKG</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
 
-  <section class="section" id="why" aria-labelledby="known-title">
+  <section class="section section--sky" id="why" aria-labelledby="known-title">
     <div class="container split">
       <figure class="photo">
-        <img src={samplePhotos.classroom.src} srcset={samplePhotos.classroom.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.classroom.alt} width="800" height="600" loading="lazy" decoding="async" />
+        <img class="crop-front" src={samplePhotos.classroom.src} srcset={samplePhotos.classroom.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.classroom.alt} width="800" height="600" loading="lazy" decoding="async" />
         <span class="sample-tag">Sample photo</span>
       </figure>
       <div class="split-text">
@@ -164,27 +181,11 @@ const habits = [
     </div>
   </section>
 
-  <section class="section section--sky" id="kindergarten" aria-labelledby="kg-title">
-    <div class="container split split--flip">
-      <figure class="photo">
-        <img src={photos.nurseryBuilding.src} alt={photos.nurseryBuilding.alt} width="1280" height="960" loading="lazy" decoding="async" />
-      </figure>
-      <div class="split-text">
-        <h2 id="kg-title">Pre-KG and LKG are the easiest time to join</h2>
-        <p class="lede">The nursery has its own building on the campus.</p>
-        <p>A child learns to count while sorting seeds, retells a story in their own words and finds a pattern through play. Tell us your child’s age in years and months, and the office will guide you on the right class for this year.</p>
-        <div class="btn-row">
-          <a class="btn btn--secondary" href={kgUrl} target="_blank" rel="noopener"><WaIcon />Ask about Pre-KG or LKG</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <section class="section stem" id="stem" aria-labelledby="stem-title">
     <div class="container">
       <div class="sec-head sec-head--dark">
         <h2 id="stem-title">The STEM lab is part of the timetable</h2>
-        <p>Maruthi set up its own STEM lab early and built it into regular lessons, so children test ideas in science and mathematics instead of only reading about them.</p>
+        <p>Maruthi has its own STEM lab, built into regular lessons, so children test ideas in science and mathematics instead of only reading about them.</p>
       </div>
       <ul class="verbs">
         <li><h3>Ask why</h3><p>A familiar question becomes the way into a science or maths idea.</p></li>
@@ -214,7 +215,7 @@ const habits = [
   <section class="section section--sky campus" id="getting-here" aria-labelledby="campus-title">
     <div class="container">
       <figure class="campus-photo">
-        <img src={photos.campusAerialFront.src} alt={photos.schoolBuilding.alt} width="1920" height="1080" loading="lazy" decoding="async" />
+        <img src={photos.campusAerialFront.src} alt={photos.campusAerialFront.alt} width="1920" height="1080" loading="lazy" decoding="async" />
       </figure>
       <div class="campus-grid">
         <div>
@@ -255,7 +256,7 @@ const habits = [
     <div class="container visit-grid">
       <div class="visit-text">
         <h2 id="visit-title">Come and see the school with your child</h2>
-        <p>Meet the teachers, see the STEM lab and the classrooms, and ask anything. {site.officeHours}</p>
+        <p>Meet the teachers, see the STEM lab and the classrooms, and ask anything. Send us a message and the office will suggest a time.</p>
         <div class="btn-row">
           <a class="btn btn--dark" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="link-arrow" href="/contact/">Contact the school office</a>
@@ -307,7 +308,7 @@ const habits = [
     }
   }
   .hero h1 {
-    max-width: 15ch;
+    max-width: 17ch;
     margin-bottom: 1.25rem;
   }
   .hero-lede {
@@ -320,7 +321,7 @@ const habits = [
   .hero-photo {
     position: relative;
     isolation: isolate;
-    margin: 0 0.75rem 0.75rem 0;
+    margin: 0 1.25rem 1.25rem 0;
   }
   .hero-photo img {
     display: block;
@@ -335,7 +336,7 @@ const habits = [
   .hero-photo::after {
     content: '';
     position: absolute;
-    inset: 0.75rem -0.75rem -0.75rem 0.75rem;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
     border-radius: var(--r-lg);
     background: var(--mint);
     z-index: -1;
@@ -598,6 +599,40 @@ const habits = [
     border-radius: var(--r-lg);
     background: var(--paper-2);
   }
+  /* The sample classroom is cropped to the teacher and the front desks. */
+  .photo .crop-front {
+    aspect-ratio: 1 / 1;
+    object-position: 72% 70%;
+  }
+  @media (min-width: 900px) {
+    .photo .crop-front {
+      aspect-ratio: 4 / 3;
+    }
+  }
+  /* The nursery building, cropped to the ground floor and the garden. */
+  .photo .crop-ground {
+    aspect-ratio: 3 / 2;
+    object-position: 50% 90%;
+  }
+  /* The KG section opens the first stop of the route. */
+  .first-stop {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+    padding: 0.3rem 0.9rem 0.3rem 0.35rem;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--vest-deep);
+    font-size: var(--fs-sm);
+    font-weight: 600;
+  }
+  .stop-dot--inline {
+    position: static;
+    width: 22px;
+    height: 22px;
+    border-width: 4px;
+  }
   .photo figcaption {
     margin-top: 0.75rem;
     font-size: var(--fs-sm);
@@ -694,11 +729,19 @@ const habits = [
   .campus h2 {
     max-width: 14ch;
   }
+  /* The bus card is the route's marigold, the colour of the buses. */
   .bus {
     padding: 1.5rem;
     border-radius: var(--r);
-    background: #fff;
-    border-top: 6px solid var(--mint);
+    background: var(--mint);
+    color: var(--vest-deep);
+  }
+  .bus h3 {
+    color: var(--vest-deep);
+  }
+  .bus .btn--secondary {
+    --_fg: var(--vest-deep);
+    --_bd: var(--vest-deep);
   }
   .bus-photo {
     display: block;
