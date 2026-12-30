@@ -18,7 +18,7 @@ import { faqJsonLd, schoolMarketingFaqs } from '../data/collegeFaqs';
 import { v, isPending, showPending } from '../lib/verify';
 import { schoolStages } from '../data/programmes';
 import { photos } from '../data/media';
-import { samplePhotos } from '../data/samplePhotos';
+import { classTenResults } from '../data/results';
 import { site, whatsappUrl } from '../data/site';
 import { getCurrentPeople } from '../content/repository';
 
@@ -62,8 +62,8 @@ interface StopPhoto {
 // A stop on the school route for each stage, with the classes it covers
 // and a photo of children about that age.
 const stopExtras: { classes: string; photo: StopPhoto; pos: string }[] = [
-  { classes: 'Pre-KG, LKG and UKG', photo: samplePhotos.kgColouring, pos: '50% 12%' },
-  { classes: 'Classes 1 to 5', photo: samplePhotos.writing, pos: '50% 40%' },
+  { classes: 'Pre-KG, LKG and UKG', photo: photos.kgRoom, pos: '50% 60%' },
+  { classes: 'Classes 1 to 5', photo: photos.fancyDressDoctors, pos: '50% 45%' },
   { classes: 'Classes 6 to 10', photo: photos.schoolStudents, pos: '50% 30%' },
   { classes: 'Classes 11 and 12', photo: photos.schoolStudentCorridor, pos: '50% 22%' },
 ];
@@ -165,8 +165,7 @@ const habits = [
   <section class="section" id="why" aria-labelledby="known-title">
     <div class="container split">
       <figure class="photo">
-        <img src={samplePhotos.attentiveClass.src} srcset={samplePhotos.attentiveClass.srcset} sizes="(min-width: 900px) 45vw, 100vw" alt={samplePhotos.attentiveClass.alt} width="800" height="600" loading="lazy" decoding="async" />
-        <span class="sample-tag">Sample photo</span>
+        <img src={photos.blueDay2.src} alt={photos.blueDay2.alt} width="747" height="560" loading="lazy" decoding="async" />
       </figure>
       <div class="split-text">
         <h2 id="known-title">Small classes, so the teacher notices</h2>
@@ -192,6 +191,38 @@ const habits = [
     </div>
   </section>
 
+  <section class="section results" id="results" aria-labelledby="results-title">
+    <div class="container">
+      <div class="sec-head">
+        <h2 id="results-title">Every student passed the Class 10 exam, two years running</h2>
+        <p>Maruthi had a 100% result in the SSLC public exam in 2024–25 and 2025–26. These are the top scorers.</p>
+      </div>
+      {classTenResults.map((y) => (
+        <div class="result-year">
+          <h3>Class 10, {y.year}</h3>
+          <ol class="toppers">
+            {y.toppers.map((t) => (
+              <li class="topper">
+                <img src={t.photo} alt={`Portrait of ${t.name}`} width="104" height="134" loading="lazy" decoding="async" />
+                <div>
+                  <span class="rank">Rank {t.rank}</span>
+                  <strong class="score">{t.score}</strong>
+                  <span class="t-name">{t.name}</span>
+                  {t.note && <span class="t-note">{t.note}</span>}
+                </div>
+              </li>
+            ))}
+          </ol>
+          {y.totals && (
+            <dl class="totals">
+              {y.totals.map((x) => <div><dt>{x.label}</dt><dd>{x.value} students</dd></div>)}
+            </dl>
+          )}
+        </div>
+      ))}
+    </div>
+  </section>
+
   <section class="section life" aria-labelledby="life-title">
     <div class="container">
       <div class="sec-head">
@@ -199,8 +230,7 @@ const habits = [
         <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
       <figure class="photo photo--wide">
-        <img src={samplePhotos.play.src} srcset={samplePhotos.play.srcset} sizes="100vw" alt={samplePhotos.play.alt} width="1600" height="900" loading="lazy" decoding="async" />
-        <span class="sample-tag">Sample photo</span>
+        <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
       </figure>
       <ul class="habits">
         {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
@@ -959,4 +989,59 @@ const habits = [
     gap: 1.25rem;
     max-width: 52rem;
   }
+  .result-year + .result-year { margin-top: 2.5rem; }
+  .result-year h3 { margin-bottom: 1rem; }
+  .toppers {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .topper {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    padding: 0.9rem 1rem;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+  }
+  .topper img {
+    flex: none;
+    width: 4.5rem;
+    height: auto;
+    aspect-ratio: 104 / 134;
+    object-fit: cover;
+    border-radius: calc(var(--r) * 0.6);
+  }
+  .topper div { display: grid; gap: 0.1rem; }
+  .rank {
+    justify-self: start;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--mint);
+    color: var(--vest-deep);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  .score {
+    color: var(--vest);
+    font-size: 1.6rem;
+    line-height: 1.15;
+  }
+  .t-name { font-weight: 600; }
+  .t-note { color: var(--ink-3); font-size: var(--fs-sm); }
+  .totals {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    padding: 1rem;
+    border-radius: var(--r);
+    background: var(--paper-2);
+  }
+  .totals dt { font-size: var(--fs-sm); color: var(--ink-3); }
+  .totals dd { margin: 0; font-weight: 700; color: var(--vest); font-size: 1.15rem; }
 </style>

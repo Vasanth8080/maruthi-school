@@ -4,7 +4,6 @@
 import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
 import { photos } from '../media';
-import { samplePhotos } from '../samplePhotos';
 import { schoolHistory } from '../schoolStatus';
 
 const inst = 'school' as const;
@@ -154,7 +153,7 @@ export const schoolPages: Record<string, PageContent> = {
           'The examples above show why play matters. At this age, guided activities help children discover patterns, build vocabulary and feel comfortable trying something new.',
           'Because classes are kept to about 30, the teacher can sit with each child, guide their pencil and notice early if something needs more practice.',
         ],
-        photo: samplePhotos.kgColouring,
+        photo: photos.kgRoom,
         variant: 'alt',
       },
       {
@@ -587,6 +586,23 @@ export const schoolPages: Record<string, PageContent> = {
           { photo: photos.lifePongal, caption: 'Pongal celebrations' },
           { photo: photos.lifeKabaddi, caption: 'A Maruthi kabaddi team with a trophy' },
           { photo: photos.lifeFest, caption: 'A campus festival' },
+        ],
+      },
+      {
+        kind: 'photos',
+        title: 'A year at the school',
+        photos: [
+          { photo: photos.yogaDay, caption: 'Yoga Day under the open shed' },
+          { photo: photos.fancyDressDoctors, caption: 'Fancy dress: doctors and scientists' },
+          { photo: photos.fancyDressLeaders, caption: 'Fancy dress: freedom fighters and leaders' },
+          { photo: photos.fancyDressUniforms, caption: 'Fancy dress: soldiers and police' },
+          { photo: photos.blueDay, caption: 'Blue Day in class' },
+          { photo: photos.greenDay, caption: 'Green Day in kindergarten' },
+          { photo: photos.pongalKolam, caption: 'Pongal kolam on the ground' },
+          { photo: photos.traditionalBoys, caption: 'Traditional dress day' },
+          { photo: photos.graduationDay, caption: 'Kindergarten Graduation Day' },
+          { photo: photos.tripGirls, caption: 'School trip by the sea' },
+          { photo: photos.tripBoys, caption: 'School trip by the sea' },
         ],
       },
       {
