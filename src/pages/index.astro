@@ -83,7 +83,6 @@ const hero = photos.schoolStudentsHero;
       </div>
       <div class="poster-text">
         <h1 id="hero-title">Every child here is known by name.</h1>
-        <p>Classes of about 30, teachers who check every notebook, and one school from the first day of Pre-KG to the Class 12 public exam.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="/admissions/#enquire">Admission Enquiry</a>
           <a class="link-arrow" href={visitUrl} target="_blank" rel="noopener">Plan a visit on WhatsApp</a>
@@ -333,20 +332,13 @@ const hero = photos.schoolStudentsHero;
     padding-block: 1.75rem 2.5rem;
   }
   .poster h1 {
-    margin: 0 0 1.25rem;
+    margin: 0 0 1.75rem;
     max-width: 12ch;
-    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 4.75rem);
+    font-size: clamp(2.5rem, 1.5rem + 3.2vw, 4.25rem);
     font-weight: 750;
     line-height: 0.95;
     letter-spacing: -0.015em;
     color: #fff;
-  }
-  .poster-text p {
-    max-width: 30rem;
-    margin-bottom: 1.75rem;
-    font-size: var(--fs-lg);
-    line-height: 1.5;
-    color: var(--lc-text);
   }
   .poster-text .btn-row {
     gap: 0.75rem 1.5rem;
@@ -371,7 +363,7 @@ const hero = photos.schoolStudentsHero;
       grid-area: 1 / 1 / 3 / 3;
       align-self: end;
       justify-self: end;
-      width: min(64%, 52rem);
+      width: min(66%, 54rem);
       margin: 0;
     }
     .poster-kids img {
@@ -385,7 +377,8 @@ const hero = photos.schoolStudentsHero;
     .poster-text {
       grid-area: 2 / 1;
       align-self: end;
-      padding-block: clamp(2rem, 4vw, 3.5rem) clamp(2.5rem, 4vw, 4rem);
+      max-width: 27rem;
+      padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2.5rem, 4vw, 4rem);
     }
   }
 
