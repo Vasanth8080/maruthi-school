@@ -1,13 +1,5 @@
 ---
-/**
- * School homepage, in daylight. The page follows a parent's questions in
- * order: who are you, which class is my child's, will the teacher know my
- * child, what do they learn, how do we get there, and how do we come and
- * see it. One device carries it: the school route, a marigold road (the
- * colour of the crest and of the school buses) with a stop for each stage
- * from Pre-KG to Class 12. Real school photos are used wherever one fits;
- * where none does yet, a free sample photo is used and labelled as one.
- */
+/** School art-direction study: a warm, parent-facing editorial journey using real Maruthi photographs. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from '../components/Faq.astro';
 import PeopleBlock from '../components/PeopleBlock.astro';
@@ -95,36 +87,25 @@ const habits = [
   jsonLd={jsonLd}
 >
   <section class="hero" aria-labelledby="hero-title">
-    <figure class="hero-photo">
-      <img
-        src={photos.schoolReading.src}
-        alt={photos.schoolReading.alt.replace('School students', 'Maruthi students in uniform')}
-        width="1600"
-        height="1068"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </figure>
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title"><span>Known by name.</span> <span>From Pre&#8209;KG to Class&nbsp;12.</span></h1>
+        <p class="eyebrow"><span></span>Maruthi School · Near Attur · Since 2001</p>
+        <h1 id="hero-title">Known by name.<br/><em>From Pre&#8209;KG to Class&nbsp;12.</em></h1>
         <p class="hero-lede">Classes of about 30 children. A STEM lab built into regular lessons. That’s Maruthi Matriculation Higher Secondary School, near Attur.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="btn btn--secondary" href="/admissions/#enquire">Admission Enquiry</a>
         </div>
+        <a class="hero-explore" href="#stages">Explore the four learning stages <span aria-hidden="true">↓</span></a>
       </div>
-      <a class="stop-sign" href="#stages">
-        <span class="stop-sign-label"><span class="stop-dot stop-dot--inline" aria-hidden="true"></span>School route</span>
-        <strong>Explore the stages</strong>
-        <span>Four stages, one school</span>
-      </a>
+      <figure class="hero-photo">
+        <img src={photos.schoolReading.src} alt={photos.schoolReading.alt} width="1600" height="1068" fetchpriority="high" decoding="async" />
+        <figcaption><span>Learning together at Maruthi</span><span>Empathy · Emulate · Excel</span></figcaption>
+      </figure>
     </div>
-    <div class="container">
+    <div class="container facts-wrap">
       <dl class="facts" aria-label="The school at a glance">
-        {facts.map((f) => (
-          <div><dt>{f.label}</dt><dd>{f.value}</dd></div>
-        ))}
+        {facts.map((f) => (<div><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
       </dl>
     </div>
   </section>
@@ -132,23 +113,23 @@ const habits = [
   <section class="section route-sec" id="stages" aria-labelledby="route-title">
     <div class="container">
       <div class="sec-head">
-        <h2 id="route-title">One school, all the way to Class 12</h2>
+        <div><p class="eyebrow">01 / The learning journey</p><h2 id="route-title">One school, all the way to Class 12</h2></div>
         <p>There is no new school to find after Class 5, 8 or 10. Choose your child’s stop to see what they learn there.</p>
       </div>
-      <ol class="route" data-reveal>
-        {stops.map((s) => (
+      <ol class="route">
+        {stops.map((s, i) => (
           <li class="stop">
-            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stage-no" aria-hidden="true">0{i+1}</span>
             <a class="stop-card" href={s.url}>
               <span class="stop-photo">
-                <img src={s.photo.src} srcset={s.photo.srcset} sizes="(min-width: 960px) 22vw, 80vw" alt="" width="800" height="560" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
+                <img src={s.photo.src} srcset={s.photo.srcset} sizes="(min-width: 1100px) 22vw, (min-width: 640px) 45vw, 88vw" alt="" width="800" height="560" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
                 {s.photo.srcset && <span class="sample-tag">Sample photo</span>}
               </span>
               <span class="stop-body">
                 <span class="stop-classes">{s.classes}</span>
                 <span class="stop-name">{s.name}</span>
                 <span class="stop-text">{s.descriptor}</span>
-                <span class="stop-next">{s.leadsTo}</span>
+                <span class="stop-next">{s.leadsTo}</span><span class="stage-arrow" aria-hidden="true">Explore stage →</span>
               </span>
             </a>
           </li>
@@ -166,12 +147,12 @@ const habits = [
 
   <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
 
-  <section class="section" id="why" aria-labelledby="known-title">
+  <section class="section attention" id="why" aria-labelledby="known-title">
     <div class="container split">
       <figure class="photo">
-        <img src={photos.blueDay2.src} alt={photos.blueDay2.alt} width="747" height="560" loading="lazy" decoding="async" />
+        <img src={photos.blueDay2.src} alt={photos.blueDay2.alt} width="747" height="560" loading="lazy" decoding="async" /><figcaption>Blue Day with pupils and their teacher</figcaption>
       </figure>
-      <div class="split-text">
+      <div class="split-text"><p class="eyebrow">02 / Individual attention</p>
         <h2 id="known-title">Small classes, so the teacher notices</h2>
         <p class="lede">With about 30 children in a class, the teacher checks each child’s notebook, hears each child read and notices when an idea is unclear.</p>
         <p>You are part of it too. Ask your child to explain a new idea or show you work they are proud of. Regular tests and talks with the class teacher show you what is understood and what needs more practice.</p>
@@ -182,23 +163,32 @@ const habits = [
 
   <section class="section stem" id="stem" aria-labelledby="stem-title">
     <div class="container">
-      <div class="sec-head sec-head--dark">
+      <div class="stem-layout"><div class="stem-intro"><p class="eyebrow">03 / Learning by doing</p>
         <h2 id="stem-title">The STEM lab is part of the timetable</h2>
         <p>Maruthi has its own STEM lab, built into regular lessons, so children test ideas in science and mathematics instead of only reading about them.</p>
+        <a class="link-arrow" href="/facilities/#stem-lab">Learn how STEM is taught</a>
       </div>
-      <ul class="verbs">
+      <ol class="verbs">
         <li><h3>Ask why</h3><p>A familiar question becomes the way into a science or maths idea.</p></li>
         <li><h3>Try it</h3><p>Children test it, measure what happens and think of a better way.</p></li>
         <li><h3>Explain it</h3><p>Saying the result in their own words joins understanding to confidence.</p></li>
-      </ul>
-      <p><a class="link-arrow" href="/facilities/#stem-lab">Learn how STEM is taught</a></p>
+      </ol></div>
     </div>
   </section>
+
+  {hasHead && (
+    <section class="section principal-section" aria-labelledby="principal-title">
+      <div class="container principal">
+        <div><p class="eyebrow">04 / School leadership</p><h2 id="principal-title">From our principal</h2></div>
+        <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
+      </div>
+    </section>
+  )}
 
   <section class="section results" id="results" aria-labelledby="results-title">
     <div class="container">
       <div class="sec-head">
-        <h2 id="results-title">A 100% Class 10 pass in 2024–25 and 2025–26</h2>
+        <div><p class="eyebrow">05 / Results</p><h2 id="results-title">A <span class="result-stat">100%</span> Class 10 pass in 2024–25 and 2025–26</h2></div>
         <p>The school reports a 100% pass in the SSLC public exam in both years. These are the top scorers.</p>
       </div>
       {classTenResults.map((y) => (
@@ -230,7 +220,7 @@ const habits = [
   <section class="section life" aria-labelledby="life-title">
     <div class="container">
       <div class="sec-head">
-        <h2 id="life-title">Habits that last longer than marks</h2>
+        <div><p class="eyebrow">06 / Life at school</p><h2 id="life-title">Habits that last longer than marks</h2></div>
         <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
       <div class="life-bento">
@@ -257,9 +247,9 @@ const habits = [
     <img class="campus-photo" src={photos.campusAerialFront.src} alt={photos.campusAerialFront.alt} width="1920" height="1080" loading="lazy" decoding="async" />
     <div class="container campus-grid">
       <div class="campus-card">
-        <h2 id="campus-title">On NH 79, with the hills behind</h2>
+        <p class="eyebrow">07 / Campus & care</p><h2 id="campus-title">On NH 79, with the hills behind</h2>
         <p>The school is at Manivizhundhan South, near Thalaivasal and Attur, with a large playground in front of the main building.</p>
-        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Directions on Google Maps</a></p>
+        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Directions on Google Maps</a><br/><a class="link-arrow" href="/facilities/">Facilities & hostel</a></p>
       </div>
       <div class="bus">
         <img class="bus-photo" src={photos.buses.src} alt={photos.buses.alt} width="1200" height="545" loading="lazy" decoding="async" />
@@ -270,18 +260,9 @@ const habits = [
     </div>
   </section>
 
-  {hasHead && (
-    <section class="section section--tight" aria-labelledby="principal-title">
-      <div class="container principal">
-        <h2 id="principal-title">From our principal</h2>
-        <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
-      </div>
-    </section>
-  )}
-
-  <section class="section" id="faq" aria-labelledby="faq-title">
+  <section class="section faq-section" id="faq" aria-labelledby="faq-title">
     <div class="container faq-grid">
-      <h2 id="faq-title" class="faq-title">Questions parents ask</h2>
+      <div class="faq-title"><p class="eyebrow">08 / For parents</p><h2 id="faq-title">Questions parents ask</h2></div>
       <div class="faq-list">
         <Faq items={faqs.map((f) => ({ ...f, pending: f.pending && showPending }))} name="school-faq" openFirst />
       </div>
@@ -295,7 +276,7 @@ const habits = [
   <section class="visit" aria-labelledby="visit-title">
     <div class="container visit-grid">
       <div class="visit-text">
-        <h2 id="visit-title">Come and see the school with your child</h2>
+        <p class="eyebrow">09 / Admissions</p><h2 id="visit-title">Come and see the school with your child</h2>
         <p>Meet the teachers, see the STEM lab and the classrooms, and ask anything. Send us a message and the office will suggest a time.</p>
         <div class="btn-row">
           <a class="btn btn--dark" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
@@ -310,863 +291,133 @@ const habits = [
   </section>
 </BaseLayout>
 
-<script>
-  // The school route draws itself once, when it comes into view.
-  const els = document.querySelectorAll<HTMLElement>('[data-reveal]');
-  if (!('IntersectionObserver' in window)) {
-    els.forEach((el) => el.classList.add('is-in'));
-  } else {
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) {
-          if (e.isIntersecting) {
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          }
-        }
-      },
-      { threshold: 0.2 },
-    );
-    els.forEach((el) => io.observe(el));
-  }
-</script>
-
 <style>
-  /* Hero: a real photo of Maruthi students bleeds off the right edge of
-     the screen, its lower left corner rounded like a bend in the road.
-     The marigold road runs along its foot, and a bus-stop sign stands on it
-     to say where the route goes. */
-  .hero {
-    position: relative;
-    padding-top: clamp(1.25rem, 1rem + 2vw, 4rem);
-  }
-  .hero-photo {
-    position: relative;
-    margin: 0 0 0 var(--gutter);
-  }
-  .hero-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    object-position: 50% 40%;
-    border-radius: 0 0 0 clamp(4rem, 12vw, 10rem);
-    background: var(--paper-2);
-  }
-  .hero-photo::after {
-    content: '';
-    position: absolute;
-    left: clamp(2rem, 6vw, 5rem);
-    right: 0;
-    bottom: -7px;
-    height: 14px;
-    border-radius: 7px 0 0 7px;
-    background:
-      repeating-linear-gradient(to right, #fff 0 10px, transparent 10px 22px) center / 100% 2px no-repeat,
-      var(--mint);
-  }
-  .hero-grid {
-    position: relative;
-    display: grid;
-    gap: 1.5rem;
-    padding-top: 2rem;
-  }
-  .hero h1 {
-    max-width: 14ch;
-    margin-bottom: 1.25rem;
-    font-size: clamp(2.6rem, 1.6rem + 3.6vw, 4.5rem);
-    line-height: 1.02;
-    letter-spacing: -0.025em;
-  }
-  .hero h1 > span {
-    display: block;
-  }
-  .hero-lede {
-    max-width: 34rem;
-    margin-bottom: 1.75rem;
-    font-size: var(--fs-lg);
-    line-height: 1.5;
-    color: var(--ink-2);
-  }
-  /* The bus-stop sign: a marigold plate on an indigo post line. */
-  .stop-sign {
-    justify-self: start;
-    display: grid;
-    gap: 0.15rem;
-    max-width: 20rem;
-    padding: 1rem 1.25rem 1.1rem;
-    border-radius: var(--r);
-    background: var(--mint);
-    color: var(--vest-deep);
-    text-decoration: none;
-    box-shadow: 0 18px 40px -22px rgb(27 25 70 / 55%);
-    transition: transform 200ms var(--ease-out);
-  }
-  .stop-sign:active {
-    transform: scale(0.98);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .stop-sign:hover {
-      transform: translateY(-3px);
-      color: var(--vest-deep);
-    }
-  }
-  .stop-sign-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-  .stop-sign strong {
-    font-size: var(--fs-xl);
-    line-height: 1.1;
-    overflow-wrap: break-word;
-  }
-  .stop-sign > span:last-child {
-    font-size: var(--fs-sm);
-  }
-  /* Phones: the photo first, the sign standing on the road under it. */
-  @media (max-width: 959px) {
-    .stop-sign {
-      position: absolute;
-      top: -4.75rem;
-      right: var(--gutter);
-      max-width: 15rem;
-      padding: 0.75rem 1rem 0.85rem;
-    }
-    .stop-sign > span:last-child {
-      display: none;
-    }
-    .stop-sign strong {
-      font-size: 1.3rem;
-    }
-    .hero-grid {
-      padding-top: 2.5rem;
-    }
-  }
-  /* Keep the opening actionable on portrait tablets as well as phones. */
-  @media (min-width: 640px) and (max-width: 959px) {
-    .hero-photo img {
-      aspect-ratio: 16 / 9;
-      max-height: 25rem;
-    }
-    .hero-grid {
-      padding-top: 2rem;
-    }
-  }
-  /* On phones, leave room for the first two actions above the quick-action bar. */
-  @media (max-width: 639px) {
-    .hero-photo img {
-      aspect-ratio: 16 / 10;
-      object-position: 50% 42%;
-    }
-    .hero-grid {
-      padding-top: 1.5rem;
-    }
-    .hero h1 {
-      max-width: none;
-      margin-bottom: 0.85rem;
-      font-size: clamp(2.15rem, 10vw, 2.6rem);
-    }
-    .hero-lede {
-      margin-bottom: 1.1rem;
-      font-size: 1.1rem;
-      line-height: 1.45;
-    }
-    .stop-sign {
-      top: -2.6rem;
-      max-width: min(15rem, calc(100% - 2 * var(--gutter)));
-      padding: 0.5rem 0.85rem;
-      min-height: 44px;
-      align-content: center;
-    }
-    .stop-sign-label {
-      display: none;
-    }
-    .stop-sign strong {
-      font-size: 1rem;
-    }
-  }
-  /* Wide screens: the photo fills the right half from the header down. */
-  @media (min-width: 960px) {
-    .hero {
-      min-height: min(52rem, calc(100svh - var(--header-h)));
-      display: grid;
-      align-content: space-between;
-    }
-    .hero-photo {
-      position: absolute;
-      top: 0;
-      right: 0;
-      bottom: 7.5rem;
-      width: 50vw;
-      margin: 0;
-    }
-    .hero-photo img {
-      height: 100%;
-      aspect-ratio: auto;
-    }
-    .hero-grid {
-      position: static;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      align-items: end;
-      padding-block: clamp(1rem, 3vw, 3rem) 0;
-    }
-    /* The smaller sign sits close to the photograph's route line, not faces. */
-    .stop-sign {
-      position: absolute;
-      left: calc(50% - 2.25rem);
-      bottom: 8rem;
-      max-width: 21rem;
-      margin: 0;
-      padding: 0.85rem 1.1rem;
-    }
-    .stop-sign strong {
-      font-size: 1.5rem;
-    }
-  }
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem 2rem;
-    margin: clamp(2.5rem, 2rem + 2vw, 3.5rem) 0 0;
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-  @media (min-width: 720px) {
-    .facts {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
-  .facts dt {
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-  .facts dd {
-    margin: 0.15rem 0 0;
-    font-size: var(--fs-lg);
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--ink);
-  }
-
-  .sec-head {
-    display: grid;
-    gap: 0.75rem clamp(2rem, 5vw, 5rem);
-    align-items: end;
-    margin-bottom: clamp(1.75rem, 1rem + 2vw, 3rem);
-  }
-  @media (min-width: 960px) {
-    .sec-head {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-    }
-  }
-  .sec-head h2 {
-    margin: 0;
-    max-width: 18ch;
-  }
-  .sec-head p {
-    margin: 0;
-    max-width: 32rem;
-    color: var(--ink-2);
-  }
-  .section--sky {
-    background: var(--paper-2);
-  }
-
-  /* The school route. A marigold road with a dashed centre line runs past a
-     stop for each stage: down the left side on phones, across the top on
-     wide screens. Each stop is a card with a photo of children that age. */
-  .route-sec {
-    background: var(--paper-2);
-  }
-  .route {
-    --road: 14px;
-    --dot: 26px;
-    position: relative;
-    list-style: none;
-    margin: 0;
-    padding: 0 0 0 calc(var(--dot) + 1.25rem);
-    display: grid;
-    gap: 1.25rem;
-  }
-  .route::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: calc((var(--dot) - var(--road)) / 2);
-    width: var(--road);
-    border-radius: var(--road);
-    background:
-      repeating-linear-gradient(to bottom, #fff 0 10px, transparent 10px 22px) center / 2px 100% no-repeat,
-      var(--mint);
-    transform-origin: top;
-  }
-  .stop {
-    position: relative;
-    display: flex;
-  }
-  .stop-dot {
-    position: absolute;
-    left: calc(-1 * (var(--dot) + 1.25rem));
-    top: 1.25rem;
-    width: var(--dot);
-    height: var(--dot);
-    border-radius: 50%;
-    background: #fff;
-    border: 5px solid var(--vest);
-  }
-  @media (min-width: 640px) and (max-width: 1199px) {
-    .route {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-  @media (min-width: 1200px) {
-    .route {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      padding: calc(var(--dot) + 1.25rem) 0 0;
-    }
-    .route::before {
-      top: calc((var(--dot) - var(--road)) / 2);
-      bottom: auto;
-      left: 0;
-      right: 0;
-      width: auto;
-      height: var(--road);
-      background:
-        repeating-linear-gradient(to right, #fff 0 10px, transparent 10px 22px) center / 100% 2px no-repeat,
-        var(--mint);
-      transform-origin: left;
-    }
-    .stop-dot {
-      left: 1.25rem;
-      top: calc(-1 * (var(--dot) + 1.25rem));
-    }
-  }
-  .stop-card {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    border-radius: var(--r);
-    background: #fff;
-    color: var(--ink-2);
-    text-decoration: none;
-    box-shadow: var(--shadow);
-    transition: transform 200ms var(--ease-out);
-  }
-  @media (hover: hover) and (pointer: fine) {
-    .stop-card:hover {
-      transform: translateY(-4px);
-      color: var(--ink-2);
-    }
-    .stop-card:hover .stop-name {
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 0.15em;
-    }
-  }
-  .stop-card:active {
-    transform: scale(0.98);
-  }
-  .stop-photo {
-    position: relative;
-    display: block;
-  }
-  .stop-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    background: var(--paper-2);
-  }
-  .stop-body {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.25rem 1.25rem 1.4rem;
-  }
-  .stop-classes {
-    align-self: flex-start;
-    padding: 0.15rem 0.6rem;
-    border-radius: 999px;
-    background: var(--mint);
-    color: var(--vest-deep);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-  }
-  .stop-name {
-    margin-top: 0.3rem;
-    font-size: clamp(1.4rem, 1.15rem + 0.6vw, 1.75rem);
-    overflow-wrap: anywhere;
-    font-weight: 700;
-    line-height: 1.1;
-    color: var(--ink);
-  }
-  .stop-text {
-    font-size: var(--fs-sm);
-    line-height: 1.5;
-  }
-  .stop-next {
-    margin-top: auto;
-    padding-top: 0.75rem;
-    font-size: var(--fs-sm);
-    font-weight: 600;
-    color: var(--vest);
-  }
-  .sample-tag {
-    position: absolute;
-    left: 0.75rem;
-    top: 0.75rem;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    background: rgb(27 25 70 / 82%);
-    color: #fff;
-    font-size: 0.75rem;
-    font-weight: 600;
-  }
-  /* The road draws along, then each stop lights up in turn. */
-  @media (prefers-reduced-motion: no-preference) {
-    :global(html.js) .route[data-reveal]:not(.is-in)::before {
-      transform: scaleY(0);
-    }
-    :global(html.js) .route[data-reveal]:not(.is-in) .stop-dot {
-      transform: scale(0.4);
-      opacity: 0;
-    }
-    .route[data-reveal]::before {
-      transition: transform 900ms var(--ease-out);
-    }
-    .route[data-reveal] .stop-dot {
-      transition:
-        transform 300ms var(--ease-out),
-        opacity 300ms var(--ease-out);
-    }
-    .stop:nth-of-type(1) .stop-dot { transition-delay: 150ms; }
-    .stop:nth-of-type(2) .stop-dot { transition-delay: 350ms; }
-    .stop:nth-of-type(3) .stop-dot { transition-delay: 550ms; }
-    .stop:nth-of-type(4) .stop-dot { transition-delay: 750ms; }
-  }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 1200px) {
-    :global(html.js) .route[data-reveal]:not(.is-in)::before {
-      transform: scaleX(0);
-    }
-  }
-
-  /* Photo and words side by side. */
-  .split {
-    display: grid;
-    gap: 2rem clamp(2.5rem, 6vw, 6rem);
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .split {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-    .split--flip > :first-child {
-      order: 2;
-    }
-  }
-  .split-text h2 {
-    max-width: 16ch;
-  }
-  .lede {
-    font-size: var(--fs-lg);
-    line-height: 1.5;
-    color: var(--ink);
-  }
-  .photo {
-    position: relative;
-    margin: 0;
-  }
-  .photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--r-lg);
-    background: var(--paper-2);
-  }
-  /* The sample classroom is cropped to the teacher and the front desks. */
-  /* Under the route: the Pre-KG and LKG ask, as the route's first stop. */
-  .first-stop {
-    display: grid;
-    gap: 1rem 2rem;
-    align-items: center;
-    margin-top: 1.75rem;
-    padding: 1.5rem;
-    border-radius: var(--r);
-    background: var(--mint);
-    color: var(--vest-deep);
-  }
-  @media (min-width: 900px) {
-    .first-stop {
-      grid-template-columns: minmax(0, 1fr) auto;
-      padding: 1.75rem 2rem;
-    }
-  }
-  .first-stop h3 {
-    margin-bottom: 0.3rem;
-    font-size: var(--fs-xl);
-    color: var(--vest-deep);
-  }
-  .first-stop p {
-    margin: 0;
-    max-width: 44rem;
-  }
-  .stop-dot--inline {
-    position: static;
-    width: 22px;
-    height: 22px;
-    border-width: 4px;
-  }
-  .photo figcaption {
-    margin-top: 0.75rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-
-  /* STEM: the one indigo band in the page, with the three verbs large. */
-  .stem {
-    background: var(--vest);
-    color: var(--lc-text);
-  }
-  .sec-head--dark h2 {
-    color: #fff;
-  }
-  .sec-head--dark p {
-    color: var(--lc-text);
-  }
-  .verbs {
-    list-style: none;
-    margin: 0 0 1.75rem;
-    padding: 0;
-    display: grid;
-    gap: 1.5rem 2.5rem;
-  }
-  @media (min-width: 720px) {
-    .verbs {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-  }
-  .verbs li {
-    padding-top: 1.25rem;
-    border-top: 4px solid var(--mint);
-  }
-  .verbs h3 {
-    margin-bottom: 0.4rem;
-    font-size: var(--fs-2xl);
-    font-weight: 700;
-    line-height: 1.05;
-    color: #fff;
-  }
-  .verbs p {
-    margin: 0;
-    color: var(--lc-text);
-  }
-  .stem .link-arrow {
-    color: #fff;
-  }
-
-  /* An editorial Bento for student life: two authentic photographs and
-     four existing habits, without repurposing the academic route grid. */
-  .life-bento {
-    display: grid;
-    gap: 1rem;
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .life-bento > * {
-    min-width: 0;
-    margin: 0;
-    border-radius: var(--r-lg);
-    overflow: hidden;
-  }
-  .life-bento-lead,
-  .life-bento-detail {
-    margin: 0;
-    display: grid;
-    grid-template-rows: 1fr auto;
-    background: var(--paper-2);
-  }
-  .life-bento-lead img,
-  .life-bento-detail img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    object-position: center;
-    display: block;
-  }
-  .life-bento-lead figcaption,
-  .life-bento-detail figcaption {
-    padding: .6rem .9rem;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-  }
-  .life-bento-habit {
-    display: grid;
-    align-items: center;
-    background: var(--paper-2);
-    border: 1px solid var(--line);
-  }
-  .life-bento-copy {
-    padding: clamp(1.25rem, 1rem + 1vw, 1.65rem);
-  }
-  .life-bento-habit h3 {
-    margin: 0 0 .5rem;
-    font-size: var(--fs-xl);
-    line-height: 1.18;
-    overflow-wrap: break-word;
-  }
-  .life-bento-habit h3::before {
-    content: '';
-    display: block;
-    width: 1.5rem;
-    height: 4px;
-    margin-bottom: .85rem;
-    border-radius: 2px;
-    background: var(--mint);
-  }
-  .life-bento-habit p {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .life-bento-habit:last-child {
-    background: var(--vest);
-    color: var(--lc-text);
-    border-color: var(--vest);
-  }
-  .life-bento-habit:last-child h3,
-  .life-bento-habit:last-child p {
-    color: #fff;
-  }
-  .life-bento-activity {
-    background: #fff;
-  }
-  .life-bento-detail {
-    align-self: stretch;
-  }
-  .life-bento-detail img { object-position: 50% 75%; }
-  @media (min-width: 640px) {
-    .life-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .life-bento-lead { grid-column: span 2; }
-    .life-bento-activity { align-content: start; }
-  }
-  @media (min-width: 900px) {
-    .life-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-    .life-bento-lead img { aspect-ratio: 2 / 1; }
-    .life-bento-activity {
-      grid-column: span 3;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-      align-content: stretch;
-    }
-    .life-bento-detail img { aspect-ratio: 16 / 9; }
-  }
-
-  /* Getting here: the real campus from the air runs edge to edge, and the
-     words and the bus card sit over its lower edge. */
-  .campus {
-    padding-bottom: clamp(3rem, 2rem + 4vw, 6rem);
-    background: var(--paper-2);
-  }
-  .campus-photo {
-    display: block;
-    width: 100%;
-    height: clamp(18rem, 45vw, 38rem);
-    object-fit: cover;
-    object-position: 50% 45%;
-    background: var(--paper-2);
-  }
-  .campus-grid {
-    position: relative;
-    display: grid;
-    gap: 1rem;
-    margin-top: clamp(-8rem, -8vw, -3rem);
-  }
-  @media (min-width: 900px) {
-    .campus-grid {
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      gap: 1.5rem;
-      align-items: start;
-    }
-  }
-  .campus-card {
-    padding: clamp(1.5rem, 1rem + 2vw, 2.5rem);
-    border-radius: var(--r-lg);
-    background: #fff;
-    box-shadow: var(--shadow);
-  }
-  .campus h2 {
-    max-width: 14ch;
-  }
-  .bus {
-    padding: 1.5rem;
-    border-radius: var(--r);
-    background: var(--mint);
-    color: var(--vest-deep);
-  }
-  .bus h3 {
-    color: var(--vest-deep);
-  }
-  .bus .btn--secondary {
-    --_fg: var(--vest-deep);
-    --_bd: var(--vest-deep);
-  }
-  .bus-photo {
-    display: block;
-    width: 100%;
-    aspect-ratio: 16 / 7;
-    object-fit: cover;
-    border-radius: var(--r-sm);
-    margin-bottom: 1.25rem;
-  }
-
-  .faq-grid {
-    display: grid;
-    gap: 1.5rem clamp(2rem, 6vw, 6rem);
-  }
-  .faq-title {
-    margin: 0;
-    max-width: 10ch;
-  }
-  .faq-ask p {
-    margin: 0 0 0.75rem;
-    color: var(--ink-2);
-  }
-  /* Wide screens: the heading and the WhatsApp ask stay in the left
-     column while the questions scroll past on the right. */
-  @media (min-width: 960px) {
-    .faq-grid {
-      grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
-      grid-template-rows: auto 1fr;
-      align-items: start;
-    }
-    .faq-title {
-      grid-area: 1 / 1;
-    }
-    .faq-ask {
-      grid-area: 2 / 1;
-    }
-    .faq-list {
-      grid-area: 1 / 2 / 3 / 3;
-    }
-  }
-
-  /* The close: a marigold band, the colour of the route, with the main
-     building beside the invitation. */
-  .visit {
-    background: var(--mint);
-    color: var(--vest-deep);
-    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
-  }
-  .visit-grid {
-    display: grid;
-    gap: 2rem clamp(2rem, 5vw, 5rem);
-    align-items: center;
-  }
-  @media (min-width: 900px) {
-    .visit-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    }
-  }
-  .visit h2 {
-    max-width: 14ch;
-    color: var(--vest-deep);
-  }
-  .visit p {
-    max-width: 32rem;
-  }
-  .visit .btn-row {
-    margin-block: 1.75rem 1.5rem;
-  }
-  .btn--dark {
-    --_bg: var(--vest-deep);
-    --_bd: var(--vest-deep);
-    --_fg: #fff;
-  }
-  .btn--dark:hover {
-    --_bg: var(--vest);
-    --_bd: var(--vest);
-  }
-  .visit .link-arrow {
-    color: var(--vest-deep);
-  }
-  .motto {
-    margin: 0;
-    font-weight: 600;
-  }
-  .visit-photo {
-    margin: 0;
-  }
-  .visit-photo img {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: var(--r-lg);
-  }
-  .principal {
-    display: grid;
-    gap: 1.25rem;
-    max-width: 52rem;
-  }
-  .result-year + .result-year { margin-top: 2.5rem; }
-  .result-year h3 { margin-bottom: 1rem; }
-  .toppers {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
-  }
-  .topper {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    padding: 0.9rem 1rem;
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-  }
-  .topper img {
-    flex: none;
-    width: 4.5rem;
-    height: auto;
-    aspect-ratio: 104 / 134;
-    object-fit: cover;
-    border-radius: calc(var(--r) * 0.6);
-  }
-  .topper div { display: grid; gap: 0.1rem; }
-  .rank {
-    justify-self: start;
-    padding: 0.1rem 0.5rem;
-    border-radius: 999px;
-    background: var(--mint);
-    color: var(--vest-deep);
-    font-size: var(--fs-xs);
-    font-weight: 600;
-  }
-  .score {
-    color: var(--vest);
-    font-size: 1.6rem;
-    line-height: 1.15;
-  }
-  .t-name { font-weight: 600; }
-  .t-note { color: var(--ink-3); font-size: var(--fs-sm); }
-  .totals {
-    margin: 1rem 0 0;
-    display: grid;
-    gap: 0.75rem;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
-    padding: 1rem;
-    border-radius: var(--r);
-    background: var(--paper-2);
-  }
-  .totals dt { font-size: var(--fs-sm); color: var(--ink-3); }
-  .totals dd { margin: 0; font-weight: 700; color: var(--vest); font-size: 1.15rem; }
+  /* Warm paper, crest indigo and marigold. The page is a series of editorial
+     spreads, not a common card template. Existing photos stay documentary. */
+  .eyebrow{font-size:.86rem;line-height:1.25;text-transform:uppercase;letter-spacing:.11em;font-weight:700;color:#805216;margin:0 0 1rem}
+  .hero{background:#f7f1e5;padding:clamp(2rem,4vw,4rem) 0 0}
+  .hero-grid{display:grid;gap:clamp(1.5rem,4vw,4rem);align-items:center}
+  .hero-text{padding:0 0 .4rem}
+  .hero h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.5rem,4.9vw,4.8rem);font-weight:400;letter-spacing:-.045em;line-height:1.04;margin:0 0 1.25rem;text-wrap:initial}
+  .hero h1 em{display:block;font-style:normal;color:#72502a;font-size:.67em;line-height:1.16;letter-spacing:-.035em;margin-top:.45em}
+  .hero-text .eyebrow span{display:inline-block;width:2rem;height:2px;margin-right:.7rem;vertical-align:middle;background:var(--mint)}
+  .hero-lede{max-width:33rem;font-size:var(--fs-lg);line-height:1.53;color:var(--ink-2);margin-bottom:1.6rem}
+  .hero-explore{display:inline-flex;align-items:center;gap:.8rem;font-size:1rem;font-weight:650;margin-top:1.25rem;min-height:44px}
+  .hero-explore span{font-size:1.25rem;color:#805216}
+  .hero-photo{margin:0;min-width:0;position:relative}
+  .hero-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;object-position:50% 43%;border-radius:48% 48% 4px 4px / 17% 17% 4px 4px;filter:saturate(.91) contrast(1.025)}
+  .hero-photo::before{content:"";position:absolute;z-index:0;height:calc(100% - 2.5rem);width:calc(100% + 8px);top:-8px;left:-4px;border:1px solid #ad7b38;border-radius:48% 48% 4px 4px / 17% 17% 4px 4px;pointer-events:none}
+  .hero-photo img,.hero-photo figcaption{position:relative}
+  .hero-photo figcaption{display:flex;flex-wrap:wrap;gap:.4rem 1.25rem;justify-content:space-between;border-bottom:1px solid #d9c8ab;padding:.65rem 0;color:var(--ink-2);font-size:.9rem}
+  .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:clamp(2rem,4vw,3rem) 0 0;padding:0;border-top:1px solid #d9c8ab}
+  .facts>div{padding:1.25rem 1.15rem 1.3rem 0}
+  .facts>div:nth-child(even){padding-left:1.15rem;border-left:1px solid #d9c8ab}
+  .facts dt{font-size:.84rem;color:#805216;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+  .facts dd{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.15rem,2vw,1.6rem);line-height:1.25;margin:.35rem 0 0;color:var(--ink)}
+  @media(min-width:750px){.facts{grid-template-columns:repeat(4,minmax(0,1fr))}.facts>div+div{border-left:1px solid #d9c8ab;padding-left:1.5rem}.facts>div{padding-block:1.7rem}}
+  @media(min-width:960px){.hero-grid{grid-template-columns:minmax(0,.93fr) minmax(0,1.07fr)}}
+  @media(max-width:639px){.hero{padding-top:1.4rem}.hero h1{font-size:clamp(2.3rem,10.4vw,3.1rem)}.hero-lede{font-size:1.08rem;margin-bottom:1.1rem}.hero .btn-row{gap:.5rem}.hero .btn{padding:.65rem 1.05rem;min-height:46px}.hero-explore{margin-top:.65rem}.hero-photo{margin-top:.25rem}.hero-photo img{aspect-ratio:16/10}.hero-photo figcaption{font-size:.8rem}.facts>div{padding:1rem .65rem 1rem 0}.facts>div:nth-child(even){padding-left:.8rem}.facts dt{font-size:.75rem}}
+  .sec-head{display:grid;gap:.85rem clamp(2rem,5vw,5rem);align-items:end;margin:0 0 clamp(1.5rem,3vw,2.8rem)}
+  .sec-head h2{margin:0;max-width:23ch}
+  .sec-head>p{margin:0;color:var(--ink-2);max-width:34rem}
+  @media(min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
+  .route-sec{background:#fffdf8}
+  .route{list-style:none;display:grid;gap:1.5rem;margin:0;padding:0}
+  .stop{position:relative;min-width:0}
+  .stage-no{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;display:block;padding:.3rem 0 .55rem;border-top:2px solid #bc8a43;color:#72502a}
+  .stop-card{display:grid;gap:1rem;color:var(--ink);text-decoration:none;height:100%}
+  .stop-card:hover .stage-arrow{text-decoration:underline}
+  .stop-card:hover{color:var(--ink)}
+  .stop-photo{display:block;overflow:hidden;border-radius:2px 2px 1.5rem 2px}
+  .stop-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;filter:saturate(.9)}
+  .stop-body{display:flex;flex-direction:column;align-items:start;gap:.35rem;padding:0}
+  .stop-classes{font-size:.82rem;color:#805216;font-weight:700;text-transform:uppercase;letter-spacing:.055em}
+  .stop-name{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.4rem,1.8vw,1.85rem);line-height:1.1;margin:.2rem 0}
+  .stop-text,.stop-next{font-size:1rem;color:var(--ink-2);line-height:1.4}
+  .stop-next{margin-top:.2rem;font-size:.9rem;font-weight:600}
+  .stage-arrow{color:var(--vest);font-size:1rem;font-weight:700;margin-top:auto;padding-top:.55rem}
+  @media(min-width:640px){.route{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}.stop-card{grid-template-rows:auto 1fr}.stop-body{min-height:10rem}}
+  @media(min-width:1100px){.route{grid-template-columns:repeat(4,minmax(0,1fr));gap:1.75rem}}
+  @media(max-width:639px){.route{gap:1.65rem}.stop-card{grid-template-columns:38% minmax(0,1fr);align-items:start;gap:1rem}.stop-photo img{aspect-ratio:4/5}.stop-name{font-size:1.46rem}.stop-text,.stop-next{font-size:.9rem}}
+  .first-stop{display:grid;gap:1rem;align-items:center;margin-top:2.75rem;padding:1.3rem 1.6rem;background:#f4e8d1;border-left:4px solid var(--mint);border-radius:0 12px 12px 0}
+  .first-stop h3{font-size:1.45rem;margin:0 0 .25rem}.first-stop p{margin:0;color:var(--ink-2)}
+  @media(min-width:900px){.first-stop{grid-template-columns:minmax(0,1fr) auto;padding:1.5rem 2rem}}
+  .attention{background:#f1e9da}
+  .attention .split{display:grid;gap:clamp(1.5rem,5vw,5rem);align-items:center}
+  @media(min-width:900px){.attention .split{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}}
+  .photo{margin:0;position:relative}
+  .photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:center;border-radius:2rem 2px 2rem 2px;filter:saturate(.86) contrast(1.02)}
+  .photo figcaption{font-size:.85rem;color:var(--ink-2);margin:.6rem 0 0}
+  .split-text h2{max-width:17ch}
+  .split-text .lede{font-size:var(--fs-lg);line-height:1.5;color:var(--ink)}
+  .split-text p{max-width:37rem}
+  .stem{background:#292452;color:#f7f1e5;--focus:var(--mint)}
+  .stem-layout{display:grid;gap:2rem clamp(2rem,6vw,6rem);align-items:start}
+  .stem h2{color:#fff;max-width:15ch}.stem .eyebrow{color:#f7c680}.stem-intro>p:not(.eyebrow){font-size:1.2rem;color:#f0ebf1;max-width:33rem}
+  .stem .link-arrow{color:#f7c680}
+  .verbs{counter-reset:learn;list-style:none;margin:0;padding:0}
+  .verbs li{counter-increment:learn;display:grid;grid-template-columns:3.1rem minmax(0,1fr);gap:.2rem 1rem;padding:1rem 0 1.25rem;border-top:1px solid #6b6388}
+  .verbs li::before{content:'0' counter(learn);grid-row:span 2;font-family:Georgia,'Times New Roman',serif;font-size:1.35rem;color:#f7c680}
+  .verbs h3{margin:0;color:#fff;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(1.7rem,2.6vw,2.4rem)}
+  .verbs p{margin:0;color:#f0ebf1;max-width:32rem}
+  @media(min-width:900px){.stem-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+  .principal-section{background:#fffdf8}
+  .principal{display:grid;gap:1.2rem;align-items:start}
+  .principal h2{max-width:12ch}
+  @media(min-width:900px){.principal{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:2.5rem}}
+  .results{background:#f7f1e5;border-block:1px solid #e0d2ba}
+  .result-stat{color:#805216;font-family:Georgia,'Times New Roman',serif}
+  .result-year{border-top:1px solid #cfba99;padding-top:1.25rem}
+  .result-year+.result-year{margin-top:2rem}
+  .result-year h3{font-size:1.3rem;font-weight:700;margin-bottom:.85rem}
+  .toppers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr));gap:.8rem}
+  .topper{display:flex;align-items:center;gap:.9rem;border:1px solid #e1d4bc;padding:.8rem;background:#fffdf8;border-radius:4px}
+  .topper img{width:4.25rem;aspect-ratio:104/134;object-fit:cover;flex:none;border-radius:2px}
+  .topper div{display:grid;gap:.2rem;min-width:0}
+  .rank{text-transform:uppercase;font-size:.72rem;color:#805216;letter-spacing:.05em;font-weight:700}
+  .score{font:400 1.52rem/1.1 Georgia,'Times New Roman',serif;color:var(--vest)}
+  .t-name{font-size:1rem;font-weight:700;line-height:1.3}.t-note{font-size:.85rem;line-height:1.35;color:var(--ink-2)}
+  .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(8.5rem,1fr));gap:1rem;margin:1.3rem 0 0;padding:1.25rem 0 0;border-top:1px solid #cfba99}
+  .totals dt{font-size:.85rem;color:var(--ink-2)}.totals dd{font-weight:700;margin:.15rem 0 0;color:var(--vest)}
+  .life{background:#fffdf8}
+  .life-bento{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr)}
+  .life-bento>*{min-width:0;margin:0;border-radius:6px;overflow:hidden}
+  .life-bento-lead,.life-bento-detail{display:grid;grid-template-rows:1fr auto;margin:0;background:#f1e9da}
+  .life-bento-lead img,.life-bento-detail img{width:100%;height:100%;min-height:0;aspect-ratio:16/9;object-fit:cover;filter:saturate(.88)}
+  .life-bento-detail img{object-position:50% 75%}
+  .life-bento-lead figcaption,.life-bento-detail figcaption{padding:.6rem .85rem;font-size:.86rem;color:var(--ink-2)}
+  .life-bento-habit{display:grid;align-items:center;background:#f1e9da}
+  .life-bento-copy{padding:clamp(1.2rem,2vw,1.7rem)}
+  .life-bento-habit h3{font-family:Georgia,'Times New Roman',serif;font-size:clamp(1.3rem,2vw,1.7rem);font-weight:400;margin:.15rem 0 .5rem}
+  .life-bento-habit h3::before{content:"";display:block;width:1.5rem;height:3px;margin-bottom:.7rem;background:var(--mint)}
+  .life-bento-habit p{margin:0;color:var(--ink-2);line-height:1.45}
+  .life-bento-habit:last-child{background:#e9d6ad}
+  @media(min-width:640px){.life-bento{grid-template-columns:repeat(2,minmax(0,1fr))}.life-bento-lead{grid-column:span 2}}
+  @media(min-width:900px){.life-bento{grid-template-columns:repeat(4,minmax(0,1fr))}.life-bento-lead img{aspect-ratio:2/1}.life-bento-activity{grid-column:span 3;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+  .campus{background:#e9dfce;padding-bottom:clamp(2rem,5vw,5rem)}
+  .campus-photo{width:100%;height:clamp(15rem,39vw,33rem);object-fit:cover;object-position:50% 44%;filter:saturate(.91)}
+  .campus-grid{display:grid;position:relative;gap:1rem;margin-top:-2rem}
+  .campus-card,.bus{background:#fffdf8;padding:clamp(1.25rem,3vw,2.25rem);border-radius:4px}
+  .campus-card h2{max-width:15ch}.campus-card p:last-child{margin-bottom:0}
+  .bus{background:#f4e8d1}.bus-photo{width:100%;aspect-ratio:16/7;object-fit:cover;display:block;margin-bottom:1rem;filter:saturate(.88)}
+  @media(min-width:900px){.campus-grid{grid-template-columns: minmax(0,1fr) minmax(0,1fr);margin-top:-5rem;align-items:stretch;gap:1.5rem}}
+  .faq-section{background:#fffdf8}
+  .faq-grid{display:grid;gap:1.2rem clamp(2rem,5vw,5rem)}
+  .faq-title h2{max-width:10ch;margin:0}
+  .faq-ask p{margin:0 0 .65rem;color:var(--ink-2)}
+  @media(min-width:900px){.faq-grid{grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);grid-template-rows:auto 1fr;align-items:start}.faq-title{grid-area:1/1}.faq-list{grid-area:1/2/3/3}.faq-ask{grid-area:2/1}}
+  .visit{background:#292452;color:#f7f1e5;--focus:var(--mint);padding-block:clamp(2.5rem,5vw,5rem)}
+  .visit .eyebrow{color:#f7c680}
+  .visit-grid{display:grid;gap:2rem clamp(2rem,5vw,5rem);align-items:center}
+  .visit h2{color:#fff;max-width:16ch}
+  .visit p{max-width:35rem}
+  .visit .btn-row{margin-block:1.3rem}
+  .btn--dark{--_bg:var(--vest);--_bd:var(--vest);--_fg:#fff}
+  .visit .btn--dark{--_bg:#f6b650;--_bd:#f6b650;--_fg:#292452}
+  .visit .btn--dark:hover{--_bg:#fac867;--_bd:#fac867}
+  .visit .link-arrow{color:#f7c680}
+  .visit .motto{font-weight:600;color:#f7c680;margin-bottom:0}
+  .visit-photo{margin:0}
+  .visit-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:3px 2rem 3px 2rem;filter:saturate(.88)}
+  @media(min-width:900px){.visit-grid{grid-template-columns:1fr 1fr}}
 </style>
