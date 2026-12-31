@@ -23,7 +23,7 @@ export interface InfrastructureItem {
 
 export const generalInformation: DisclosureRow[] = [
   { label: 'Name of the School', value: 'Maruthi Matriculation Higher Secondary School', status: 'VERIFIED' },
-  { label: 'Management / Trust', value: 'Maruthi Educational Trust (established 1996)', status: 'VERIFIED' },
+  { label: 'Management / Trust', value: 'Maruthi Educational Trust (founded 1995)', status: 'VERIFIED' },
   { label: 'Year of Establishment (School)', value: '2001 (as Maruthi Higher Secondary School; Matriculation since 2020)', status: 'VERIFIED' },
   { label: 'Complete Address', value: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
@@ -40,38 +40,38 @@ export const generalInformation: DisclosureRow[] = [
 export const statutoryDocuments: StatutoryDocument[] = [
   {
     title: 'Trust Deed / Registration Certificate',
-    authority: 'Maruthi Educational Trust (est. 1996)',
+    authority: 'Maruthi Educational Trust (founded 1995)',
     reference: 'Registration number and date awaiting office upload',
     status: 'PENDING',
-    availability: 'Available for inspection at the school / Trust office',
+    availability: 'To be confirmed by the Trust office',
   },
   {
     title: 'Matriculation Recognition & Renewal Certificate',
     authority: 'Directorate of Matriculation Schools, Tamil Nadu',
     reference: 'Certificate number & validity period awaiting office upload',
     status: 'PENDING',
-    availability: 'Available at the school office on request',
+    availability: 'To be confirmed by the school office',
   },
   {
     title: 'Building Safety & Structural Stability Certificate',
     authority: 'Competent Public Works / Chartered Engineer Authority',
     reference: 'Certificate number & renewal date awaiting office upload',
     status: 'PENDING',
-    availability: 'Available at the school office on request',
+    availability: 'To be confirmed by the school office',
   },
   {
     title: 'Fire & Rescue Services Safety NOC',
     authority: 'Tamil Nadu Fire & Rescue Services',
     reference: 'NOC number & validity period awaiting office upload',
     status: 'PENDING',
-    availability: 'Available at the school office on request',
+    availability: 'To be confirmed by the school office',
   },
   {
     title: 'Sanitary & Safe Drinking Water Certificate',
     authority: 'Competent Health / Municipal / Block Authority',
     reference: 'Certificate number & inspection date awaiting office upload',
     status: 'PENDING',
-    availability: 'Available at the school office on request',
+    availability: 'To be confirmed by the school office',
   },
   {
     title: 'Fee Structure (Class-wise)',
@@ -92,14 +92,14 @@ export const statutoryDocuments: StatutoryDocument[] = [
     authority: 'School Administration & Parent Representatives',
     reference: 'Committee roster & meeting records awaiting office upload',
     status: 'PENDING',
-    availability: 'Available at the school office on request',
+    availability: 'To be confirmed by the school office',
   },
 ];
 
 export const academicOverview: DisclosureRow[] = [
   {
     label: 'Curriculum & Syllabus',
-    value: 'Tamil Nadu Matriculation syllabus prescribed by the School Education Department, Government of Tamil Nadu, enriched by curriculum-integrated STEM and the KG–Class 12 i-Matriq academic programme.',
+    value: 'Tamil Nadu Matriculation curriculum prescribed by the School Education Department, Government of Tamil Nadu. Teaching is supported by i-Matriq (Discover Learning) resources and by Maruthi’s own STEM lab.',
     status: 'VERIFIED',
   },
   {
@@ -114,8 +114,8 @@ export const academicOverview: DisclosureRow[] = [
   },
   {
     label: 'Board Examination Results (Class 10 & Class 12)',
-    value: 'Class 10 (SSLC): 100% pass in 2024–25 and 2025–26. Class 12 results available at the school office on request.',
-    status: 'VERIFIED',
+    value: 'Class 10 (SSLC): the school reports a 100% pass in 2024–25 and in 2025–26. Students appearing and passing, and Class 12 (HSC) results: to be confirmed by the school office.',
+    status: 'PENDING',
   },
   {
     label: 'Teaching Staff & Qualification Summary',

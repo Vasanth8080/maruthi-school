@@ -52,7 +52,7 @@ const askUrl = whatsappUrl('Hello, I have a question about Maruthi School: ___',
 // Source: the school team's mock site (Dec 2026): 100% in the Class 10 public exam in 2024–25 and 2025–26.
 const facts = schoolStatusFacts.map((f) =>
   f.label === 'Education'
-    ? { label: 'Class 10 result', value: '100%, two years running' }
+    ? { label: 'Class 10 pass', value: '100% in 2024–25 and 2025–26' }
     : f.label === 'Classes'
       ? { label: 'Curriculum', value: 'Matriculation' }
       : f,
@@ -191,15 +191,15 @@ const habits = [
         <li><h3>Try it</h3><p>Children test it, measure what happens and think of a better way.</p></li>
         <li><h3>Explain it</h3><p>Saying the result in their own words joins understanding to confidence.</p></li>
       </ul>
-      <p><a class="link-arrow" href="/facilities/#stem-lab">See the STEM lab</a></p>
+      <p><a class="link-arrow" href="/facilities/#stem-lab">Learn how STEM is taught</a></p>
     </div>
   </section>
 
   <section class="section results" id="results" aria-labelledby="results-title">
     <div class="container">
       <div class="sec-head">
-        <h2 id="results-title">Every student passed the Class 10 exam, two years running</h2>
-        <p>Maruthi had a 100% result in the SSLC public exam in 2024–25 and 2025–26. These are the top scorers.</p>
+        <h2 id="results-title">A 100% Class 10 pass in 2024–25 and 2025–26</h2>
+        <p>The school reports a 100% pass in the SSLC public exam in both years. These are the top scorers.</p>
       </div>
       {classTenResults.map((y) => (
         <div class="result-year">
@@ -253,7 +253,7 @@ const habits = [
       <div class="bus">
         <img class="bus-photo" src={photos.buses.src} alt={photos.buses.alt} width="1200" height="545" loading="lazy" decoding="async" />
         <h3>School buses</h3>
-        <p>Maruthi buses bring children in from nearby towns and villages. Tell us your area, and the office will tell you if a bus passes near you.</p>
+        <p>Maruthi has 25 listed bus routes from nearby towns and villages. <a href="/transport/">Find your village or town</a>, or ask the office on WhatsApp.</p>
         <a class="btn btn--secondary" href={busUrl} target="_blank" rel="noopener"><WaIcon />Ask about a bus</a>
       </div>
     </div>
