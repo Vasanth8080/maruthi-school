@@ -51,7 +51,11 @@ const askUrl = whatsappUrl('Hello, I have a question about Maruthi School: ___',
 // "Education: Matriculation" says less to a parent than the public exams.
 // Source: the school team's mock site (Dec 2026): 100% in the Class 10 public exam in 2024–25 and 2025–26.
 const facts = schoolStatusFacts.map((f) =>
-  f.label === 'Education' ? { label: 'Class 10 result', value: '100%, two years running' } : f,
+  f.label === 'Education'
+    ? { label: 'Class 10 result', value: '100%, two years running' }
+    : f.label === 'Classes'
+      ? { label: 'Curriculum', value: 'Matriculation' }
+      : f,
 );
 
 interface StopPhoto {
@@ -103,8 +107,8 @@ const habits = [
     </figure>
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title">Your child, known by name, from Pre&#8209;KG to Class&nbsp;12</h1>
-        <p class="hero-lede">Maruthi Matriculation Higher Secondary School is on NH 79 near Attur. Your child can stay with us through every class, with a STEM lab that is part of regular lessons.</p>
+        <h1 id="hero-title"><span>Known by name.</span> <span>From Pre&#8209;KG to Class&nbsp;12.</span></h1>
+        <p class="hero-lede">Classes of about 30 children. A STEM lab built into regular lessons. That’s Maruthi Matriculation Higher Secondary School, near Attur.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
           <a class="btn btn--secondary" href="/admissions/#enquire">Admission Enquiry</a>
@@ -112,8 +116,8 @@ const habits = [
       </div>
       <a class="stop-sign" href="#stages">
         <span class="stop-sign-label"><span class="stop-dot stop-dot--inline" aria-hidden="true"></span>School route</span>
-        <strong>Pre&#8209;KG to Class 12</strong>
-        <span>One school, no change after Class 5, 8 or 10</span>
+        <strong>Explore the stages</strong>
+        <span>Four stages, one school</span>
       </a>
     </div>
     <div class="container">
@@ -363,6 +367,9 @@ const habits = [
     line-height: 1.02;
     letter-spacing: -0.025em;
   }
+  .hero h1 > span {
+    display: block;
+  }
   .hero-lede {
     max-width: 34rem;
     margin-bottom: 1.75rem;
@@ -403,7 +410,7 @@ const habits = [
   .stop-sign strong {
     font-size: var(--fs-xl);
     line-height: 1.1;
-    white-space: nowrap;
+    overflow-wrap: break-word;
   }
   .stop-sign > span:last-child {
     font-size: var(--fs-sm);
@@ -427,6 +434,49 @@ const habits = [
       padding-top: 2.5rem;
     }
   }
+  /* Keep the opening actionable on portrait tablets as well as phones. */
+  @media (min-width: 640px) and (max-width: 959px) {
+    .hero-photo img {
+      aspect-ratio: 16 / 9;
+      max-height: 25rem;
+    }
+    .hero-grid {
+      padding-top: 2rem;
+    }
+  }
+  /* On phones, leave room for the first two actions above the quick-action bar. */
+  @media (max-width: 639px) {
+    .hero-photo img {
+      aspect-ratio: 16 / 10;
+      object-position: 50% 42%;
+    }
+    .hero-grid {
+      padding-top: 1.5rem;
+    }
+    .hero h1 {
+      max-width: none;
+      margin-bottom: 0.85rem;
+      font-size: clamp(2.15rem, 10vw, 2.6rem);
+    }
+    .hero-lede {
+      margin-bottom: 1.1rem;
+      font-size: 1.1rem;
+      line-height: 1.45;
+    }
+    .stop-sign {
+      top: -2.6rem;
+      max-width: min(15rem, calc(100% - 2 * var(--gutter)));
+      padding: 0.5rem 0.85rem;
+      min-height: 44px;
+      align-content: center;
+    }
+    .stop-sign-label {
+      display: none;
+    }
+    .stop-sign strong {
+      font-size: 1rem;
+    }
+  }
   /* Wide screens: the photo fills the right half from the header down. */
   @media (min-width: 960px) {
     .hero {
@@ -447,16 +497,22 @@ const habits = [
       aspect-ratio: auto;
     }
     .hero-grid {
+      position: static;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: end;
       padding-block: clamp(1rem, 3vw, 3rem) 0;
     }
+    /* The smaller sign sits close to the photograph's route line, not faces. */
     .stop-sign {
-      grid-column: 2;
-      justify-self: start;
+      position: absolute;
+      left: calc(50% - 2.25rem);
+      bottom: 8rem;
       max-width: 21rem;
-      margin-left: -3rem;
-      margin-bottom: -0.25rem;
+      margin: 0;
+      padding: 0.85rem 1.1rem;
+    }
+    .stop-sign strong {
+      font-size: 1.5rem;
     }
   }
   .facts {
