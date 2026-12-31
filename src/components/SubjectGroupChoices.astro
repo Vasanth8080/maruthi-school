@@ -1,0 +1,21 @@
+---
+import { schoolSubjectGroups, schoolEnquiryHref } from '../data/schoolDecisions';
+---
+<div class="group-picker" aria-label="Enquire about a Class 11 subject group">
+  <p>Choose a group to ask about its subject combination and seats. You can edit the WhatsApp enquiry before sending.</p>
+  <ul>
+    {schoolSubjectGroups.map(group => <li><a href={schoolEnquiryHref('Class 11',group)}><strong>{group}</strong><span>Ask about this group</span></a></li>)}
+  </ul>
+</div>
+<style>
+  .group-picker{margin-top:1.5rem;max-width:58rem}
+  .group-picker>p{color:var(--ink-2);max-width:42rem}
+  ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.7rem;padding:0;margin:0}
+  li{min-width:0}
+  li a{height:100%;min-height:96px;display:flex;flex-direction:column;gap:.7rem;justify-content:space-between;border:1px solid var(--line);background:var(--paper-2);border-radius:var(--r);padding:1rem;text-decoration:none;color:var(--ink)}
+  li a strong{font-size:1.12rem;line-height:1.2}
+  li a span{font-size:.75rem;font-weight:700;color:var(--vest)}
+  li a:hover{text-decoration:underline}
+  @media(max-width:760px){ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}li a{padding:.85rem;min-height:86px}}
+</style>
+

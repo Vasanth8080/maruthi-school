@@ -12,6 +12,7 @@
   "dependencies": {
     "@astrojs/sitemap": "^3.7.4",
     "@fontsource/hind-madurai": "^6.0.0",
+    "@fontsource/manrope": "^6.0.0",
     "astro": "^7.3.4"
   },
   "devDependencies": {

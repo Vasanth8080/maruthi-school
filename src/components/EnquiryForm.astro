@@ -4,9 +4,10 @@
  */
 import { institutions } from '../data/institutions';
 import { admissionContact } from '../data/site';
+import { schoolClassChoices } from '../data/schoolDecisions';
 
 const phone = admissionContact('school');
-const classes = ['Pre-KG', 'LKG', 'UKG', 'Classes 1–5', 'Classes 6–10', 'Class 11'];
+const classes = schoolClassChoices;
 const schoolName = institutions[0].officialName;
 ---
 
@@ -22,7 +23,7 @@ const schoolName = institutions[0].officialName;
     <div class="field">
       <label for="enq-qual">Class <span class="opt">(optional)</span></label>
       <div class="quick" data-quick="school">
-        {classes.map((q) => <button type="button" class="chip" data-fill={q}>{q}</button>)}
+        {classes.map((q) => <button type="button" class="chip" data-fill={q} aria-pressed="false">{q}</button>)}
       </div>
       <input id="enq-qual" name="qualification" placeholder="e.g. LKG, Class 3" />
     </div>
@@ -115,9 +116,9 @@ const schoolName = institutions[0].officialName;
   }
   input:focus,
   textarea:focus {
-    outline: none;
-    border-color: var(--c-school);
-    box-shadow: 0 0 0 3px rgb(var(--frame-rgb) / 0.18);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
     background: var(--surface);
   }
   [aria-invalid='true'] {
@@ -188,12 +189,16 @@ const schoolName = institutions[0].officialName;
     cursor: pointer;
   }
   .chip:hover {
-    border-color: var(--c-school);
+    border-color: var(--focus);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .chip.is-on {
     background: var(--c-school);
     border-color: var(--c-school);
     color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .progress {
     display: flex;
@@ -231,6 +236,7 @@ const schoolName = institutions[0].officialName;
 </style>
 
 <script>
+  import { schoolDecisionStages, schoolSubjectGroups, schoolClassChoices } from '../data/schoolDecisions';
   const form = document.querySelector<HTMLFormElement>('[data-enquiry]');
   if (form) {
     const error = form.querySelector<HTMLElement>('#enq-error')!;
@@ -247,11 +253,9 @@ const schoolName = institutions[0].officialName;
     const nameInput = form.querySelector<HTMLInputElement>('#enq-name')!;
     const chips = [...form.querySelectorAll<HTMLButtonElement>('.chip')];
 
-    let step = 1;
     const total = 2;
 
     const showStep = (n: number, moveFocus = false) => {
-      step = n;
       progress.hidden = false;
       stepNow.textContent = String(n);
       stepBar.style.width = `${(n / total) * 100}%`;
@@ -267,17 +271,33 @@ const schoolName = institutions[0].officialName;
       }
     };
 
+    const syncChips = () => chips.forEach((c) => {
+      const selected = c.dataset.fill === qualInput.value.trim();
+      c.classList.toggle('is-on', selected);
+      c.setAttribute('aria-pressed', String(selected));
+    });
     chips.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const val = btn.dataset.fill ?? '';
-        qualInput.value = val;
-        chips.forEach((c) => c.classList.toggle('is-on', c === btn));
+        qualInput.value = btn.dataset.fill ?? '';
+        syncChips();
       });
     });
+    qualInput.addEventListener('input', syncChips);
 
-    qualInput.addEventListener('input', () => {
-      chips.forEach((c) => c.classList.toggle('is-on', c.dataset.fill === qualInput.value.trim()));
-    });
+    // Only accept known decision-stage values and known subject groups from
+    // the links on the school site. A draft is never sent automatically.
+    const params = new URLSearchParams(window.location.search);
+    const requestedClass = params.get('class');
+    const requestedGroup = params.get('group');
+    if (requestedClass && (schoolDecisionStages.some(s => s.enquiryClass === requestedClass) || schoolClassChoices.some(c => c === requestedClass))) {
+      qualInput.value = requestedClass;
+    }
+    if (requestedGroup && schoolSubjectGroups.some(g => g === requestedGroup)) {
+      qualInput.value = 'Class 11';
+      const question = form.querySelector<HTMLTextAreaElement>('#enq-msg');
+      if (question) question.value = 'Please confirm the current subject combination and seats for the ' + requestedGroup + ' group.';
+    }
+    syncChips();
 
     const syncSubmit = () => {
       submitBtn.disabled = !nameInput.value.trim();
@@ -334,3 +354,5 @@ const schoolName = institutions[0].officialName;
     syncSubmit();
   }
 </script>
+
+

@@ -5,7 +5,7 @@ interface Props {
 const { inverse = false } = Astro.props;
 ---
 
-<a href="/" class:list={['logo', { inverse }]} aria-label="Maruthi Matriculation Higher Secondary School, home">
+<a href="/" class:list={['logo', { inverse }]}>
   <img src="/images/logos/school-200.webp" alt="" width="44" height="44" />
   <span class="logo-text">
     <span class="logo-name">Maruthi</span>
@@ -49,3 +49,4 @@ const { inverse = false } = Astro.props;
     color: var(--lc-muted);
   }
 </style>
+
