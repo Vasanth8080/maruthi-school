@@ -1,0 +1,30 @@
+---
+import { schoolDecisionStages, schoolEnquiryHref } from '../data/schoolDecisions';
+interface Props { current: string }
+const { current } = Astro.props;
+const currentStage = schoolDecisionStages.find(s => s.path === current);
+---
+<nav class="stage-nav" aria-label="Learning stages">
+  <div class="container stage-nav-inner">
+    <div><h2>Find your child’s stage</h2></div>
+    <ul>
+      {schoolDecisionStages.map(s => <li><a href={s.path} aria-current={current === s.path ? 'page' : undefined}><span>{s.range}</span><strong>{s.name}</strong></a></li>)}
+    </ul>
+    {currentStage && <a class="stage-enquiry" href={schoolEnquiryHref(currentStage.enquiryClass)}>Ask about a seat in this stage</a>}
+  </div>
+</nav>
+<style>
+  .stage-nav{padding:.75rem 0 2rem;background:var(--paper)}
+  .stage-nav-inner{display:grid;gap:1rem}
+  h2{font-size:1.45rem;margin:0;letter-spacing:-.035em;line-height:1.22}
+  ul{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem;margin:0;padding:0}
+  li{min-width:0}
+  li a{display:grid;gap:.25rem;height:100%;padding:.9rem 1rem;border-radius:0;border-top:3px solid var(--mint);border-bottom:1px solid var(--line);background:var(--paper-2);color:var(--ink);text-decoration:none;min-height:76px;align-content:center}
+  li a span{font-size:.875rem;font-weight:700;color:var(--ink-3)}
+  li a strong{font-size:1rem;line-height:1.25;letter-spacing:-.02em}
+  li a[aria-current="page"]{background:var(--vest);color:#fff;border-color:var(--vest)}
+  li a[aria-current="page"] span{color:var(--lc-text)}
+  li a:hover{text-decoration:underline}
+  .stage-enquiry{justify-self:start;min-height:44px;display:inline-flex;gap:.5rem;align-items:center;color:var(--vest);font-weight:700;font-size:.86rem}
+  @media(max-width:760px){.stage-nav{padding:.75rem 0 1.2rem}ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}li a{padding:.7rem .85rem;min-height:66px}li a strong{font-size:1rem}li a span{font-size:.875rem}}
+</style>

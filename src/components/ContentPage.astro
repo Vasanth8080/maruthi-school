@@ -12,6 +12,9 @@ import NeedNotes from './NeedNotes.astro';
 import PeopleBlock from './PeopleBlock.astro';
 import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
+import LearningStages from './LearningStages.astro';
+import SubjectGroupChoices from './SubjectGroupChoices.astro';
+import { schoolDecisionStages, schoolEnquiryHref } from '../data/schoolDecisions';
 import { institutionById } from '../data/institutions';
 import { downloads } from '../data/records';
 import BusRoutes from './BusRoutes.astro';
@@ -28,6 +31,8 @@ const inst = institutionById(page.institution ?? 'school');
 const phone = contextualContact(page.path);
 const contactInstitution = enquiryInstitution(page.path);
 const title = page.title ?? page.heading;
+const currentStage = schoolDecisionStages.find(s => s.path === page.path);
+const contextualLink = (link?: { label: string; href: string }) => link && currentStage && link.href === '/admissions/#enquire' ? { ...link, href: schoolEnquiryHref(currentStage.enquiryClass) } : link;
 const crumbs = [{ label: title }];
 const cta = page.cta ?? {
   headline: 'Have a question?',
@@ -53,9 +58,10 @@ const cta = page.cta ?? {
     imagePos={page.photoPos}
     imageFrame={page.photoFrame}
     imageCaption={page.photoCaption}
-    primary={page.primary}
-    secondary={page.secondary}
+    primary={contextualLink(page.primary)}
+    secondary={contextualLink(page.secondary)}
   />
+  {(page.path === '/academics/' || currentStage) && <LearningStages current={page.path} />}
 
   {
     page.blocks.map((b, i) => {
@@ -73,6 +79,7 @@ const cta = page.cta ?? {
           return (
             <Section {...head}>
               <div class="prose">{b.paras.map((p) => <p set:html={p} />)}</div>
+              {page.path === '/higher-secondary/' && b.id === 'subject-groups' && <SubjectGroupChoices />}
               <NeedNotes ids={b.needs} />
             </Section>
           );
@@ -343,7 +350,7 @@ const cta = page.cta ?? {
     })
   }
 
-  {cta && <CtaBand headline={cta.headline} text={cta.text} primary={cta.primary} secondary={cta.secondary} />}
+  {cta && <CtaBand headline={cta.headline} text={cta.text} primary={contextualLink(cta.primary) ?? cta.primary} secondary={contextualLink(cta.secondary)} />}
 </BaseLayout>
 
 <style>
