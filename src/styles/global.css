@@ -16,11 +16,11 @@
   --ink: #1a1838;
   --ink-2: #3d3b5c;
   --ink-3: #4f4d6c; /* 7.9:1 on white */
-  --paper: #ffffff;
-  --paper-2: #eef3f8; /* sky */
+  --paper: #fffdf8;
+  --paper-2: #f1e9da; /* warm paper */
   --surface: #ffffff;
-  --line: #dfe3ec;
-  --line-2: #c4c9d8;
+  --line: #e1d4bc;
+  --line-2: #cdbb9d;
   --line-input: #6c6a8c;
   --focus: var(--vest);
 
@@ -32,7 +32,7 @@
   --mint: #f6a623; /* crest marigold, bus yellow */
   --mint-2: #fac867;
   --mint-ink: #8a4a00; /* marigold for text on white */
-  --mint-tint: #eef3f8;
+  --mint-tint: #f4e8d1;
 
   /* Older names that the components use, mapped onto the uniform. */
   --crest: var(--vest);
@@ -728,3 +728,8 @@ em.acc {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* School art-direction study: books and warm paper, with the crest indigo as
+   the visual anchor. The existing Hind Madurai remains the readable body/UI
+   face; a local system serif is reserved for editorial page titles. */
+main h1,main h2 { font-family: Georgia, 'Times New Roman', serif; font-weight:400; letter-spacing:-.032em; line-height:1.11; }
