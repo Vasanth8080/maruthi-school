@@ -68,16 +68,24 @@ const message = institution ? 'Hello, I would like to enquire about admissions a
     width: 22px;
     height: 22px;
   }
-  .bottom-bar a:active {
-    background: var(--paper);
+  .bottom-bar a:is(:hover, :active) {
+    background: var(--aqua-wash);
+    color: var(--vest-deep);
   }
   .bottom-bar .primary {
     background: var(--vest);
     color: #fff;
   }
+  .bottom-bar .primary:is(:hover, :active) {
+    background: var(--vest-deep);
+    color: #fff;
+  }
+  .bottom-bar a:focus-visible { outline-offset: -3px; }
+  .bottom-bar .primary:focus-visible { outline-color: var(--mint); }
   @media (min-width: 900px) {
     .bottom-bar {
       display: none;
     }
   }
 </style>
+

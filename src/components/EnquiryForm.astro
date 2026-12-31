@@ -116,9 +116,9 @@ const schoolName = institutions[0].officialName;
   }
   input:focus,
   textarea:focus {
-    outline: none;
-    border-color: var(--c-school);
-    box-shadow: 0 0 0 3px rgb(var(--frame-rgb) / 0.18);
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-color: var(--focus);
     background: var(--surface);
   }
   [aria-invalid='true'] {
@@ -189,12 +189,16 @@ const schoolName = institutions[0].officialName;
     cursor: pointer;
   }
   .chip:hover {
-    border-color: var(--c-school);
+    border-color: var(--focus);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .chip.is-on {
     background: var(--c-school);
     border-color: var(--c-school);
     color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .progress {
     display: flex;
@@ -350,4 +354,5 @@ const schoolName = institutions[0].officialName;
     syncSubmit();
   }
 </script>
+
 

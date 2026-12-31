@@ -247,18 +247,18 @@ const habits = [
   .home-frame{padding-top:.5rem}
   .school-hero{min-height:590px;display:grid;grid-template-columns: minmax(0,.88fr) minmax(0,1.12fr);border-radius:25px;overflow:hidden;background:linear-gradient(135deg,#edf5eb 0%,#deede1 63%,#c7dfd4 100%);isolation:isolate}
   .hero-message{position:relative;z-index:2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:3.5rem 0 3rem 3.35rem}
-  .location{font-size:.76rem;text-transform:uppercase;letter-spacing:.085em;font-weight:700;color:#40675b;display:flex;align-items:center;gap:.55rem;margin:0 0 1.3rem}
-  .location::before{content:'';width:7px;height:7px;border-radius:50%;background:#3f8068;flex:none}
+  .location{font-size:.76rem;text-transform:uppercase;letter-spacing:.085em;font-weight:700;color:#365e52;display:flex;align-items:center;gap:.55rem;margin:0 0 1.3rem}
+  .location::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--aqua-ink);flex:none}
   .school-hero h1{font-size:clamp(2.8rem,4.7vw,4.3rem);font-weight:700;letter-spacing:-.065em;line-height:1.08;text-wrap:balance;margin:0 0 1.25rem;color:#183b36}
-  .school-hero h1 span{display:block;font-size:.65em;line-height:1.22;letter-spacing:-.045em;color:#436d5e;margin-top:.3rem}
+  .school-hero h1 span{display:block;font-size:.65em;line-height:1.22;letter-spacing:-.045em;color:#365e52;margin-top:.3rem}
   .hero-lede{font-size:1.1rem;line-height:1.66;color:#405d54;max-width:24rem;margin:0 0 1.55rem}
   .school-hero .btn-row{gap:.6rem 1.15rem}
-  .arr{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.05rem;line-height:1;background:#d5e9c5;color:#183f36;flex:none}
+  .arr{width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:1.05rem;line-height:1;background:var(--aqua-tint);color:var(--vest-deep);flex:none}
   .hero-secondary{color:#234d40;font-weight:700;font-size:.88rem;text-underline-offset:.3em;min-height:44px;display:inline-flex;gap:.3rem;align-items:center}
-  .hero-meta{margin:2.2rem 0 0;font-size:.8rem;color:#456960;display:flex;gap:.5rem;flex-wrap:wrap;font-weight:600}
+  .hero-meta{margin:2.2rem 0 0;font-size:.8rem;color:#365e52;display:flex;gap:.5rem;flex-wrap:wrap;font-weight:600}
   .hero-visual{position:relative;min-height:100%;padding:15px}
   .hero-main{display:block;position:absolute;top:15px;right:15px;bottom:15px;width:calc(100% - 30px);height:calc(100% - 30px);border-radius:20px;object-fit:cover;object-position:49% 44%}
-  .hero-caption{position:absolute;top:30px;right:30px;z-index:1;padding:12px 16px;border-radius:13px;background:#fffef2e9;color:#25483e;display:grid;gap:.2rem;font-size:.75rem}
+  .hero-caption{position:absolute;top:30px;right:30px;z-index:1;padding:12px 16px;border-radius:13px;background:var(--photo-caption-bg);color:var(--photo-caption-ink);display:grid;gap:.2rem;font-size:.75rem}
   .hero-caption strong{font-size:.9rem}.hero-caption span{font-size:.73rem}
   .hero-small{position:absolute;bottom:31px;left:-24px;z-index:2;background:#fff;display:flex;align-items:center;gap:.8rem;max-width:305px;padding:9px;border-radius:15px;text-decoration:none;color:#21483d;box-shadow:0 12px 32px #193b2e25}
   .hero-small img{width:91px;height:66px;object-fit:cover;border-radius:9px;flex:none}
@@ -274,7 +274,7 @@ const habits = [
   .experience-grid>*{min-width:0;overflow:hidden;border-radius:20px;margin:0}
   .experience-photo{position:relative;min-height:350px;background:#1e4842;color:#fff}
   .experience-photo img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-  .experience-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#132f29e8,transparent 67%);pointer-events:none}
+  .experience-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,var(--photo-scrim-strong) 0%,var(--photo-scrim-mid) 28%,#132f2966 58%,transparent 78%);pointer-events:none}
   .experience-photo figcaption{position:absolute;z-index:1;bottom:18px;left:20px;right:18px}
   .experience-photo h3{font-size:1.54rem;color:#fff;letter-spacing:-.04em;margin:0 0 .35rem}
   .experience-photo figcaption p{font-size:.84rem;margin:0;color:#f4faf6}
@@ -286,11 +286,11 @@ const habits = [
   .tile-link{font-size:.85rem;font-weight:700;display:inline-flex;gap:.5rem;align-items:center;min-height:38px;color:#225b48;text-decoration:none}
   .tile-link:hover{text-decoration:underline}
   .attention-tile .tile-link,.stem-tile .tile-link{margin-top:auto}
-  .stem-tile{background:#edf1ef}
+  .stem-tile{background:var(--aqua-wash)}
   .stem-tile h3{font-size:1.35rem;line-height:1.26;letter-spacing:-.035em;margin:0 0 .1rem;color:#23483e}
   .stem-steps{list-style:none;margin:.15rem 0 .45rem;padding:0;display:grid;gap:.55rem;width:100%}
   .stem-steps li{font-size:.86rem;color:#254d40;display:flex;gap:.65rem;align-items:center;font-weight:700}
-  .stem-steps li span{background:#d2e5d7;display:grid;place-items:center;border-radius:50%;width:26px;height:26px;font-size:.72rem;color:#2d5c4d;flex:none}
+  .stem-steps li span{background:var(--aqua-tint);display:grid;place-items:center;border-radius:50%;width:26px;height:26px;font-size:.72rem;color:#2d5c4d;flex:none}
   .stages{padding-top:0}
   .stages .container{border-top:1px solid var(--line);padding-top:clamp(2rem,4vw,3.3rem)}
   .stage-grid{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;padding:0;margin:0}
@@ -304,7 +304,8 @@ const habits = [
   .stage-description,.stage-next{font-size:.84rem;color:#4d655d;line-height:1.48}
   .stage-next{font-size:.76rem;font-weight:700}
   .stage-link{display:flex;justify-content:space-between;align-items:center;gap:.35rem;font-size:.82rem;font-weight:700;margin-top:auto;padding-top:.6rem;color:#245946}
-  .stage-card:hover .stage-name{text-decoration:underline;text-underline-offset:.15em}
+  .stage-card:hover,.stage-card:focus-visible{background:var(--aqua-wash)}
+  .stage-card:hover .stage-name,.stage-card:focus-visible .stage-name{text-decoration:underline;text-underline-offset:.15em}
   .kg-note{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1rem 2rem;align-items:center;background:#e9f2e6;border-radius:19px;padding:1.2rem 1.45rem;margin-top:1rem}
   .kg-note h3{font-size:1.2rem;letter-spacing:-.02em;margin:0 0 .35rem}.kg-note p{font-size:.9rem;line-height:1.55;margin:0;max-width:45rem;color:#4a665a}
   .leadership{background:#f5f8f4}
@@ -335,7 +336,7 @@ const habits = [
   .life-bento>*{margin:0;min-width:0;border-radius:20px;overflow:hidden}
   .life-lead{grid-column:span 2;position:relative;min-height:270px;background:#dce8e0}
   .life-lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .life-lead figcaption,.life-detail figcaption{position:absolute;bottom:12px;left:12px;padding:7px 11px;background:#fffffff2;border-radius:8px;color:#21473d;font-size:.75rem;font-weight:700}
+  .life-lead figcaption,.life-detail figcaption{position:absolute;bottom:12px;left:12px;padding:7px 11px;background:var(--photo-caption-bg);border-radius:8px;color:var(--photo-caption-ink);font-size:.75rem;font-weight:700}
   .life-habit{display:grid;align-items:center;background:#edf4ef}
   .life-habit>div{padding:1.5rem}
   .life-habit h3{line-height:1.25;font-size:1.32rem;letter-spacing:-.035em;color:#23483d;margin:0 0 .6rem}
@@ -347,7 +348,7 @@ const habits = [
   .campus{background:#f4f8f4}
   .campus-hero{position:relative;overflow:hidden;border-radius:22px;min-height:420px;display:flex;align-items:flex-end;background:#325c4d}
   .campus-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
-  .campus-title{position:relative;z-index:1;margin:20px;background:#f8fcf7f2;max-width:32rem;padding:1.55rem;border-radius:18px}
+  .campus-title{position:relative;z-index:1;margin:20px;background:var(--photo-caption-bg);max-width:32rem;padding:1.55rem;border-radius:18px}
   .campus-title h2{font-size:clamp(1.9rem,3vw,2.65rem);letter-spacing:-.05em;margin:0 0 .8rem;color:#22463d}
   .campus-title p:not(.small){color:#4a665b;font-size:.91rem;line-height:1.6}
   .campus-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:14px;margin-top:14px}
@@ -405,4 +406,5 @@ const habits = [
   }
   @media(max-width:359px){.hero-message{padding:1.3rem 1rem 1rem}.school-hero h1{font-size:2.3rem}.hero-meta{font-size:.68rem}.hero-visual{height:235px}.experience-grid,.stage-grid{grid-template-columns:1fr}.experience-photo{grid-column:auto}.stage-card{flex-direction:row}.stage-image{width:40%;flex:none}.stage-image img{aspect-ratio:auto;height:100%}.life-activity{grid-template-columns:1fr}.life-detail{min-height:185px}.toppers{grid-template-columns:1fr}}
 </style>
+
 

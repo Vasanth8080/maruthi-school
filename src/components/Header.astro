@@ -210,7 +210,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   .nav-link:hover,
   .nav-link:focus-visible,
   .nav-item.open .nav-link {
-    background: var(--paper-2);
+    background: var(--aqua-wash);
     color: var(--navy-ink);
   }
   .nav-link.active {
@@ -281,9 +281,11 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     font-size: 0.925rem;
     font-weight: 500;
   }
-  .mega a:not(.mega-overview):hover {
-    background: var(--paper);
-    color: var(--c-school);
+  .mega a:not(.mega-overview):is(:hover, :focus-visible) {
+    background: var(--aqua-wash);
+    color: var(--vest-deep);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
   .mega-overview {
     grid-column: 1 / -1;
@@ -312,6 +314,10 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     display: grid;
     place-items: center;
     cursor: pointer;
+  }
+  .menu-btn:is(:hover, :focus-visible) {
+    background: var(--aqua-wash);
+    border-color: var(--line-input);
   }
   .burger {
     width: 18px;
@@ -523,3 +529,4 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   window.matchMedia('(min-width: 1200px)').addEventListener('change', (e) => e.matches && setDrawer(false));
   drawerBtn.addEventListener('click', () => setDrawer(drawer.hasAttribute('hidden')));
 </script>
+

@@ -6,26 +6,26 @@
 @import '@fontsource/hind-madurai/600.css';
 @import '@fontsource/hind-madurai/700.css';
 
-/*
- * Maruthi School design system, in daylight. The two colours come from the
- * school crest: its indigo for text and buttons, its marigold (the colour
- * of the school buses too) for the route that runs from Pre-KG to Class 12.
- * A pale sky tint sets off alternate sections. Everything else is white.
- * Type: Hind Madurai (Indian Type Foundry), drawn for Tamil and Latin
- * together, so Tamil text added later sits in the same family.
- */
+/* Maruthi School color roles: uniform green for identity and actions, calm sage surfaces, leaf mint highlights, and controlled aqua for learning and interaction states. */
 :root {
   /* Photo-derived School palette: soft sage, uniform mint, deep green. */
   --ink: #183b36;
   --ink-2: #3e5b52;
-  --ink-3: #496a5e; /* 7.9:1 on white */
+  --ink-3: #3f6357; /* high-contrast supporting text */
   --paper: #ffffff;
-  --paper-2: #eef4ee; /* sky */
+  --paper-2: #eef4ee; /* calm sage */
   --surface: #ffffff;
   --line: #dce8df;
   --line-2: #b9cfc2;
-  --line-input: #668576;
-  --focus: var(--vest);
+  --line-input: #59796d; /* meaningful control boundaries */
+  --aqua-tint: #d9eee7; /* restrained accent container */
+  --aqua-wash: #e8f5f0; /* interactive/learning surface */
+  --aqua-ink: #176b63; /* accessible focus */
+  --focus: var(--aqua-ink);
+  --photo-caption-bg: #fffffff2;
+  --photo-caption-ink: #21473d;
+  --photo-scrim-strong: #132f29f2;
+  --photo-scrim-mid: #132f29d9;
 
   /* Uniform colours */
   --vest: #245548; /* uniform deep green */
@@ -34,7 +34,7 @@
   --thread: #477b68;
   --mint: #d6e9c3; /* soft foliage accent */
   --mint-2: #e4f1d5;
-  --mint-ink: #365f48; /* marigold for text on white */
+  --mint-ink: #365f48; /* text on leaf mint */
   --mint-tint: #eaf2e7;
 
   /* Older names that the components use, mapped onto the uniform. */
@@ -133,7 +133,7 @@ html:has(.inst-nav) {
 html {
   accent-color: var(--vest);
   caret-color: var(--vest);
-  -webkit-tap-highlight-color: rgb(246 166 35 / 30%);
+  -webkit-tap-highlight-color: rgb(var(--frame-rgb) / 20%);
 }
 a,
 button,
@@ -387,7 +387,7 @@ p {
 .on-dark .btn--secondary {
   --_bg: transparent;
   --_fg: #fff;
-  --_bd: rgba(255, 255, 255, 0.45);
+  --_bd: var(--lc-muted);
 }
 .section--navy .btn--secondary:hover,
 .on-dark .btn--secondary:hover {
@@ -484,7 +484,7 @@ p {
   border-radius: 4px;
   background: var(--pending-bg);
   color: var(--pending-ink);
-  border: 1px dashed #d9a93c;
+  border: 1px dashed #8a6420;
   vertical-align: middle;
 }
 .notice {
@@ -610,6 +610,9 @@ em.acc {
 
 /* Space for the mobile bottom action bar */
 @media (max-width: 899px) {
+  html {
+    scroll-padding-bottom: calc(64px + env(safe-area-inset-bottom) + 1rem);
+  }
   body {
     padding-bottom: calc(64px + env(safe-area-inset-bottom));
   }
@@ -738,4 +741,5 @@ h1,h2 {font-weight:700;letter-spacing:-.045em;line-height:1.13;}
 h3,h4 {font-weight:700;letter-spacing:-.025em;}
 .btn {font-weight:700; font-size:.88rem; min-height:48px; padding:.7rem 1.15rem;}
 :focus-visible {outline-offset:3px;}
+
 
