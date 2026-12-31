@@ -5,6 +5,7 @@ import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
 import { photos } from '../media';
 import { schoolHistory } from '../schoolStatus';
+import { site } from '../site';
 
 const inst = 'school' as const;
 const enquiry = { label: 'Admission Enquiry', href: '/admissions/#enquire' };
@@ -235,6 +236,8 @@ export const schoolPages: Record<string, PageContent> = {
         items: [
           { label: 'Higher Secondary at Maruthi', href: '/higher-secondary/', text: 'Continue to Classes 11–12 in the same school.' },
           { label: 'Diploma after Class 10', href: 'https://maruthiinstitutions.org/polytechnic/after-10th/', text: 'A three-year engineering diploma at Maruthi Polytechnic College.' },
+          { label: 'Diploma or Class 11?', href: 'https://maruthiinstitutions.org/polytechnic/why-diploma/', text: 'Compare the routes after Class 10 before choosing.' },
+          { label: 'Class 10 results', href: '/#results', text: 'See the school’s reported SSLC results and dated top scorers.' },
           { label: 'All pathways at Maruthi Group', href: 'https://maruthiinstitutions.org/pathways/' },
         ],
       },
@@ -265,8 +268,9 @@ export const schoolPages: Record<string, PageContent> = {
       {
         kind: 'prose',
         title: 'Choosing a group',
+        id: 'subject-groups',
         paras: [
-          'Maruthi offers four groups in Classes 11 and 12: Biology, Computer Science, Science and Arts. The office gives you the subjects in each group and the seats for this year.',
+          'Maruthi offers four groups in Classes 11 and 12.',
           'Tell us what your child enjoys, what they are good at and what they hope to study next. We will explain which groups fit.',
         ],
         needs: ['school-hsc-groups'],
@@ -297,7 +301,6 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'Routes after Class 12 at Maruthi Group',
         items: [
           { label: 'Direct second-year diploma', href: 'https://maruthiinstitutions.org/polytechnic/after-12th/', text: 'Some Class 12 students can join the second year of a diploma, depending on the subjects they studied and DoTE rules. The Polytechnic office will check.' },
-          { label: 'Diploma or Class 11?', href: 'https://maruthiinstitutions.org/polytechnic/why-diploma/', text: 'Compare the two routes if your child is interested in engineering.' },
           { label: 'All pathways', href: 'https://maruthiinstitutions.org/pathways/', text: 'See every route across the Maruthi Group.' },
         ],
         variant: 'alt',
@@ -354,17 +357,6 @@ export const schoolPages: Record<string, PageContent> = {
           { title: 'Social studies', text: 'Linked to India’s heritage, culture and the communities children know.' },
           { title: 'Technology', text: 'Using computers well, thinking step by step and staying safe online.' },
           { title: 'Life skills and exam preparation', text: 'Working together and making decisions in Classes 6–8, then regular revision and exam practice in Classes 9–12.' },
-        ],
-      },
-      {
-        kind: 'cards',
-        title: 'Four stages',
-        cols: 4,
-        items: [
-          { title: 'Kindergarten', text: 'Language, numbers, early handwriting and good habits, learnt through activities.', href: '/kindergarten/' },
-          { title: 'Primary (1–5)', text: 'Fluent reading, neat writing, arithmetic and study habits.', href: '/primary/' },
-          { title: 'Middle & Secondary (6–10)', text: 'Subject depth and steady preparation for the SSLC public exam.', href: '/middle-secondary/' },
-          { title: 'Higher Secondary (11–12)', text: 'Subject groups and the HSC public exam.', href: '/higher-secondary/' },
         ],
       },
       {
@@ -443,7 +435,10 @@ export const schoolPages: Record<string, PageContent> = {
     description: 'Celebrations, sports and activities at Maruthi Matriculation Higher Secondary School.',
     heading: 'Room to play, perform and take part',
     lede: 'Festivals, sports and school programmes give children the chance to try new things, work as a team and discover what they are good at.',
-    photo: photos.lifePongal,
+    photo: photos.yogaDay,
+    photoFrame: 'wide',
+    photoPos: '50% 50%',
+    photoCaption: 'Yoga Day under the open shed',
     institution: inst,
     primary: visit,
     secondary: enquiry,
@@ -460,7 +455,6 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'photos',
         title: 'Campus moments',
         photos: [
-          { photo: photos.yogaDay, caption: 'Yoga Day under the open shed' },
           { photo: photos.fancyDressDoctors, caption: 'Fancy dress: doctors and scientists' },
           { photo: photos.fancyDressLeaders, caption: 'Fancy dress: freedom fighters and leaders' },
           { photo: photos.fancyDressUniforms, caption: 'Fancy dress: soldiers and police' },
@@ -529,6 +523,15 @@ export const schoolPages: Record<string, PageContent> = {
         needs: ['school-facilities'],
       },
       hostelFacilityBlock('school'),
+      {
+        kind: 'links',
+        title: 'Planning the school day',
+        items: [
+          { label: 'Find your village or town', href: '/transport/#routes', text: 'Search the 25 listed Maruthi bus routes and confirm your stop with the transport desk.' },
+          { label: 'Mandatory disclosures', href: '/mandatory-disclosure/', text: 'School information and statutory documents.' },
+          { label: 'Admissions', href: '/admissions/', text: 'Ask about class availability, fees and the papers needed before joining.' },
+        ],
+      },
     ],
     cta: { headline: 'Plan a visit', primary: visit, secondary: enquiry },
   },
@@ -589,7 +592,7 @@ export const schoolPages: Record<string, PageContent> = {
       {
         kind: 'contact',
         title: 'Questions?',
-        text: 'Call or WhatsApp the school office. We are glad to help.',
+        text: 'For questions about a current pupil, <a href="/contact/">contact the school office</a>. The call and WhatsApp buttons below are for admission enquiries.',
         whatsappText: 'Hello, I am a parent and have a question for Maruthi School.',
       },
     ],
@@ -633,11 +636,13 @@ export const schoolPages: Record<string, PageContent> = {
     blocks: [
       { kind: 'transport', id: 'routes', title: 'Bus routes', needs: ['transport-times', 'transport-fees'] },
       {
-        kind: 'contact',
+        kind: 'prose',
         id: 'route-enquiry',
-        title: 'Route enquiry',
-        text: 'Tell us your area and your child’s class to confirm the stop and the pickup time. No name or full address is needed.',
-        whatsappText: 'Hello, is there a Maruthi school bus near ___ (area)? My child will be in class ___.',
+        title: 'Confirm your pickup stop',
+        paras: [
+          'Call the transport desk on <a href="tel:' + site.transportDesk.tel + '">' + site.transportDesk.display + '</a> with your area and the class your child is joining. Ask about the pickup time and current transport fee. No name or full address is needed.',
+          'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a> and include the area you need a bus from.',
+        ],
         variant: 'alt',
       },
     ],

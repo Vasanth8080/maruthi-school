@@ -107,7 +107,7 @@ const habits = [
     </figure>
     <div class="container hero-grid">
       <div class="hero-text">
-        <h1 id="hero-title"><span>Known by name.</span> <span>From Pre&#8209;KG to Class&nbsp;12.</span></h1>
+        <h1 id="hero-title"><span class="hero-hook">Known by name.</span> <span class="hero-range">From Pre&#8209;KG to Class&nbsp;12.</span></h1>
         <p class="hero-lede">Classes of about 30 children. A STEM lab built into regular lessons. That’s Maruthi Matriculation Higher Secondary School, near Attur.</p>
         <div class="btn-row">
           <a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener"><WaIcon />Plan a visit on WhatsApp</a>
@@ -133,12 +133,12 @@ const habits = [
     <div class="container">
       <div class="sec-head">
         <h2 id="route-title">One school, all the way to Class 12</h2>
-        <p>There is no new school to find after Class 5, 8 or 10. Choose your child’s stop to see what they learn there.</p>
+        <p>Choose your child’s stop to see what they learn at each stage, from kindergarten to higher secondary.</p>
       </div>
       <ol class="route" data-reveal>
         {stops.map((s) => (
           <li class="stop">
-            <span class="stop-dot" aria-hidden="true"></span>
+            <span class="stop-dot" aria-hidden="true">{stops.indexOf(s) + 1}</span>
             <a class="stop-card" href={s.url}>
               <span class="stop-photo">
                 <img src={s.photo.src} srcset={s.photo.srcset} sizes="(min-width: 960px) 22vw, 80vw" alt="" width="800" height="560" loading="lazy" decoding="async" style={`object-position:${s.pos}`} />
@@ -167,11 +167,12 @@ const habits = [
   <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
 
   <section class="section" id="why" aria-labelledby="known-title">
-    <div class="container split">
+    <div class="container split care-grid">
       <figure class="photo">
         <img src={photos.blueDay2.src} alt={photos.blueDay2.alt} width="747" height="560" loading="lazy" decoding="async" />
       </figure>
       <div class="split-text">
+        <div class="care-mark" aria-hidden="true">≈30<span>children in a class</span></div>
         <h2 id="known-title">Small classes, so the teacher notices</h2>
         <p class="lede">With about 30 children in a class, the teacher checks each child’s notebook, hears each child read and notices when an idea is unclear.</p>
         <p>You are part of it too. Ask your child to explain a new idea or show you work they are proud of. Regular tests and talks with the class teacher show you what is understood and what needs more practice.</p>
@@ -197,8 +198,8 @@ const habits = [
 
   <section class="section results" id="results" aria-labelledby="results-title">
     <div class="container">
-      <div class="sec-head">
-        <h2 id="results-title">A 100% Class 10 pass in 2024–25 and 2025–26</h2>
+      <div class="sec-head result-head">
+        <h2 id="results-title"><span class="result-mark">100%</span> <span>Class 10 pass in 2024–25 and 2025–26</span></h2>
         <p>The school reports a 100% pass in the SSLC public exam in both years. These are the top scorers.</p>
       </div>
       {classTenResults.map((y) => (
@@ -233,9 +234,20 @@ const habits = [
         <h2 id="life-title">Habits that last longer than marks</h2>
         <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
-      <figure class="photo photo--wide">
-        <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
-      </figure>
+      <div class="life-album">
+        <figure class="photo photo--wide">
+          <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
+          <figcaption>Yoga Day</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src={photos.traditionalBoys.src} alt={photos.traditionalBoys.alt} width="747" height="560" loading="lazy" decoding="async" />
+          <figcaption>Traditional Day</figcaption>
+        </figure>
+        <figure class="photo">
+          <img src={photos.fancyDressLeaders.src} alt={photos.fancyDressLeaders.alt} width="747" height="560" loading="lazy" decoding="async" />
+          <figcaption>Fancy dress day</figcaption>
+        </figure>
+      </div>
       <ul class="habits">
         {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
       </ul>
@@ -321,6 +333,7 @@ const habits = [
 </script>
 
 <style>
+  /* Hallmark · macrostructure: school journey and editorial album · tone: familiar, assured · anchor hue: crest indigo and bus marigold */
   /* Hero: a real photo of Maruthi students bleeds off the right edge of
      the screen, its lower left corner rounded like a bend in the road.
      The marigold road runs along its foot, and a bus-stop sign stands on it
@@ -1100,4 +1113,114 @@ const habits = [
   }
   .totals dt { font-size: var(--fs-sm); color: var(--ink-3); }
   .totals dd { margin: 0; font-weight: 700; color: var(--vest); font-size: 1.15rem; }
+
+  /* Live identity, not a new theme: one continuous journey, with purposeful
+     breaks in scale. Indigo is the reading colour; marigold marks the route. */
+  .hero h1 { max-width:none; text-wrap:initial; }
+  .hero-hook {
+    font-size:clamp(3.2rem,5.2vw,5.8rem);
+    line-height:.97;
+    letter-spacing:-.038em;
+  }
+  .hero-range {
+    margin-top:.55em;
+    font-size:clamp(1.75rem,2.9vw,3rem);
+    line-height:1.08;
+    letter-spacing:-.025em;
+    max-width:26ch;
+  }
+  .hero-lede { max-width:32rem; }
+  .hero .stop-sign {
+    box-shadow:none;
+    border-radius:3px 12px 12px 3px;
+    border-bottom:4px solid var(--vest-deep);
+  }
+  .hero .stop-sign strong { font-weight:700; }
+  @media(min-width:960px) {
+    .hero { min-height:min(48rem,calc(100svh - var(--header-h))); }
+    .hero-grid { align-items:center; padding-block:clamp(2rem,5vw,5.5rem) 2rem; }
+    .hero-photo { width:52vw; bottom:7.75rem; }
+    .hero-photo img { object-position:50% 44%; border-radius:0 0 0 9rem; }
+    .hero-grid { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
+    .hero-text { padding-right:1rem; }
+    .hero .stop-sign { left:calc(48% - 1.5rem); bottom:8rem; }
+    .facts { gap:0; }
+    .facts > div { padding-inline:1.25rem; border-left:1px solid var(--line); }
+    .facts > div:first-child { padding-left:0;border:0; }
+  }
+  @media(min-width:640px) and (max-width:959px){
+    .hero-photo img { max-height:19rem; }
+    .hero-hook { font-size:clamp(3.2rem,6.5vw,4.5rem); }
+    .hero-range { font-size:2rem; }
+  }
+  @media(max-width:639px){
+    .hero-hook { font-size:clamp(2.72rem,11vw,3.2rem); }
+    .hero-range { font-size:clamp(1.42rem,6.1vw,1.7rem); max-width:none; }
+    .hero-lede { font-size:1.06rem; }
+    .hero .stop-sign { max-width:12rem; top:-2.35rem; }
+  }
+  .route-sec { background:var(--paper-2); }
+  .route { --dot:34px; --road:12px; }
+  .stop-dot:not(.stop-dot--inline) {
+    display:grid; place-content:center;
+    border:3px solid var(--vest); background:var(--vest); color:#fff;
+    font-size:.95rem; font-weight:700; line-height:1;
+  }
+  .stop-card {
+    background:transparent; border-radius:0;
+    box-shadow:none; border-bottom:2px solid var(--line-2);
+    overflow:visible;
+  }
+  .stop-photo img { border-radius:0 0 1.9rem 0; }
+  .stop-body { padding:1rem .15rem 1.1rem; }
+  .stop-classes { border-radius:3px; padding:.2rem .55rem; }
+  .stop-name { font-size:clamp(1.45rem,1.3rem + .7vw,1.88rem); }
+  .stop-next { border-top:1px solid var(--line); padding-top:.75rem; margin-top:.6rem; }
+  .first-stop { border-radius:0 2rem 0 0; }
+  @media(min-width:1200px){
+    /* The road remains in sequence. Slightly changing photo proportions makes
+       the progression feel like a photo journal, not four sales cards. */
+    .route { grid-template-columns:1.15fr .9fr 1.1fr .85fr; gap:1.75rem; }
+    .stop:nth-child(2n) .stop-card { padding-top:1.4rem; }
+    .stop:nth-child(2n) .stop-photo img { aspect-ratio:4/3; }
+    .stop:nth-child(2n) .stop-dot::after { content:''; position:absolute; left:50%; top:100%; height:2.5rem; border-left:2px dashed var(--vest); }
+  }
+  .care-grid .photo img { border-radius:5rem .25rem .25rem .25rem; }
+  .care-mark { font-size:clamp(3.3rem,5vw,5rem); line-height:.9; font-weight:700; color:var(--vest); letter-spacing:-.04em; margin-bottom:1rem; }
+  .care-mark span { display:block; font-size:1rem; line-height:1.5; font-weight:600; letter-spacing:0; margin-top:.45rem; }
+  #known-title { max-width:18ch; }
+  .stem { background:var(--vest-deep); }
+  .stem .verbs { counter-reset:lesson; }
+  .stem .verbs li { position:relative; border-top:3px solid var(--mint); counter-increment:lesson; }
+  .stem .verbs li::before { content:counter(lesson); display:grid; place-items:center; width:2.3rem; height:2.3rem; border-radius:50%; background:var(--mint); color:var(--vest-deep); font-size:1.1rem; font-weight:700; margin-bottom:1rem; }
+  .stem .verbs h3 { font-size:clamp(2.1rem,3.4vw,3.35rem); }
+  .result-mark { display:block; font-size:clamp(5rem,10vw,9rem); color:var(--vest); line-height:.85; letter-spacing:-.045em; margin-bottom:.1em; font-variant-numeric:tabular-nums; }
+  .result-head h2 { max-width:23ch; }
+  .results .result-year { border-top:1px solid var(--line-2); padding-top:1rem; }
+  .toppers { grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); }
+  .topper { border:0; border-radius:0; padding:.6rem 0; gap:.85rem; background:transparent; }
+  .topper img { border-radius:.25rem; width:4.6rem; }
+  .rank { padding:0; background:transparent; font-size:.85rem; }
+  .score { font-variant-numeric:tabular-nums; font-size:1.85rem; }
+  .totals { border-radius:0; border-top:2px solid var(--vest); }
+  .life { background:var(--school-album); }
+  .life-album { display:grid; gap:1.15rem; }
+  .life-album figure { min-width:0; }
+  .life-album .photo img { aspect-ratio:4/3; border-radius:0; }
+  .life-album .photo--wide img { aspect-ratio:16/9; }
+  .life-album figcaption { color:var(--ink-2); font-weight:600; margin-top:.4rem; }
+  @media(min-width:800px){
+    .life-album { grid-template-columns:1.6fr .85fr; align-items:start; gap:1.2rem 1.6rem; }
+    .life-album .photo--wide { grid-row:span 2; align-self:center; }
+    .life-album .photo--wide img { aspect-ratio:4/3; object-position:50% 45%; }
+    .life-album .photo:not(.photo--wide) img { aspect-ratio:16/10; }
+  }
+  .habits li { border:0; padding:1rem 0 0; border-top:2px solid var(--mint); }
+  .campus-card { border-radius:0 2rem 0 0; }
+  .bus { border-radius:0 0 2rem 0; }
+  .bus-photo { border-radius:0; }
+  .visit-photo img { border-radius:0 0 4rem 0; }
+  .visit { background:var(--mint); }
+  .principal { max-width:var(--max); }
+  @media(min-width:900px) { .principal {grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); align-items:start;} }
 </style>
