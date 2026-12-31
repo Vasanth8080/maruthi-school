@@ -2,7 +2,7 @@
 /**
  * Statutory information for parents and inspecting authorities. Every row is
  * listed, so the page always shows what is disclosed. A row still awaiting the
- * school office says "Available at the school office on request" on the live
+ * school office says "To be confirmed by the school office" on the live
  * site; preview builds show the working text with a Pending tag instead.
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
@@ -13,7 +13,7 @@ import { site } from '../data/site';
 import { generalInformation, statutoryDocuments, academicOverview, infrastructureAndSafety } from '../data/disclosures';
 import type { Verification } from '../data/types';
 
-const onRequest = 'Available at the school office on request.';
+const onRequest = 'To be confirmed by the school office.';
 const shown = (value: string, status: Verification) => (status === 'VERIFIED' || showPending ? value : onRequest);
 const pending = (status: Verification) => status !== 'VERIFIED' && showPending;
 ---
@@ -25,7 +25,7 @@ const pending = (status: Verification) => status !== 'VERIFIED' && showPending;
 >
   <PageHero
     title="Mandatory disclosures"
-    lede="Statutory information about the school for parents and authorities. Certificates can be inspected at the school office."
+    lede="Statutory information about the school for parents and authorities. Rows marked to be confirmed are being checked against the school’s records."
   />
 
   <Section tight title="General information" id="general">

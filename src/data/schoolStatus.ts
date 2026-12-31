@@ -27,9 +27,9 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'My child is small. Which class should they join?',
     a: {
-      value: `For LKG, your child must have completed 3 years of age as on 31 July. For Pre-KG, UKG and Class 1, tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will guide you. Bring the birth certificate when applying.`,
+      value: `Tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will tell you which class fits this year.`,
       status: 'VERIFIED',
-      source: "School team's mock website, shared by Vasanth on 30 Dec 2026 (LKG age rule)",
+      source: 'Interim wording from the Dec 31 content audit, until the office confirms the age rules',
     },
   },
   {
@@ -44,7 +44,7 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'Is there a school bus near us?',
     a: {
-      value: `Maruthi runs its own buses to the towns and villages around. Tell us your area and your child’s class by WhatsApp or on ${phone} to ask about current routes.`,
+      value: `Maruthi has 25 listed bus routes. Find your village or town on the School Transport page, or ask on WhatsApp or ${phone}.`,
       status: 'VERIFIED',
       source: 'Transport page',
     },
@@ -53,16 +53,16 @@ export const schoolFaqs: SchoolFaq[] = [
     q: 'What should we bring for admission?',
     a: {
       value:
-        'For Pre-KG to Class 1, your child’s birth certificate. For Classes 2 to 10, the transfer certificate (TC) with the EMIS number. For Classes 11 and 12, the papers listed on the application form, which you collect from the school office.',
+        'The office gives you the list of papers for your child’s class with the application form. Admission opens in April, and for Class 11 after the SSLC results.',
       status: 'VERIFIED',
-      source: "School team's mock website, shared by Vasanth on 30 Dec 2026 (admission papers)",
+      source: 'Interim wording from the Dec 31 content audit, until the office confirms one list',
     },
   },
   {
     q: 'Which syllabus and public exams does the school follow?',
     a: {
       value:
-        'Maruthi is a Matriculation Higher Secondary School. Students sit the Tamil Nadu SSLC public examination in Class 10 and the HSC public examination in Class 12. Our academic enrichment programme complements the prescribed syllabus.',
+        'Maruthi is a Matriculation Higher Secondary School. Students sit the Tamil Nadu SSLC public examination in Class 10 and the HSC public examination in Class 12. Lessons follow the Tamil Nadu Matriculation curriculum.',
       status: 'VERIFIED',
       source: 'Checked against DGE / School Education Department',
     },

@@ -19,21 +19,21 @@ export const schoolMarketingFaqs: Faq[] = [
   {
     q: 'Is STEM part of regular learning at Maruthi?',
     a: ok(
-      'Yes. Our dedicated STEM lab is integrated into the school curriculum. The aim is to connect mathematics and science concepts with practical exploration, problem-solving and technology. When you visit, ask to see the lab and discuss the activities for your child’s class.',
+      'Yes. Maruthi has its own STEM lab and uses it in regular lessons, so children test maths and science ideas by trying them out. When you visit, ask to see the lab and the activities for your child’s class.',
       'Trust confirmation, 25 December 2026: early STEM investment and curriculum integration',
     ),
   },
   {
     q: 'How is Maruthi’s approach to learning different?',
     a: ok(
-      'The Maruthi learning experience combines Matriculation education with curriculum-integrated STEM, conceptual learning, English communication, life skills and structured exam preparation. Our i-Matriq academic partnership supports curriculum resources and teacher development.',
+      'Lessons follow the Tamil Nadu Matriculation curriculum. Maruthi adds its own STEM lab, classes of about 30 and regular revision. Resources from i-Matriq, part of Discover Learning, support the teachers with lesson plans and training.',
       'Trust confirmation of full programme, 25 December 2026; https://imatriq.com/',
     ),
   },
   {
     q: 'Will practical learning help my child prepare for examinations?',
     a: ok(
-      'Understanding an idea, practising it and applying it to a new question can strengthen learning. Alongside practical activities, Maruthi focuses on regular written work, revision and exam-readiness support for the SSLC and HSC years.',
+      'Yes. A child who understands an idea and has used it on a new question remembers it better. Alongside practical work, there is regular written work and revision in the SSLC and HSC years.',
       'Maruthi academic approach; confirmed full partner programme; i-Matriq',
     ),
   },

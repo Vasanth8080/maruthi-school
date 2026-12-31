@@ -13,7 +13,8 @@ import PeopleBlock from './PeopleBlock.astro';
 import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
 import { institutionById } from '../data/institutions';
-import { transportRoutes, downloads } from '../data/records';
+import { downloads } from '../data/records';
+import BusRoutes from './BusRoutes.astro';
 import { getPublishedEditorial } from '../content/repository';
 import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 import { isPublishable, publishable, showPending } from '../lib/verify';
@@ -301,38 +302,13 @@ const cta = page.cta ?? {
             </Section>
           );
         }
-        case 'transport': {
-          const items = publishable(transportRoutes).filter((r) => !page.institution || r.institution === page.institution);
+        case 'transport':
           return (
             <Section {...head}>
-              {items.length ? (
-                <div class="table-wrap">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th scope="col">Route</th>
-                        <th scope="col">Areas covered</th>
-                        <th scope="col">Contact</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {items.map((r) => (
-                        <tr>
-                          <td>{r.route}</td>
-                          <td>{r.areas.join(', ')}</td>
-                          <td>{r.contact}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              ) : (
-                <p class="empty">Route details are updated each academic year. Tell us your area and we will confirm whether a bus stops near you.</p>
-              )}
+              <BusRoutes />
               <NeedNotes ids={b.needs} />
             </Section>
           );
-        }
         case 'downloads': {
           const items = publishable(downloads);
           return (

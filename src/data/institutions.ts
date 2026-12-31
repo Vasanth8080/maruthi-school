@@ -11,7 +11,7 @@ export const institutions: Institution[] = [
     active: true,
     proposition: 'Pre-KG to Class 12, with curriculum-integrated STEM and individual attention.',
     summary:
-      'Matriculation education from Pre-KG to Class 12, enriched by skill-based learning and our STEM lab. Children develop strong fundamentals, confidence and practical understanding.',
+      'The Tamil Nadu Matriculation curriculum from Pre-KG to Class 12, in classes of about 30, with Maruthi’s own STEM lab built into lessons.',
     url: '/',
     admissionsUrl: '/admissions/',
     accent: 'var(--c-school)',

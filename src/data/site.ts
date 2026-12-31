@@ -29,7 +29,7 @@ export const groupSite = {
   name: 'Maruthi Institutions',
   url: 'https://maruthiinstitutions.org',
   trustName: 'Maruthi Educational Trust',
-  trustEst: '1996',
+  trustEst: '1995',
 };
 
 export const site = {
@@ -55,6 +55,8 @@ export const site = {
     { label: 'School office', display: '+91 98438 08107', tel: '+919843808107' },
   ],
   schoolOffice: { display: '+91 98438 00102', tel: '+919843800102' },
+  /** Transport desk for all Maruthi buses (Trust office data sheet, 30 Dec 2026; same as the group site). */
+  transportDesk: { display: '+91 96552 19493', tel: '+919655219493' },
   primaryPhone: contacts.general,
   whatsapp: contacts.general.whatsapp,
   email: 'maruthigroupofinstitution@gmail.com',

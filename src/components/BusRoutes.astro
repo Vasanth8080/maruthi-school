@@ -1,0 +1,160 @@
+---
+/**
+ * The Maruthi bus routes, with a box to find a village or town. Every route is in
+ * the HTML, so the list works without JavaScript; the box only hides the others.
+ */
+import { busRoutes, transportPhoneNote } from '../data/busRoutes';
+import { site } from '../data/site';
+const t = site.transportDesk;
+---
+
+<div class="bus-routes" data-bus-routes>
+  <div class="br-top">
+    <label class="br-find">
+      <span>Find your village or town</span>
+      <input type="search" placeholder="e.g. Attur, Thammampatti, Chinnasalem" autocomplete="off" data-br-input />
+    </label>
+    <p class="br-call">
+      Transport desk <a href={`tel:${t.tel}`}>{t.display}</a>
+    </p>
+  </div>
+  <p class="br-status" aria-live="polite" data-br-status>{busRoutes.length} listed routes. Each card shows the stops in order.</p>
+  <ul class="br-list">
+    {busRoutes.map((r) => (
+      <li class="br-bus" data-stops={r.stops.join('|').toLowerCase()}>
+        <h3>Bus {r.bus}</h3>
+        <p class="br-from">From {r.stops[0]}</p>
+        <ol>
+          {r.stops.map((s) => <li>{s}</li>)}
+        </ol>
+      </li>
+    ))}
+  </ul>
+  <p class="br-none" hidden data-br-none>
+    No bus in this list names that place. Call the transport desk on <a href={`tel:${t.tel}`}>{t.display}</a>: a bus may still stop near you.
+  </p>
+  <p class="br-note">{transportPhoneNote}</p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-bus-routes]').forEach((root) => {
+    const input = root.querySelector<HTMLInputElement>('[data-br-input]');
+    const status = root.querySelector<HTMLElement>('[data-br-status]');
+    const none = root.querySelector<HTMLElement>('[data-br-none]');
+    const buses = Array.from(root.querySelectorAll<HTMLElement>('.br-bus'));
+    if (!input || !status || !none) return;
+    const all = status.textContent ?? '';
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      buses.forEach((b) => {
+        const stops = (b.dataset.stops ?? '').split('|');
+        const hit = !q || stops.some((s) => s.includes(q));
+        b.hidden = !hit;
+        b.querySelectorAll('ol li').forEach((li) => li.classList.toggle('br-hit', !!q && (li.textContent ?? '').toLowerCase().includes(q)));
+        if (hit) shown++;
+      });
+      none.hidden = shown > 0;
+      status.textContent = q ? (shown ? `${shown} ${shown === 1 ? 'bus stops' : 'buses stop'} there.` : '') : all;
+    });
+  });
+</script>
+
+<style>
+  .br-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .br-find {
+    display: grid;
+    gap: 0.35rem;
+    flex: 1 1 18rem;
+    max-width: 28rem;
+    font-weight: 600;
+    font-size: var(--fs-sm);
+  }
+  .br-find input {
+    font: inherit;
+    font-weight: 400;
+    font-size: var(--fs-base);
+    padding: 0.7rem 0.85rem;
+    border: 1px solid var(--line-input);
+    border-radius: var(--r);
+    background: var(--surface);
+    color: var(--ink);
+    width: 100%;
+  }
+  .br-call {
+    margin: 0;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+  }
+  .br-call a {
+    font-weight: 700;
+  }
+  .br-status {
+    margin: 0 0 1rem;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+  .br-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.85rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    align-items: start;
+  }
+  .br-bus {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 1rem 1.1rem 1.1rem;
+  }
+  .br-bus[hidden] {
+    display: none;
+  }
+  .br-bus h3 {
+    margin: 0;
+    font-size: var(--fs-lg);
+  }
+  .br-from {
+    margin: 0.1rem 0 0.6rem;
+    color: var(--ink-3);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  .br-bus ol {
+    margin: 0;
+    padding-left: 1.3rem;
+    font-size: var(--fs-sm);
+    color: var(--ink-2);
+    display: grid;
+    gap: 0.15rem;
+  }
+  .br-bus li.br-hit {
+    color: var(--ink);
+    font-weight: 700;
+    background: var(--mint-tint);
+    border-radius: 4px;
+    padding-inline: 0.25rem;
+    margin-inline: -0.25rem;
+  }
+  .br-none {
+    margin: 1rem 0 0;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    background: var(--surface);
+  }
+  .br-note {
+    margin: 1rem 0 0;
+    color: var(--ink-3);
+    font-size: var(--fs-sm);
+  }
+</style>
