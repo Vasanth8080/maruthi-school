@@ -160,6 +160,26 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     justify-content: space-between;
     gap: 1rem;
   }
+  /* Keep the full school identity and 44px menu inside narrow phone widths. */
+  @media (max-width: 360px) {
+    .bar {
+      gap: 0.5rem;
+    }
+    .bar :global(.logo) {
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    .bar :global(.logo-text) {
+      min-width: 0;
+    }
+    .bar :global(.logo-sub) {
+      font-size: 0.75rem;
+      line-height: 1.15;
+    }
+    .bar-actions {
+      flex-shrink: 0;
+    }
+  }
   .desktop-nav {
     display: none;
   }
