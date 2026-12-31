@@ -323,9 +323,9 @@ const habits = [
   @media(min-width:900px){.sec-head{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}}
   .route-sec{background:#fffdf8}
   .route{list-style:none;display:grid;gap:1.5rem;margin:0;padding:0}
-  .stop{position:relative;min-width:0}
+  .stop{position:relative;min-width:0;display:flex;flex-direction:column}
   .stage-no{font-family:Georgia,'Times New Roman',serif;font-size:1.25rem;display:block;padding:.3rem 0 .55rem;border-top:2px solid #bc8a43;color:#72502a}
-  .stop-card{display:grid;gap:1rem;color:var(--ink);text-decoration:none;height:100%}
+  .stop-card{display:grid;gap:1rem;color:var(--ink);text-decoration:none;flex:1}
   .stop-card:hover .stage-arrow{text-decoration:underline}
   .stop-card:hover{color:var(--ink)}
   .stop-photo{display:block;overflow:hidden;border-radius:2px 2px 1.5rem 2px}
@@ -419,5 +419,13 @@ const habits = [
   .visit .motto{font-weight:600;color:#f7c680;margin-bottom:0}
   .visit-photo{margin:0}
   .visit-photo img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:3px 2rem 3px 2rem;filter:saturate(.88)}
+  @media(max-width:639px){.section{padding-block:2.5rem}.first-stop{margin-top:2rem}.stop-body{gap:.3rem}}
+  @media(min-width:360px) and (max-width:639px){
+    .toppers{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+    .topper{display:grid;align-content:start;gap:.55rem;padding:.75rem}
+    .topper img{width:3.5rem}
+    .topper .score{font-size:1.4rem}
+    .topper .t-name{overflow-wrap:anywhere;font-size:.95rem}
+  }
   @media(min-width:900px){.visit-grid{grid-template-columns:1fr 1fr}}
 </style>
