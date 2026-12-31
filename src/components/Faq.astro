@@ -54,7 +54,7 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
     width: 2.25rem;
     height: 2.25rem;
     border-radius: 50%;
-    border: 1.5px solid var(--line-2);
+    border: 1.5px solid var(--line-input);
     background:
       linear-gradient(var(--vest), var(--vest)) center / 12px 1.5px no-repeat,
       linear-gradient(var(--vest), var(--vest)) center / 1.5px 12px no-repeat;
@@ -65,13 +65,13 @@ const { items, name = 'faq', openFirst = false } = Astro.props;
   .faq details[open] summary::after {
     transform: rotate(45deg);
     background-color: var(--mint-tint);
-    border-color: var(--mint);
+    border-color: var(--focus-light);
   }
   .faq summary:hover {
     color: var(--vest-2);
   }
   .faq summary:focus-visible {
-    outline: 3px solid var(--vest);
+    outline: 3px solid var(--focus);
     outline-offset: 2px;
     border-radius: 6px;
   }

@@ -147,7 +147,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo) {
     color: #fff;
-    text-shadow: 0 1px 8px rgba(10, 12, 40, 0.65);
+    text-shadow: 0 1px 8px rgb(var(--shade-rgb) / 0.65);
   }
   .site-header.overlay:not(.scrolled):not(:has([data-drawer-toggle][aria-expanded='true'])) :global(.logo-sub) {
     color: var(--lc-text);
@@ -248,6 +248,8 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     transition-delay: 0s;
   }
   .mega-inner {
+    /* The panel is light even when its parent header overlays a dark hero. */
+    --focus: var(--focus-light);
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--r);
@@ -282,7 +284,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     font-weight: 500;
   }
   .mega a:not(.mega-overview):hover {
-    background: var(--paper);
+    background: var(--paper-2);
     color: var(--c-school);
   }
   .mega-overview {
@@ -307,7 +309,7 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
     width: 44px;
     height: 44px;
     border-radius: 10px;
-    border: 1px solid var(--line-2);
+    border: 1px solid var(--line-input);
     background: var(--surface);
     display: grid;
     place-items: center;

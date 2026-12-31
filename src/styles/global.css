@@ -4,36 +4,37 @@
 @import '@fontsource/hind-madurai/700.css';
 
 /*
- * Maruthi School design system, in daylight. The two colours come from the
- * school crest: its indigo for text and buttons, its marigold (the colour
- * of the school buses too) for the route that runs from Pre-KG to Class 12.
- * A pale sky tint sets off alternate sections. Everything else is white.
+ * Maruthi School: Uniform and crest palette. The uniform navy leads
+ * the text and buttons, with crest marigold for the Pre-KG to Class 12
+ * journey and dark-surface actions. A pale green tint and warm album paper
+ * distinguish the reading sections; photographs and the crest stay unchanged.
  * Type: Hind Madurai (Indian Type Foundry), drawn for Tamil and Latin
  * together, so Tamil text added later sits in the same family.
  */
 :root {
   /* Palette */
-  --ink: #1a1838;
-  --ink-2: #3d3b5c;
-  --ink-3: #4f4d6c; /* 7.9:1 on white */
+  --ink: #19283b;
+  --ink-2: #354b55;
+  --ink-3: #52676d; /* 5.97:1 on white, 5.21:1 on uniform tint */
   --paper: #ffffff;
-  --paper-2: #eef3f8; /* sky */
-  --school-album: #fff9ed; /* warm paper for genuine event photos */
+  --paper-2: #e7f2ed; /* pale green uniform tint */
+  --school-album: #fff8e7; /* warm paper for genuine event photos */
   --surface: #ffffff;
-  --line: #dfe3ec;
-  --line-2: #c4c9d8;
-  --line-input: #6c6a8c;
-  --focus: var(--vest);
+  --line: #d7e2de;
+  --line-2: #b9ccc6;
+  --line-input: #5b7372;
+  --focus-light: #185f56;
+  --focus: var(--focus-light);
 
   /* Uniform colours */
-  --vest: #2b2766; /* crest indigo */
-  --vest-2: #3b3684;
-  --vest-deep: #1b1946;
-  --thread: #4a46a0;
-  --mint: #f6a623; /* crest marigold, bus yellow */
-  --mint-2: #fac867;
-  --mint-ink: #8a4a00; /* marigold for text on white */
-  --mint-tint: #eef3f8;
+  --vest: #26345f; /* uniform navy */
+  --vest-2: #34476f;
+  --vest-deep: #182848;
+  --thread: #405780;
+  --mint: #f4ba52; /* crest marigold, bus yellow */
+  --mint-2: #f9d487;
+  --mint-ink: #82500c; /* dark ochre for text on light backgrounds */
+  --mint-tint: #e7f2ed;
 
   /* Older names that the components use, mapped onto the uniform. */
   --crest: var(--vest);
@@ -61,12 +62,12 @@
   --lc-ink-2: var(--vest-2);
   --lc-ink-3: var(--vest-deep);
   --lc-gold: var(--mint);
-  --lc-text: #e8e7f6;
-  --lc-text-2: #cfcde8;
-  --lc-muted: #bcbadc;
-  --frame-rgb: 43 39 102;
-  --shade-rgb: 27 25 70;
-  --gold-rgb: 246 166 35;
+  --lc-text: #e9f1f2;
+  --lc-text-2: #cfdee2;
+  --lc-muted: #b5ccd2;
+  --frame-rgb: 38 52 95;
+  --shade-rgb: 24 40 72;
+  --gold-rgb: 244 186 82;
   --brand-green: var(--mint);
   --brand-green-ink: var(--mint-ink);
   --brand-green-on-dark: var(--mint);
@@ -99,7 +100,7 @@
   --r-sm: 6px;
   --r: 14px;
   --r-lg: 22px;
-  --shadow: 0 1px 2px rgba(27, 25, 70, 0.06), 0 12px 32px -20px rgba(27, 25, 70, 0.3);
+  --shadow: 0 1px 2px rgb(var(--shade-rgb) / 0.06), 0 12px 32px -20px rgb(var(--shade-rgb) / 0.3);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Strong ease-out for entrances and press feedback. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -132,7 +133,7 @@ html:has(.inst-nav) {
 html {
   accent-color: var(--vest);
   caret-color: var(--vest);
-  -webkit-tap-highlight-color: rgb(246 166 35 / 30%);
+  -webkit-tap-highlight-color: rgb(var(--gold-rgb) / 30%);
 }
 a,
 button,
