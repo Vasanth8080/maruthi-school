@@ -233,12 +233,23 @@ const habits = [
         <h2 id="life-title">Habits that last longer than marks</h2>
         <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
-      <figure class="photo photo--wide">
-        <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
-      </figure>
-      <ul class="habits">
-        {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
-      </ul>
+      <div class="life-bento">
+        <figure class="life-bento-lead">
+          <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
+          <figcaption>Yoga Day at Maruthi</figcaption>
+        </figure>
+        {habits.map((h, i) => (
+          <article class:list={['life-bento-habit', { 'life-bento-activity': i === 2 }]}>
+            {i === 2 && (
+              <figure class="life-bento-detail">
+                <img src={photos.pongalKolam.src} alt={photos.pongalKolam.alt} loading="lazy" decoding="async" />
+                <figcaption>Pongal kolam at school</figcaption>
+              </figure>
+            )}
+            <div class="life-bento-copy"><h3>{h.title}</h3><p>{h.text}</p></div>
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -860,42 +871,100 @@ const habits = [
     color: #fff;
   }
 
-  .photo--wide img {
-    aspect-ratio: 4 / 3;
-    object-position: 50% 35%;
-  }
-  @media (min-width: 720px) {
-    .photo--wide img {
-      aspect-ratio: 21 / 8;
-    }
-  }
-  .habits {
-    list-style: none;
-    margin: clamp(1.75rem, 1rem + 2vw, 2.5rem) 0 0;
-    padding: 0;
+  /* An editorial Bento for student life: two authentic photographs and
+     four existing habits, without repurposing the academic route grid. */
+  .life-bento {
     display: grid;
-    gap: 1.25rem 2rem;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr);
   }
-  @media (min-width: 640px) {
-    .habits {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .life-bento > * {
+    min-width: 0;
+    margin: 0;
+    border-radius: var(--r-lg);
+    overflow: hidden;
   }
-  @media (min-width: 1100px) {
-    .habits {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+  .life-bento-lead,
+  .life-bento-detail {
+    margin: 0;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    background: var(--paper-2);
   }
-  .habits li {
-    padding-left: 1rem;
-    border-left: 4px solid var(--mint);
+  .life-bento-lead img,
+  .life-bento-detail img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: center;
+    display: block;
   }
-  .habits h3 {
-    margin-bottom: 0.2rem;
+  .life-bento-lead figcaption,
+  .life-bento-detail figcaption {
+    padding: .6rem .9rem;
+    color: var(--ink-2);
+    font-size: var(--fs-sm);
   }
-  .habits p {
+  .life-bento-habit {
+    display: grid;
+    align-items: center;
+    background: var(--paper-2);
+    border: 1px solid var(--line);
+  }
+  .life-bento-copy {
+    padding: clamp(1.25rem, 1rem + 1vw, 1.65rem);
+  }
+  .life-bento-habit h3 {
+    margin: 0 0 .5rem;
+    font-size: var(--fs-xl);
+    line-height: 1.18;
+    overflow-wrap: break-word;
+  }
+  .life-bento-habit h3::before {
+    content: '';
+    display: block;
+    width: 1.5rem;
+    height: 4px;
+    margin-bottom: .85rem;
+    border-radius: 2px;
+    background: var(--mint);
+  }
+  .life-bento-habit p {
     margin: 0;
     color: var(--ink-2);
+  }
+  .life-bento-habit:last-child {
+    background: var(--vest);
+    color: var(--lc-text);
+    border-color: var(--vest);
+  }
+  .life-bento-habit:last-child h3,
+  .life-bento-habit:last-child p {
+    color: #fff;
+  }
+  .life-bento-activity {
+    background: #fff;
+  }
+  .life-bento-detail {
+    align-self: stretch;
+  }
+  .life-bento-detail img { object-position: 50% 75%; }
+  @media (min-width: 640px) {
+    .life-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .life-bento-lead { grid-column: span 2; }
+    .life-bento-activity { align-content: start; }
+  }
+  @media (min-width: 900px) {
+    .life-bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .life-bento-lead img { aspect-ratio: 2 / 1; }
+    .life-bento-activity {
+      grid-column: span 3;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-content: stretch;
+    }
+    .life-bento-detail img { aspect-ratio: 16 / 9; }
   }
 
   /* Getting here: the real campus from the air runs edge to edge, and the
