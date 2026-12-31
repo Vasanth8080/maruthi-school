@@ -186,7 +186,7 @@ export const footerColumns: { heading: string; links: NavLink[]; soon?: string[]
       { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/' },
       { label: 'Polytechnic College', href: 'https://maruthiinstitutions.org/polytechnic/' },
       { label: 'College of Education', href: 'https://maruthicollegeedu.org/' },
-      { label: 'Hotel Management', href: 'https://maruthiinstitutions.org/hotel-management/' },
+      { label: 'Hotel Management', href: 'https://maruthiinstitutions.org/maruthi-institute-of-hotel-management/' },
     ],
   },
 ];

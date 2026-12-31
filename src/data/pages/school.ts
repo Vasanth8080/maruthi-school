@@ -7,6 +7,8 @@ import { photos } from '../media';
 import { schoolHistory } from '../schoolStatus';
 import { site } from '../site';
 
+// Published cross-site pathway links use working production aliases until the
+// group custom-domain cutover. Recheck destinations then.
 const inst = 'school' as const;
 const enquiry = { label: 'Admission Enquiry', href: '/admissions/#enquire' };
 const visit = { label: 'Visit the school', href: '/contact/' };
@@ -235,10 +237,10 @@ export const schoolPages: Record<string, PageContent> = {
         intro: 'In Class 10 we help students and parents choose the next step.',
         items: [
           { label: 'Higher Secondary at Maruthi', href: '/higher-secondary/', text: 'Continue to Classes 11–12 in the same school.' },
-          { label: 'Diploma after Class 10', href: 'https://maruthiinstitutions.org/polytechnic/after-10th/', text: 'A three-year engineering diploma at Maruthi Polytechnic College.' },
-          { label: 'Diploma or Class 11?', href: 'https://maruthiinstitutions.org/polytechnic/why-diploma/', text: 'Compare the routes after Class 10 before choosing.' },
+          { label: 'Diploma after Class 10', href: 'https://maruthi-polytechnic.vercel.app/after-10th/', text: 'A three-year engineering diploma at Maruthi Polytechnic College.' },
+          { label: 'Diploma or Class 11?', href: 'https://maruthi-polytechnic.vercel.app/why-diploma/', text: 'Compare the routes after Class 10 before choosing.' },
           { label: 'Class 10 results', href: '/#results', text: 'See the school’s reported SSLC results and dated top scorers.' },
-          { label: 'All pathways at Maruthi Group', href: 'https://maruthiinstitutions.org/pathways/' },
+          { label: 'All pathways at Maruthi Group', href: 'https://maruthi-website.vercel.app/pathways/' },
         ],
       },
       {
@@ -300,8 +302,8 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'links',
         title: 'Routes after Class 12 at Maruthi Group',
         items: [
-          { label: 'Direct second-year diploma', href: 'https://maruthiinstitutions.org/polytechnic/after-12th/', text: 'Some Class 12 students can join the second year of a diploma, depending on the subjects they studied and DoTE rules. The Polytechnic office will check.' },
-          { label: 'All pathways', href: 'https://maruthiinstitutions.org/pathways/', text: 'See every route across the Maruthi Group.' },
+          { label: 'Direct second-year diploma', href: 'https://maruthi-polytechnic.vercel.app/after-12th/', text: 'Some Class 12 students can join the second year of a diploma, depending on the subjects they studied and DoTE rules. The Polytechnic office will check.' },
+          { label: 'All pathways', href: 'https://maruthi-website.vercel.app/pathways/', text: 'See every route across the Maruthi Group.' },
         ],
         variant: 'alt',
       },
