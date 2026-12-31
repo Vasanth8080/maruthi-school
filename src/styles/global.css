@@ -1,3 +1,6 @@
+@import '@fontsource/manrope/400.css';
+@import '@fontsource/manrope/600.css';
+@import '@fontsource/manrope/700.css';
 @import '@fontsource/hind-madurai/400.css';
 @import '@fontsource/hind-madurai/500.css';
 @import '@fontsource/hind-madurai/600.css';
@@ -12,27 +15,27 @@
  * together, so Tamil text added later sits in the same family.
  */
 :root {
-  /* Palette */
-  --ink: #1a1838;
-  --ink-2: #3d3b5c;
-  --ink-3: #4f4d6c; /* 7.9:1 on white */
+  /* Photo-derived School palette: soft sage, uniform mint, deep green. */
+  --ink: #183b36;
+  --ink-2: #3e5b52;
+  --ink-3: #496a5e; /* 7.9:1 on white */
   --paper: #ffffff;
-  --paper-2: #eef3f8; /* sky */
+  --paper-2: #eef4ee; /* sky */
   --surface: #ffffff;
-  --line: #dfe3ec;
-  --line-2: #c4c9d8;
-  --line-input: #6c6a8c;
+  --line: #dce8df;
+  --line-2: #b9cfc2;
+  --line-input: #668576;
   --focus: var(--vest);
 
   /* Uniform colours */
-  --vest: #2b2766; /* crest indigo */
-  --vest-2: #3b3684;
-  --vest-deep: #1b1946;
-  --thread: #4a46a0;
-  --mint: #f6a623; /* crest marigold, bus yellow */
-  --mint-2: #fac867;
-  --mint-ink: #8a4a00; /* marigold for text on white */
-  --mint-tint: #eef3f8;
+  --vest: #245548; /* uniform deep green */
+  --vest-2: #356d5b;
+  --vest-deep: #183f36;
+  --thread: #477b68;
+  --mint: #d6e9c3; /* soft foliage accent */
+  --mint-2: #e4f1d5;
+  --mint-ink: #365f48; /* marigold for text on white */
+  --mint-tint: #eaf2e7;
 
   /* Older names that the components use, mapped onto the uniform. */
   --crest: var(--vest);
@@ -60,12 +63,12 @@
   --lc-ink-2: var(--vest-2);
   --lc-ink-3: var(--vest-deep);
   --lc-gold: var(--mint);
-  --lc-text: #e8e7f6;
-  --lc-text-2: #cfcde8;
-  --lc-muted: #bcbadc;
-  --frame-rgb: 43 39 102;
-  --shade-rgb: 27 25 70;
-  --gold-rgb: 246 166 35;
+  --lc-text: #eff7ee;
+  --lc-text-2: #e1eee5;
+  --lc-muted: #c9ded1;
+  --frame-rgb: 36 85 72;
+  --shade-rgb: 24 63 54;
+  --gold-rgb: 214 233 195;
   --brand-green: var(--mint);
   --brand-green-ink: var(--mint-ink);
   --brand-green-on-dark: var(--mint);
@@ -79,26 +82,26 @@
   --pending-ink: #7a5300;
 
   /* Type: one family, two widths */
-  --f-display: 'Hind Madurai', system-ui, sans-serif;
-  --f-sans: 'Hind Madurai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --f-display: 'Manrope', 'Hind Madurai', system-ui, sans-serif;
+  --f-sans: 'Manrope', 'Hind Madurai', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --f-serif: var(--f-display);
   --w-display: 100%;
-  --fs-xs: 0.875rem;
-  --fs-sm: 1rem;
-  --fs-base: 1.125rem;
-  --fs-lg: 1.3125rem;
-  --fs-xl: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
-  --fs-2xl: clamp(2rem, 1.5rem + 2vw, 3rem);
-  --fs-3xl: clamp(2.5rem, 1.6rem + 3.6vw, 4.25rem);
+  --fs-xs: 0.78rem;
+  --fs-sm: 0.9rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.45rem, 1.2rem + 1vw, 1.9rem);
+  --fs-2xl: clamp(1.85rem, 1.55rem + 1.4vw, 2.75rem);
+  --fs-3xl: clamp(2.3rem, 1.7rem + 2.8vw, 3.7rem);
   --fs-4xl: clamp(3.25rem, 1.4rem + 6.4vw, 6rem);
 
   /* Space & shape */
   --gutter: clamp(1.125rem, 0.5rem + 2.5vw, 2.75rem);
-  --max: 80rem;
-  --r-sm: 6px;
-  --r: 14px;
+  --max: 84rem;
+  --r-sm: 9px;
+  --r: 16px;
   --r-lg: 22px;
-  --shadow: 0 1px 2px rgba(27, 25, 70, 0.06), 0 12px 32px -20px rgba(27, 25, 70, 0.3);
+  --shadow: 0 1px 2px rgba(24,63,54,.04), 0 12px 30px -20px rgba(24,63,54,.22);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Strong ease-out for entrances and press feedback. */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
@@ -728,3 +731,11 @@ em.acc {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* Shared contemporary visual language: restrained rounded surfaces, crisp
+ typography, real photographs and an accessible deep-green focus. */
+h1,h2 {font-weight:700;letter-spacing:-.045em;line-height:1.13;}
+h3,h4 {font-weight:700;letter-spacing:-.025em;}
+.btn {font-weight:700; font-size:.88rem; min-height:48px; padding:.7rem 1.15rem;}
+:focus-visible {outline-offset:3px;}
+
