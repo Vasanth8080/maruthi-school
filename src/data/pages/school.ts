@@ -98,7 +98,7 @@ export const schoolPages: Record<string, PageContent> = {
     description:
       'Pre-KG, LKG and UKG at Maruthi Matriculation Higher Secondary School near Attur: play, stories, counting and early handwriting, in classes of about 30.',
     heading: 'A happy, gentle start to school',
-    lede: 'In kindergarten your child learns to enjoy school through songs, stories, play and counting, in a class of about 30 children at most.',
+    lede: 'In kindergarten your child learns to enjoy school through songs, stories, play and counting, in a class of about 30 children.',
     photo: photos.nurseryBuilding,
     photoFrame: 'wide',
     photoPos: '50% 42%',
@@ -281,7 +281,7 @@ export const schoolPages: Record<string, PageContent> = {
         cols: 3,
         items: [
           { title: 'Engineering and technology', text: 'If your child enjoys maths and solving problems, compare Class 11 with a three-year diploma after Class 10.' },
-          { title: 'Health and life sciences', text: 'Check which science subjects the courses your child hopes for ask for.' },
+          { title: 'Health and life sciences', text: 'Check which science subjects are required for the courses your child is considering.' },
           { title: 'Arts and other degrees', text: 'If your child leans towards languages, social subjects or teaching, ask the office what the Arts group covers.' },
         ],
         variant: 'alt',
@@ -364,7 +364,7 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'What runs through every class',
         items: [
           { title: 'Matriculation curriculum', text: 'The Tamil Nadu Matriculation curriculum, leading to the SSLC and HSC public exams.' },
-          { title: 'Class size', text: 'About 30 children at most, so teachers can check each child’s work.' },
+          { title: 'Class size', text: 'About 30 children in a class, so teachers can check each child’s work.' },
           { title: 'Regular tests', text: 'So you and the teacher know early where your child needs help.' },
         ],
         variant: 'alt',
@@ -372,6 +372,8 @@ export const schoolPages: Record<string, PageContent> = {
       },
       {
         kind: 'sources',
+        title: 'Curriculum and examination information',
+        intro: 'Official Tamil Nadu school education and examinations websites.',
         items: [
           { label: 'Tamil Nadu School Education Department', href: 'https://tnschools.gov.in/' },
           { label: 'Directorate of Government Examinations', href: 'https://dge.tn.gov.in/' },
@@ -394,10 +396,10 @@ export const schoolPages: Record<string, PageContent> = {
     blocks: [
       {
         kind: 'prose',
-        title: 'Life readiness is learned step by step',
+        title: 'Skills for school and everyday life',
         paras: [
           'From Classes 6 to 8, children work on study habits, teamwork, clear thinking and sensible use of phones and the internet.',
-          'Life skills become meaningful when students can listen to a different viewpoint, take responsibility in a group, manage a disagreement or try again when work is difficult. These are capabilities that matter at school, at home and in future study.',
+          'Students learn to listen to different viewpoints, take responsibility in a group, manage disagreements and keep trying when work is difficult.',
           'Our school motto is “Empathy, Emulate, Excel”, and the school emblem carries the words “For better tomorrow”.',
         ],
       },
@@ -466,15 +468,6 @@ export const schoolPages: Record<string, PageContent> = {
           { photo: photos.tripGirls, caption: 'School trip by the sea' },
           { photo: photos.tripBoys, caption: 'School trip by the sea' },
         ],
-      },
-      {
-        kind: 'prose',
-        title: 'This year’s activities',
-        paras: [
-          'Ask the office which activities and sports are running this year.',
-        ],
-        variant: 'alt',
-        needs: ['school-activities'],
       },
       {
         kind: 'editorial',
@@ -590,10 +583,12 @@ export const schoolPages: Record<string, PageContent> = {
         variant: 'alt',
       },
       {
-        kind: 'contact',
-        title: 'Questions?',
-        text: 'For questions about a current pupil, <a href="/contact/">contact the school office</a>. The call and WhatsApp buttons below are for admission enquiries.',
-        whatsappText: 'Hello, I am a parent and have a question for Maruthi School.',
+        kind: 'prose',
+        title: 'Contact the school office',
+        paras: [
+          'For questions about a current pupil, call <a href="tel:' + site.schoolOffice.tel + '">' + site.schoolOffice.display + '</a> or email <a href="mailto:' + site.schoolEmail + '">' + site.schoolEmail + '</a>.',
+          'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a>.',
+        ],
       },
     ],
   },

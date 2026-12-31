@@ -116,9 +116,9 @@ const schoolName = institutions[0].officialName;
   }
   input:focus,
   textarea:focus {
-    outline: none;
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
     border-color: var(--c-school);
-    box-shadow: 0 0 0 3px rgb(var(--frame-rgb) / 0.18);
     background: var(--surface);
   }
   [aria-invalid='true'] {
@@ -160,8 +160,9 @@ const schoolName = institutions[0].officialName;
     font: 650 1.25rem/1.25 var(--f-serif);
     color: var(--ink);
   }
-  .step-q:focus {
-    outline: none;
+  .step-q:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
   }
   .pair {
     display: grid;

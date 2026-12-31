@@ -113,8 +113,13 @@ export const academicOverview: DisclosureRow[] = [
     status: 'VERIFIED',
   },
   {
-    label: 'Board Examination Results (Class 10 & Class 12)',
-    value: 'Class 10 (SSLC): the school reports a 100% pass in 2024–25 and in 2025–26. Students appearing and passing, and Class 12 (HSC) results: to be confirmed by the school office.',
+    label: 'Class 10 (SSLC) Results',
+    value: 'The school reports a 100% pass in 2024–25 and 2025–26.',
+    status: 'VERIFIED',
+  },
+  {
+    label: 'Class 10 Candidate Counts & Class 12 (HSC) Results',
+    value: 'Student counts and Class 12 results awaiting school office verification.',
     status: 'PENDING',
   },
   {
