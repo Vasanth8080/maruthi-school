@@ -57,11 +57,11 @@ const photo = photos.parentsMeeting;
         {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
       </ol>
       <div class="card card--panel">
-        <h3>Documents to bring</h3>
+        <h3>Documents for admission</h3>
         <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
         <h3 class="fees-h">Fees</h3>
-        <p class="fees">Fees differ by class. Ask the school office for the current fee details in writing when you call or visit, and ask about the bus fee at the same time. <a href="/transport/#routes">Find your village or town</a> in the current route list before you call.</p>
-        <p class="fees">If fees are a worry, tell the office. The Trust considers fee concessions case by case.</p>
+        <p class="fees">Fees differ by class. Ask the school office for current fees in writing. For transport fees, <a href="/transport/#routes">find your village or town</a> and contact the transport desk.</p>
+        <p class="fees">The Trust considers fee concessions case by case.</p>
         <h3 class="fees-h">Hostel accommodation</h3>
         <p class="fees">{hostelFor('school')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details.</p>
       </div>

@@ -1,16 +1,14 @@
 import type { Verification, Verified } from '../data/types';
 
 /**
- * Preview mode shows PENDING content with a badge (dev server, or a
- * preview deploy with PUBLIC_SHOW_PENDING=true). Production only ever
- * renders VERIFIED content.
+ * Only local development shows PENDING content with a badge. All deployed
+ * builds, including review previews, render VERIFIED content only.
  */
 export const showPending: boolean =
-  import.meta.env.DEV || import.meta.env.PUBLIC_SHOW_PENDING === 'true';
+  import.meta.env.DEV;
 
-/** Notes about figures still to come also show on Vercel previews, so the layout can be judged. Never on the live site. */
-const buildEnv = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env ?? {};
-export const showSlots: boolean = showPending || buildEnv.VERCEL_ENV === 'preview';
+/** Editor-only placeholders stay in local development. */
+export const showSlots: boolean = showPending;
 
 export function isPublishable(status: Verification): boolean {
   if (status === 'VERIFIED') return true;
