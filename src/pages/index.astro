@@ -107,6 +107,7 @@ const habits = [
         alt={photos.schoolReading.alt.replace('School students', 'Maruthi students in uniform')}
         width="1600"
         height="1068"
+        sizes="(min-width: 1400px) 752px, (min-width: 960px) 55vw, 100vw"
         fetchpriority="high"
         decoding="async"
       />
@@ -241,22 +242,22 @@ const habits = [
         <p><a class="link-arrow" href="/student-development/">How we work on this</a></p>
       </div>
       <div class="life-album">
-        <figure class="photo photo--wide">
+        <figure class="photo photo--wide life-yoga">
           <img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1400" height="617" loading="lazy" decoding="async" />
           <figcaption>Yoga Day</figcaption>
         </figure>
-        <figure class="photo">
+        <figure class="photo life-traditional">
           <img src={photos.traditionalBoys.src} alt={photos.traditionalBoys.alt} width="747" height="560" loading="lazy" decoding="async" />
           <figcaption>Traditional Day</figcaption>
         </figure>
-        <figure class="photo">
+        <figure class="photo life-fancy">
           <img src={photos.fancyDressLeaders.src} alt={photos.fancyDressLeaders.alt} width="747" height="560" loading="lazy" decoding="async" />
           <figcaption>Fancy dress day</figcaption>
         </figure>
+        <ul class="habits" aria-label="Everyday habits">
+          {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+        </ul>
       </div>
-      <ul class="habits">
-        {habits.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
-      </ul>
     </div>
   </section>
 
@@ -1143,14 +1144,68 @@ const habits = [
   }
   .hero .stop-sign strong { font-weight:700; }
   @media(min-width:960px) {
-    .hero { min-height:min(48rem,calc(100svh - var(--header-h))); }
-    .hero-grid { align-items:center; padding-block:clamp(2rem,5vw,5.5rem) 2rem; }
-    .hero-photo { width:52vw; bottom:7.75rem; }
-    .hero-photo img { object-position:50% 44%; border-radius:0 0 0 9rem; }
-    .hero-grid { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
-    .hero-text { padding-right:1rem; }
-    .hero .stop-sign { left:calc(48% - 1.5rem); bottom:8rem; }
-    .facts { gap:0; }
+    /* The desktop opening follows its content, not the viewport height.
+       Copy and photograph share one grid row; the four facts close it
+       immediately below, as they do on the phone. */
+    .hero {
+      --hero-inset: max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter)));
+      min-height: 0;
+      padding-top: clamp(1.5rem, 2.4vw, 2.75rem);
+      grid-template-columns: var(--hero-inset) minmax(0, .94fr) minmax(0, 1.06fr) var(--hero-inset);
+      align-items: center;
+      align-content: start;
+      row-gap: clamp(1.25rem, 2vw, 2rem);
+    }
+    .hero-grid {
+      grid-column: 2;
+      grid-row: 1;
+      position: relative;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0 clamp(1.5rem, 3vw, 3.5rem) 0 0;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: 1.25rem;
+    }
+    .hero-text { padding-right: 0; }
+    .hero h1 { margin-bottom: 1rem; }
+    .hero-hook { font-size: clamp(2.65rem, 3.6vw, 3.6rem); }
+    .hero-range { margin-top: .45em; font-size: clamp(1.65rem, 2.25vw, 2.5rem); }
+    .hero-lede { margin-bottom: 1.35rem; }
+    .hero-photo {
+      position: relative;
+      inset: auto;
+      grid-column: 3 / 5;
+      grid-row: 1;
+      align-self: center;
+      width: min(100%, 47rem);
+      margin: 0;
+    }
+    .hero-photo img {
+      height: auto;
+      aspect-ratio: 3 / 2;
+      max-height: 32rem;
+      object-position: 50% 44%;
+      border-radius: 0 0 0 clamp(4rem, 7vw, 7rem);
+    }
+    .hero .stop-sign {
+      position: static;
+      inset: auto;
+      margin: 0;
+      max-width: 21rem;
+      padding: .65rem .9rem;
+    }
+    .hero .stop-sign strong { font-size: 1.25rem; }
+    .hero > .container:last-child {
+      grid-column: 2 / 4;
+      grid-row: 2;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+    }
+    .facts { gap: 0; margin-top: 0; }
     .facts > div { padding-inline:1.25rem; border-left:1px solid var(--line); }
     .facts > div:first-child { padding-left:0;border:0; }
   }
@@ -1210,18 +1265,67 @@ const habits = [
   .score { font-variant-numeric:tabular-nums; font-size:1.85rem; }
   .totals { border-radius:0; border-top:2px solid var(--vest); }
   .life { background:var(--school-album); }
-  .life-album { display:grid; gap:1.15rem; }
-  .life-album figure { min-width:0; }
-  .life-album .photo img { aspect-ratio:4/3; border-radius:0; }
-  .life-album .photo--wide img { aspect-ratio:16/9; }
-  .life-album figcaption { color:var(--ink-2); font-weight:600; margin-top:.4rem; }
-  @media(min-width:800px){
-    .life-album { grid-template-columns:1.6fr .85fr; align-items:start; gap:1.2rem 1.6rem; }
-    .life-album .photo--wide { grid-row:span 2; align-self:center; }
-    .life-album .photo--wide img { aspect-ratio:4/3; object-position:50% 45%; }
-    .life-album .photo:not(.photo--wide) img { aspect-ratio:16/10; }
+  /* Activity mosaic: photos use their natural group-friendly proportions.
+     The panoramic yoga photo no longer has to fill a portrait-sized block. */
+  .life-album { display:grid; gap:clamp(.9rem, 1.4vw, 1.35rem); align-items:stretch; }
+  .life-album figure {
+    min-width:0;
+    overflow:hidden;
+    display:grid;
+    grid-template-rows:auto 1fr;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--r);
   }
-  .habits li { border:0; padding:1rem 0 0; border-top:2px solid var(--mint); }
+  .life-album .photo img {
+    width:100%;
+    height:auto;
+    aspect-ratio:4/3;
+    object-fit:cover;
+    object-position:center;
+    border-radius:0;
+  }
+  .life-album .life-yoga img { aspect-ratio:1400/617; }
+  .life-album .life-traditional img { object-position:50% 18%; }
+  .life-album figcaption {
+    color:var(--ink);
+    font-weight:600;
+    font-size:var(--fs-sm);
+    margin:0;
+    padding:.65rem .9rem;
+    border-top:1px solid var(--line);
+  }
+  .life-album .habits {
+    min-width:0;
+    margin:0;
+    padding:clamp(1.15rem, 2vw, 1.75rem);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:clamp(.9rem, 1.8vw, 1.75rem);
+    align-content:center;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--r);
+  }
+  .life-album .habits li { min-width:0; border:0; padding:.75rem 0 0; border-top:2px solid var(--mint); }
+  .life-album .habits h3 { font-size:var(--fs-lg); line-height:1.25; overflow-wrap:anywhere; }
+  .life-album .habits p { font-size:var(--fs-sm); }
+  @media(max-width:479px) {
+    .life-album .habits { grid-template-columns:minmax(0,1fr); }
+  }
+  @media(min-width:640px) {
+    .life-album { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .life-album .life-yoga, .life-album .habits { grid-column:1 / -1; }
+  }
+  @media(min-width:960px) {
+    .life-album { grid-template-columns:repeat(12,minmax(0,1fr)); }
+    .life-album .life-yoga { grid-column:span 7; }
+    .life-album .life-traditional { grid-column:span 5; }
+    .life-album .life-fancy { grid-column:span 5; }
+    .life-album .habits { grid-column:span 7; }
+    .life-album .photo img { aspect-ratio:auto; height:clamp(14rem,22vw,18rem); }
+    .life-album .life-yoga img { object-position:50% 52%; }
+    .life-album .life-fancy img { object-position:50% 38%; }
+  }
   .campus-card { border-radius:0 2rem 0 0; }
   .bus { border-radius:0 0 2rem 0; }
   .bus-photo { border-radius:0; }
