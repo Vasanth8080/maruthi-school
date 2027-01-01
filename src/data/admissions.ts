@@ -12,7 +12,7 @@ export const admissions: Partial<Record<InstitutionId, AdmissionInfo>> & { schoo
   school: {
     intro: 'Ask us about seats in your child’s class. Admission opens in April, and for Class 11 after the SSLC results.',
     eligibility: [
-      { route: 'Pre-KG, LKG and UKG', detail: 'Tell us your child’s age in years and months. The office will tell you which class fits this year.' },
+      { route: 'Pre-KG, LKG and UKG', detail: 'For LKG, children must have completed 3 years of age by 31 July. For Pre-KG or UKG, tell us your child’s age in years and months and the office will guide you.' },
       { route: 'Classes 1 to 10', detail: 'Ask the office whether there is a seat in your child’s class this year.' },
       { route: 'Class 11', detail: 'After the Class 10 (SSLC) results. Maruthi offers four groups: Biology, Computer Science, Science and Arts.' },
     ],
@@ -25,6 +25,6 @@ export const admissions: Partial<Record<InstitutionId, AdmissionInfo>> & { schoo
       { title: 'Submit the form and papers', detail: 'Hand in the filled form and the papers the office asks for.' },
       { title: 'Confirm admission', detail: 'Complete the admission formalities and fee payment to confirm admission. The school then shares the start date, uniform and book lists.' },
     ],
-    note: 'Admission is subject to seat availability and the rules of the Directorate of Matriculation Schools / Directorate of School Education, Tamil Nadu.',
+    note: 'Admission is subject to seat availability and the rules of the School Education Department, Government of Tamil Nadu.',
   },
 };

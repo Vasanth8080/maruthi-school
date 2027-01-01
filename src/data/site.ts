@@ -4,17 +4,20 @@
 import type { InstitutionId } from './types';
 
 type PhoneContact = { display: string; tel: string; whatsapp: string };
-const commonContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: '919751133133' };
+// Trust office data sheet, 30 Dec 2026: separate admission calls and general enquiries/WhatsApp.
+const WHATSAPP = '919843808104';
+const commonContact: PhoneContact = { display: '+91 98438 08104', tel: '+919843808104', whatsapp: WHATSAPP };
+const admissionsContact: PhoneContact = { display: '+91 97511 33133', tel: '+919751133133', whatsapp: WHATSAPP };
 
 export const contacts = {
   general: commonContact,
   admissions: {
-    school: { ...commonContact },
-    polytechnic: { ...commonContact },
-    'college-of-education': { ...commonContact },
-    'hotel-management': { ...commonContact },
+    school: { ...admissionsContact },
+    polytechnic: { ...admissionsContact },
+    'college-of-education': { ...admissionsContact },
+    'hotel-management': { ...admissionsContact },
   } satisfies Record<InstitutionId, PhoneContact>,
-  management: { display: '+91 XXXXX XXXXX', tel: '' },
+  management: { display: '+91 84894 30400', tel: '+918489430400' },
 };
 
 export const admissionContact = (institution?: InstitutionId): PhoneContact =>
@@ -39,7 +42,7 @@ export const site = {
     'Matriculation education from Pre-KG to Class 12 near Attur, Salem, with curriculum-integrated STEM, small classes and personal attention.',
   url: 'https://maruthischool.org',
   address: {
-    lines: ['NH 79, Manivizhundhan South (PO)', 'Thalaivasal Taluk, Attur', 'Salem, Tamil Nadu 636 121'],
+    lines: ['NH 79, Manivizhundan South (PO)', 'Thalaivasal Taluk', 'Salem, Tamil Nadu 636 121'],
     geo: { lat: 11.5853293, lng: 78.7198755 },
     placeId: 'ChIJ8VIb9-h3qzsRd3va8maATks',
     mapsUrl:
@@ -48,18 +51,18 @@ export const site = {
       'https://www.google.com/maps/dir/?api=1&destination=Maruthi%20Group%20of%20Institutions&destination_place_id=ChIJ8VIb9-h3qzsRd3va8maATks',
     mapEmbed: 'https://maps.google.com/maps?q=11.5853293,78.7198755&z=16&t=m&output=embed',
   },
-  // Admissions line (also WhatsApp) plus the school office's own numbers, from the school team (Dec 2026).
+  // Admissions call line from the Trust sheet, school's own numbers from the school team (Dec 2026).
   phones: [
-    { label: 'Admissions, call or WhatsApp', display: contacts.general.display, tel: contacts.general.tel },
+    { label: 'Admissions phone', display: contacts.admissions.school.display, tel: contacts.admissions.school.tel },
     { label: 'School office', display: '+91 98438 00102', tel: '+919843800102' },
     { label: 'School office', display: '+91 98438 08107', tel: '+919843808107' },
   ],
   schoolOffice: { display: '+91 98438 00102', tel: '+919843800102' },
   /** Transport desk for all Maruthi buses (Trust office data sheet, 30 Dec 2026; same as the group site). */
   transportDesk: { display: '+91 96552 19493', tel: '+919655219493' },
-  primaryPhone: contacts.general,
+  primaryPhone: contacts.admissions.school,
   whatsapp: contacts.general.whatsapp,
-  email: 'maruthigroupofinstitution@gmail.com',
+  email: 'maruthiedutrust1995@gmail.com',
   /** The school office's own email, from the school team (Dec 2026). */
   schoolEmail: 'maruthimatric20@gmail.com',
   officeHours: 'Call the school office before you visit, and they will suggest a time.',
@@ -188,7 +191,7 @@ export const footerColumns: { heading: string; links: NavLink[]; soon?: string[]
     heading: 'Maruthi Group',
     links: [
       { label: 'Maruthi Institutions', href: 'https://maruthiinstitutions.org/' },
-      { label: 'Polytechnic College', href: 'https://maruthiinstitutions.org/polytechnic/' },
+      { label: 'Polytechnic College', href: 'https://www.maruthipolytechnic.com/' },
       { label: 'College of Education', href: 'https://maruthicollegeedu.org/' },
       { label: 'Hotel Management', href: 'https://maruthiinstitutions.org/maruthi-institute-of-hotel-management/' },
     ],

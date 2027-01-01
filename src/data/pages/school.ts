@@ -54,7 +54,7 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'What you can expect',
         cols: 3,
         items: [
-          { title: 'About 30 children in a class', text: 'The teacher can check every notebook and hear every child read.' },
+          { title: 'About 30 children in a class', text: 'Teachers have more opportunity to check notebooks and listen to children read.' },
           { title: 'Good habits', text: 'Punctuality, a neat uniform, respect for teachers and friends, and finishing work on time.' },
           { title: 'Learning by doing', text: 'Young children learn through rhymes, stories, play and hands-on work, not only by copying from the board.' },
         ],
@@ -136,7 +136,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'faq',
         title: 'Questions parents ask about Pre-KG and LKG',
         items: [
-          { q: 'Which class should my child join?', a: 'Tell us your child’s age in years and months and whether they have been to preschool. The office will tell you which class fits this year.' },
+          { q: 'Which class should my child join?', a: 'For LKG, children must have completed 3 years of age by 31 July. For Pre-KG or UKG, tell us your child’s age and whether they have attended preschool, and the office will guide you.' },
           { q: 'My child has never been away from home. Will they cope?', a: 'Most children feel shy in the first few days. Teachers help them settle gently, and you can talk to the teacher about how your child is doing.' },
           { q: 'Can we visit before deciding?', a: 'Yes. Arrange a visit with the office to see the kindergarten classrooms and meet the teachers.' },
           { q: 'Is there a school bus near us?', a: 'Maruthi has 25 listed bus routes. Find your village or town on the School Transport page, or ask the office.' },
@@ -294,7 +294,7 @@ export const schoolPages: Record<string, PageContent> = {
         cols: 3,
         items: [
           { title: 'Regular tests and revision', text: 'Students find weak topics early, practise model questions and learn from their mistakes.' },
-          { title: 'No Class 11 public exam', text: 'From 2025–26 Tamil Nadu has stopped the Class 11 public exam. The HSC certificate carries Class 12 marks.' },
+          { title: 'Class 11 examinations', text: 'The 2026–27 public examination timetable includes Class 11 only for arrear candidates from earlier years. Regular Class 11 pupils do not sit that public examination.' },
           { title: 'Class 12 public exam', text: 'Higher Secondary ends with the Tamil Nadu HSC public exam in Class 12.' },
         ],
       },
@@ -310,7 +310,7 @@ export const schoolPages: Record<string, PageContent> = {
       {
         kind: 'sources',
         items: [
-          { label: 'Directorate of Government Examinations, Tamil Nadu', href: 'https://dge.tn.gov.in/', note: 'HSC public examination and the list of subject groups' },
+          { label: 'Directorate of Government Examinations, Tamil Nadu', href: 'https://dge.tn.gov.in/timetable.html', note: 'Current HSC and SSLC public examination timetable' },
           { label: 'Directorate of Technical Education, Tamil Nadu', href: 'https://dte.tn.gov.in/', note: 'diploma lateral entry rules' },
         ],
       },
@@ -487,7 +487,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Facilities',
     description: 'Classrooms and learning spaces at Maruthi Matriculation Higher Secondary School, on the Maruthi campus on NH 79 near Attur.',
     heading: 'A calm campus, close to home',
-    lede: 'The school is part of the Maruthi campus on NH 79 at Manivizhundhan South, with spacious buildings, open grounds and its own school buses.',
+    lede: 'The school is part of the Maruthi campus on NH 79 at Manivizhundan South, with spacious buildings, open grounds and its own school buses.',
     photo: photos.schoolBuilding,
     photoFrame: 'wide',
     photoPos: '50% 55%',
@@ -600,7 +600,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Student Support',
     description: 'What happens when a child needs extra help at Maruthi School.',
     heading: 'When a child needs a little more help',
-    lede: 'Every child finds something hard at some point. With classes of about 30, teachers can notice early and give the child the time and practice they need.',
+    lede: 'Every child finds something hard at some point. Smaller classes give teachers more opportunity to notice when a child needs help and suggest additional practice.',
     photo: photos.schoolReading,
     institution: inst,
     primary: enquiry,

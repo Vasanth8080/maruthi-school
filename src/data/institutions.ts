@@ -21,7 +21,7 @@ export const institutions: Institution[] = [
     headName: { value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED', source: "School team's mock website, shared by Vasanth on 30 Dec 2026" },
     headTitle: 'Principal',
     phones: [admissionContact('school').display],
-    email: site.email,
+    email: site.schoolEmail,
   },
 ];
 
