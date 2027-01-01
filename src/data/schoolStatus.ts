@@ -44,7 +44,7 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'Is there a school bus near us?',
     a: {
-      value: `Maruthi has 25 listed bus routes. Find your village or town on the School Transport page, or call the transport desk on ${phone}.`,
+      value: `Maruthi lists 25 bus routes; 23 are shown on the School Transport page. For Bus 22 or 23, or to confirm your stop, call the transport desk on ${phone}.`,
       status: 'VERIFIED',
       source: 'Transport page',
     },
