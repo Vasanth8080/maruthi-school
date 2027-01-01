@@ -1,0 +1,97 @@
+---
+import '../styles/school-pilot.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PilotHero from './PilotHero.astro';
+import CtaBand from './CtaBand.astro';
+import { photos } from '../data/media';
+import { hostel } from '../data/hostel';
+import { site } from '../data/site';
+import type { PageContent } from '../data/pages/types';
+interface Props { page: PageContent }
+const { page } = Astro.props;
+const enquiry = {label:'Admission Enquiry',href:'/admissions/#enquire'};
+const visit = {label:'Visit the school',href:'/contact/'};
+---
+<BaseLayout title={page.title!} description={page.description} institution="school" crumbs={[{label:'Facilities & Hostel'}]} crumbsInHero noindex={page.noindex}>
+  <PilotHero label="Facilities & Hostel" eyebrow="Maruthi School · Campus" title="Space to learn, play and grow" lede="Explore the school’s own STEM lab, nursery classrooms, open campus, school transport and hostel accommodation on the Maruthi campus near Attur." photo={photos.schoolBuilding} caption="Maruthi campus and school grounds" position="50% 55%" primary={{label:'Plan a school visit',href:'/contact/'}} secondary={{label:'Hostel & transport',href:'#hostel'}} />
+  <div class="school-pilot">
+    <div class="pilot-fact-band"><div class="container"><ul class="pilot-facts">
+      <li><strong>Curriculum-integrated STEM</strong><span>Our own dedicated lab</span></li>
+      <li><strong>Separate nursery building</strong><span>Pre-KG, LKG and UKG</span></li>
+      <li><strong>Hostel & school buses</strong><span>Residential and day-school options</span></li>
+    </ul></div></div>
+
+    <section class="pilot-section" id="stem-lab" aria-labelledby="stem-heading">
+      <div class="container pilot-grid pilot-two">
+        <div>
+          <p class="pilot-kicker">Our STEM lab</p>
+          <h2 id="stem-heading">A classroom beyond the textbook</h2>
+          <p>Maruthi invested in its own STEM lab as part of regular teaching. Practical exploration helps children connect science, mathematics and technology, observe results and think through a problem.</p>
+          <p>When you visit, see the learning spaces and talk to the teachers about the practical activities appropriate for your child’s class.</p>
+          <a class="link-arrow" href="/academics/">See how children learn at Maruthi</a>
+        </div>
+        <article class="pilot-panel pilot-panel--navy on-dark">
+          <p class="pilot-kicker">How practical learning works</p>
+          <ol class="pilot-flow">
+            <li><div><strong>Ask and investigate</strong><span>Connect a familiar question to the science or maths idea behind it.</span></div></li>
+            <li><div><strong>Build and test</strong><span>Observe a result, consider what changed and try another approach.</span></div></li>
+            <li><div><strong>Explain and apply</strong><span>Use your own words to describe what happened, then apply the idea to a different problem.</span></div></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="pilot-section pilot-album" aria-labelledby="campus-heading">
+      <div class="container">
+        <p class="pilot-kicker">The campus in pictures</p>
+        <h2 id="campus-heading">Everyday school life</h2>
+        <p class="pilot-intro">The school has its own building and nursery block on the shared Maruthi campus at Manivizhundan South, beside NH 79.</p>
+        <div class="pilot-gallery">
+          <figure class="pilot-gallery-main"><img src={photos.campusGround.src} alt={photos.campusGround.alt} width="1200" height="750" loading="lazy" decoding="async"/><figcaption>Campus sports ground</figcaption></figure>
+          <figure><img src={photos.nurseryBuilding.src} alt={photos.nurseryBuilding.alt} width="1200" height="750" loading="lazy" decoding="async"/><figcaption>Nursery building</figcaption></figure>
+          <figure><img src={photos.kgRoom.src} alt={photos.kgRoom.alt} width="1200" height="750" loading="lazy" decoding="async"/><figcaption>Kindergarten classroom</figcaption></figure>
+          <figure><img src={photos.yogaDay.src} alt={photos.yogaDay.alt} width="1200" height="750" loading="lazy" decoding="async"/><figcaption>Pupils taking part in Yoga Day</figcaption></figure>
+          <figure><img src={photos.buses.src} alt={photos.buses.alt} width="1200" height="750" loading="lazy" decoding="async"/><figcaption>Maruthi school and college buses</figcaption></figure>
+        </div>
+        <a class="link-arrow" href="/activities-sports/">Activities and sports</a>
+      </div>
+    </section>
+
+    <section class="pilot-section pilot-tint" id="hostel" aria-labelledby="hostel-heading">
+      <div class="container">
+        <p class="pilot-kicker">Living and travelling to school</p>
+        <h2 id="hostel-heading">Hostel and transport</h2>
+        <div class="pilot-dual" style="margin-top:1.2rem">
+          <article>
+            <h3>Hostel accommodation</h3>
+            <p>{hostel.school} {hostel.separate}</p>
+            <p>For a residential admission, the school admissions office can help with availability and arrangements for your child’s class.</p>
+            <a class="link-arrow" href="/admissions/#enquire">Ask about residential admission</a>
+          </article>
+          <article id="transport">
+            <h3>School bus service</h3>
+            <p>Maruthi runs buses to nearby towns and villages. Check your area on the route finder, then call the transport desk to confirm your pickup stop.</p>
+            <a class="link-arrow" href="/transport/#routes">Find your village or town</a>
+            <p>Transport desk: <a class="pilot-inline-link" href={`tel:${site.transportDesk.tel}`}>{site.transportDesk.display}</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot-section" aria-labelledby="planning-heading">
+      <div class="container pilot-dual">
+        <article>
+          <h2 id="planning-heading">Plan your visit</h2>
+          <p>NH 79, Manivizhundan South (PO), Thalaivasal Taluk, Salem, Tamil Nadu 636 121.</p>
+          <a class="link-arrow" href="/contact/">Contact and directions</a>
+        </article>
+        <article>
+          <h3>School information and documents</h3>
+          <p>Recognition, statutory documents and published school information are kept together on the disclosures page.</p>
+          <a class="link-arrow" href="/mandatory-disclosure/">Mandatory disclosures</a>
+        </article>
+      </div>
+    </section>
+  </div>
+  <CtaBand headline="Come and experience the school" primary={enquiry} secondary={visit} />
+</BaseLayout>

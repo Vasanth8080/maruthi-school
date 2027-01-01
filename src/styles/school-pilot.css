@@ -1,0 +1,102 @@
+/* Pilot-only editorial system. Existing homepage, navigation, page tokens and CMS presentation remain unchanged. */
+.school-pilot .pilot-section { padding-block:clamp(2rem,1.45rem + 2.3vw,3.5rem); }
+.school-pilot .pilot-section + .pilot-section { border-top:1px solid var(--line); }
+.school-pilot .pilot-tint {background:var(--paper-2)}
+.school-pilot .pilot-album {background:var(--school-album)}
+.school-pilot .pilot-kicker {font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--mint-ink);margin-bottom:.45rem}
+.school-pilot h2{font-size:clamp(1.75rem,1.42rem + 1.2vw,2.65rem);letter-spacing:-.02em;line-height:1.2;margin:0 0 .5rem;text-wrap:balance}
+.school-pilot h3{font-size:1.2rem;line-height:1.25;margin:0 0 .4rem}
+.school-pilot .pilot-intro{max-width:56rem;color:var(--ink-2);margin:0 0 1.25rem}
+.school-pilot .pilot-section p:last-child{margin-bottom:0}
+.school-pilot .pilot-grid{display:grid;gap:clamp(1.1rem,2.4vw,2rem);align-items:start}
+.school-pilot .pilot-grid>*{min-width:0}
+.school-pilot .pilot-two{grid-template-columns:1fr}
+.school-pilot .pilot-figure{margin:0}
+.school-pilot .pilot-figure figcaption{color:var(--ink-3);font-size:.86rem;line-height:1.45;margin:.5rem 0 0}
+.school-pilot .pilot-photo{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r)}
+.school-pilot .pilot-facts{margin:0;padding:0;list-style:none;display:grid;gap:0}
+.school-pilot .pilot-facts li{display:grid;gap:.12rem;padding:1rem .1rem;border-bottom:1px solid var(--line-2);min-width:0}
+.school-pilot .pilot-facts li:last-child{border-bottom:0}
+.school-pilot .pilot-facts strong{font-size:1.25rem;line-height:1.2;color:var(--vest-deep)}
+.school-pilot .pilot-facts span{font-size:.94rem;color:var(--ink-2);line-height:1.45}
+.school-pilot .pilot-fact-band{background:var(--paper-2);border-bottom:1px solid var(--line)}
+.school-pilot .pilot-flow{list-style:none;counter-reset:pilot-step;padding:0;margin:1rem 0 0;display:grid;gap:.8rem}
+.school-pilot .pilot-flow li{counter-increment:pilot-step;display:grid;grid-template-columns:2rem 1fr;gap:.6rem;align-items:start;padding:.65rem 0;border-bottom:1px solid var(--line);line-height:1.4}
+.school-pilot .pilot-flow li:last-child{border:0}
+.school-pilot .pilot-flow li:before{content:counter(pilot-step,decimal-leading-zero);font-weight:700;color:var(--mint-ink);font-size:1.05rem;line-height:1.4}
+.school-pilot .pilot-flow li strong{display:block;font-size:1rem;color:var(--vest-deep)}
+.school-pilot .pilot-flow li span{color:var(--ink-2);font-size:1rem}
+.school-pilot .pilot-panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:clamp(1.15rem,2.5vw,1.8rem);min-width:0}
+.school-pilot .pilot-panel--navy{background:var(--vest-deep);color:white;border:0}
+.school-pilot .pilot-panel--navy h2,.school-pilot .pilot-panel--navy h3{color:white}
+.school-pilot .pilot-panel--navy .pilot-kicker{color:var(--mint)}
+.school-pilot .pilot-panel--navy p,.school-pilot .pilot-panel--navy .pilot-figcaption{color:var(--lc-text)}
+.school-pilot .pilot-panel--navy a:not(.btn){color:var(--mint-2)}
+.school-pilot .pilot-panel--navy .pilot-flow li{border-color:#566584}
+.school-pilot .pilot-panel--navy .pilot-flow li:before{color:var(--mint)}
+.school-pilot .pilot-panel--navy .pilot-flow li strong{color:white}
+.school-pilot .pilot-panel--navy .pilot-flow li span{color:var(--lc-text)}
+.school-pilot .pilot-ruled{list-style:none;margin:1rem 0 0;padding:0;display:grid;gap:0 2rem}
+.school-pilot .pilot-ruled li{padding:1rem 0;border-top:1px solid var(--line-2);min-width:0}
+.school-pilot .pilot-ruled p{margin:0;color:var(--ink-2);line-height:1.5}
+.school-pilot .pilot-ruled h3{color:var(--vest-deep)}
+.school-pilot .pilot-jumps{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.3rem}
+.school-pilot .pilot-jumps a{display:inline-flex;min-height:44px;align-items:center;font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.school-pilot .pilot-inline-link{font-weight:700}
+.school-pilot .pilot-quiet{font-size:.875rem;line-height:1.55;color:var(--ink-3);margin-top:1rem;max-width:65rem}
+.school-pilot .pilot-quiet a{overflow-wrap:anywhere}
+.school-pilot .pilot-stage{list-style:none;margin:1.1rem 0 0;padding:0;border-top:1px solid var(--line-2);display:grid}
+.school-pilot .pilot-stage li{min-width:0;border-bottom:1px solid var(--line-2)}
+.school-pilot .pilot-stage a{display:grid;gap:.35rem;height:100%;padding:1rem .75rem 1rem 0;min-height:100px;color:var(--ink);text-decoration:none}
+.school-pilot .pilot-stage a:hover strong{text-decoration:underline;text-underline-offset:.18em}
+.school-pilot .pilot-stage .range{font-size:.85rem;color:var(--mint-ink);font-weight:700}
+.school-pilot .pilot-stage strong{font-size:1.18rem;color:var(--vest)}
+.school-pilot .pilot-stage .detail{font-size:.94rem;color:var(--ink-2);line-height:1.4}
+.school-pilot .pilot-stage .arrow{color:var(--vest);font-size:1rem;font-weight:700}
+.school-pilot .pilot-gallery{display:grid;gap:1rem}
+.school-pilot .pilot-gallery figure{margin:0;min-width:0}
+.school-pilot .pilot-gallery figure img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:var(--r)}
+.school-pilot .pilot-gallery figure figcaption{font-size:.86rem;color:var(--ink-3);margin-top:.4rem;line-height:1.35}
+.school-pilot .pilot-heading-row{display:grid;gap:.3rem}
+.school-pilot .pilot-enrol{border-top:1px solid var(--line-2);margin-top:1rem}
+.school-pilot .pilot-enrol article{padding:1.15rem 0;border-bottom:1px solid var(--line-2);display:grid;gap:.7rem;align-items:start;min-width:0}
+.school-pilot .pilot-enrol article h3{margin:0;color:var(--vest-deep)}
+.school-pilot .pilot-enrol article p{margin:0;color:var(--ink-2);line-height:1.5}
+.school-pilot .pilot-enrol article nav{display:grid;justify-items:start;gap:.15rem}
+.school-pilot .pilot-enrol article nav a{display:flex;min-height:44px;align-items:center;font-size:.94rem;font-weight:700}
+.school-pilot .pilot-enrol article .pilot-entry{color:var(--mint-ink);font-size:.82rem;font-weight:700;letter-spacing:.035em;display:block;margin-bottom:.2rem}
+.school-pilot .pilot-dual{display:grid;gap:1.25rem}
+.school-pilot .pilot-dual article + article{border-top:1px solid var(--line-2);padding-top:1.25rem}
+.school-pilot .pilot-dual article p{margin:0 0 .5rem}
+.school-pilot .pilot-plain-list{margin:.5rem 0 0;padding-left:1.1rem;color:var(--ink-2)}
+.school-pilot .pilot-plain-list li{margin-bottom:.4rem}
+@media(min-width:600px){
+ .school-pilot .pilot-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .school-pilot .pilot-facts li{border-bottom:0;border-right:1px solid var(--line-2);padding:.9rem 1.1rem}
+ .school-pilot .pilot-facts li:first-child{padding-left:0}
+ .school-pilot .pilot-facts li:last-child{border-right:0}
+ .school-pilot .pilot-ruled{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .school-pilot .pilot-stage{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .school-pilot .pilot-stage li:nth-child(odd){border-right:1px solid var(--line-2)}
+ .school-pilot .pilot-stage li:nth-child(even) a{padding-left:1rem}
+ .school-pilot .pilot-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:900px){
+ .school-pilot .pilot-two{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+ .school-pilot .pilot-two--reverse{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+ .school-pilot .pilot-stage{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .school-pilot .pilot-stage li{border-right:1px solid var(--line-2)}
+ .school-pilot .pilot-stage li:last-child{border-right:0}
+ .school-pilot .pilot-stage li:not(:first-child) a{padding-left:1rem}
+ .school-pilot .pilot-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .school-pilot .pilot-gallery .pilot-gallery-main{grid-column:span 2;align-self:start}
+ .school-pilot .pilot-gallery .pilot-gallery-main img{aspect-ratio:calc(32 / 9);object-fit:cover}
+ .school-pilot .pilot-enrol article{grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,.9fr);gap:1.5rem}
+ .school-pilot .pilot-dual{grid-template-columns:repeat(2,minmax(0,1fr));gap:2rem}
+ .school-pilot .pilot-dual article+article{border-top:0;border-left:1px solid var(--line-2);padding:0 0 0 2rem}
+}
+@media(max-width:479px){
+ .school-pilot .pilot-section{padding-block:1.8rem}
+ .school-pilot .pilot-facts li{padding:.75rem 0}
+ .school-pilot .pilot-stage a{min-height:0;padding:.85rem 0}
+}

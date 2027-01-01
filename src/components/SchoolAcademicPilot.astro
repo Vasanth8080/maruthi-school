@@ -1,0 +1,114 @@
+---
+import '../styles/school-pilot.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PilotHero from './PilotHero.astro';
+import CtaBand from './CtaBand.astro';
+import { photos } from '../data/media';
+import { schoolDecisionStages } from '../data/schoolDecisions';
+import type { PageContent } from '../data/pages/types';
+interface Props { page: PageContent }
+const { page } = Astro.props;
+const enquiry = {label:'Admission Enquiry',href:'/admissions/#enquire'};
+const visit = {label:'Visit the school',href:'/contact/'};
+const stageDetails = [
+  'Play, stories, early language, number sense and handwriting.',
+  'Read with understanding, write clearly and learn mathematics through examples.',
+  'Subject depth, practical STEM and life skills; steady preparation for SSLC.',
+  'Choose a subject group, develop independent study habits and prepare for HSC.',
+];
+const domains = [
+  {title:'English communication',text:'Listen to stories, discuss what they mean, read independently and write in your own words.'},
+  {title:'Mathematics',text:'Work with objects and pictures before moving to calculations and symbols. Learn why a method works.'},
+  {title:'Science and STEM',text:'Connect scientific ideas with observation, practical exploration and problem-solving in the STEM lab.'},
+  {title:'Culture and society',text:'Relate social learning to Indian heritage, values, communities and daily experience.'},
+  {title:'Technology',text:'Build age-appropriate digital literacy, logical thinking and responsible use of technology.'},
+  {title:'Life skills and exam preparation',text:'Practise collaboration and decision-making in Classes 6–8; develop structured revision and written exam skills in Classes 9–12.'},
+];
+---
+<BaseLayout title={page.title!} description={page.description} institution="school" crumbs={[{label:'Academics'}]} crumbsInHero noindex={page.noindex}>
+  <PilotHero label="Academics" eyebrow="Maruthi School · Academics & STEM" title="The Maruthi learning experience" lede="Understand the idea, put it into practice and explain what you have learnt. Our dedicated STEM lab and academic enrichment complement the Matriculation curriculum from Pre-KG to Class 12." photo={photos.schoolReading} primary={enquiry} secondary={{label:'Explore learning stages',href:'#learning-stages'}} />
+  <div class="school-pilot">
+    <div class="pilot-fact-band"><div class="container"><ul class="pilot-facts">
+      <li><strong>Matriculation</strong><span>Tamil Nadu curriculum, SSLC and HSC preparation</span></li>
+      <li><strong>Our own STEM lab</strong><span>Practical learning integrated into lessons</span></li>
+      <li><strong>About 30</strong><span>Children in a class for personal attention</span></li>
+    </ul></div></div>
+
+    <section class="pilot-section" aria-labelledby="stem-learning">
+      <div class="container pilot-grid pilot-two">
+        <div>
+          <p class="pilot-kicker">Learn by understanding</p>
+          <h2 id="stem-learning">Science and mathematics, brought to life</h2>
+          <p>Maruthi made an early investment in a dedicated STEM lab to connect classroom learning with practical exploration. Students can observe, investigate and explain ideas rather than only repeat a learnt answer.</p>
+          <figure class="pilot-figure">
+            <img class="pilot-photo" src={photos.kgRoom.src} alt={photos.kgRoom.alt} width="1200" height="750" loading="lazy" decoding="async" />
+            <figcaption>A Maruthi kindergarten classroom.</figcaption>
+          </figure>
+          <p><a class="link-arrow" href="/facilities/#stem-lab">Explore the STEM lab and campus</a></p>
+        </div>
+        <article class="pilot-panel pilot-panel--navy on-dark">
+          <p class="pilot-kicker">An illustrative lesson</p>
+          <h3>From a number to an idea</h3>
+          <p>One way a child might explore a mathematics concept:</p>
+          <ol class="pilot-flow">
+            <li><div><strong>Start with something familiar</strong><span>Compare groups of objects to see a number relationship.</span></div></li>
+            <li><div><strong>Try a method</strong><span>Draw what you observe, then represent it with a mathematical expression.</span></div></li>
+            <li><div><strong>Explain the answer</strong><span>Talk through why the method works, not only the final answer.</span></div></li>
+            <li><div><strong>Apply it again</strong><span>Use the same idea in another problem and see what needs more practice.</span></div></li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="pilot-section pilot-tint" id="learning-stages" aria-labelledby="stage-heading">
+      <div class="container">
+        <p class="pilot-kicker">Pre-KG to Class 12</p>
+        <h2 id="stage-heading">What learning looks like at each stage</h2>
+        <p class="pilot-intro">As children grow, attention shifts from early foundations to subject understanding, independent study and preparation for public examinations.</p>
+        <ul class="pilot-stage">
+          {schoolDecisionStages.map((stage, i) => <li><a href={stage.path}><span class="range">{stage.range}</span><strong>{stage.name}</strong><span class="detail">{stageDetails[i]}</span><span class="arrow">Explore stage →</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pilot-section" aria-labelledby="subjects-heading">
+      <div class="container">
+        <p class="pilot-kicker">Academic enrichment</p>
+        <h2 id="subjects-heading">More than remembering the textbook</h2>
+        <p class="pilot-intro">Each subject offers a different way to connect knowledge to everyday life, while following the prescribed curriculum.</p>
+        <ul class="pilot-ruled">
+          {domains.map(d => <li><h3>{d.title}</h3><p>{d.text}</p></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="pilot-section pilot-album" id="teacher-development" aria-labelledby="teacher-heading">
+      <div class="container pilot-grid pilot-two pilot-two--reverse">
+        <figure class="pilot-figure">
+          <img class="pilot-photo" src={photos.parentsMeeting.src} alt={photos.parentsMeeting.alt} width="1200" height="750" loading="lazy" decoding="async" />
+          <figcaption>Parents attending a meeting at Maruthi.</figcaption>
+        </figure>
+        <div>
+          <p class="pilot-kicker">Teaching & feedback</p>
+          <h2 id="teacher-heading">Teachers notice how a child learns</h2>
+          <p>Lessons begin with a clear goal. Purposeful questions, activities and feedback help children understand what they have learnt and what to practise next. Teacher development and lesson resources support this approach.</p>
+          <p>Regular written work, unit tests and revision show students and parents where progress is being made. Clear handwriting matters at every stage, including the public examinations.</p>
+          <a class="link-arrow" href="/parents/">How parents can follow progress</a>
+          <p class="pilot-quiet">Maruthi’s full KG–Class 12 enrichment programme is supported by <a href="https://imatriq.com/" target="_blank" rel="noopener">i-Matriq</a>, part of <a href="https://discoverlearning.in/" target="_blank" rel="noopener">Discover Learning</a>. This partnership supports curriculum resources, student programmes, teacher development and assessment.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pilot-section" aria-labelledby="curriculum-heading">
+      <div class="container">
+        <h2 id="curriculum-heading">Curriculum and examination information</h2>
+        <p>Official sources for Tamil Nadu curriculum and public examination information:</p>
+        <ul class="pilot-jumps">
+          <li><a href="https://tnschools.gov.in/" target="_blank" rel="noopener">Tamil Nadu School Education Department</a></li>
+          <li><a href="https://dge.tn.gov.in/" target="_blank" rel="noopener">Directorate of Government Examinations</a></li>
+        </ul>
+      </div>
+    </section>
+  </div>
+  <CtaBand headline="Questions about your child’s class?" primary={enquiry} secondary={visit} />
+</BaseLayout>

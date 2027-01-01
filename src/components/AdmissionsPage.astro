@@ -1,110 +1,84 @@
 ---
+import '../styles/school-pilot.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from './PageHero.astro';
-import Section from './Section.astro';
+import PilotHero from './PilotHero.astro';
 import EnquiryForm from './EnquiryForm.astro';
 import ContactBlock from './ContactBlock.astro';
 import { admissions } from '../data/admissions';
 import { institutionById } from '../data/institutions';
 import { photos } from '../data/media';
 import { schoolEnquiryHref } from '../data/schoolDecisions';
-import { hostel, hostelFor } from '../data/hostel';
-
-interface Props {
-  secondary?: { label: string; href: string };
-}
+import { hostel } from '../data/hostel';
+import { site } from '../data/site';
+interface Props {secondary?: {label: string; href: string}}
 const { secondary } = Astro.props;
 const inst = institutionById('school');
 const a = admissions.school;
-const photo = photos.parentsMeeting;
+const visit = {label:'Visit the school',href:'/contact/'};
 ---
+<BaseLayout title="Admissions" description={`How to join ${inst.officialName}: eligibility, documents and admission steps.`} institution="school" crumbs={[{label:'Admissions'}]} crumbsInHero>
+  <PilotHero label="Admissions" eyebrow="Maruthi School · Admissions" title="Find the right starting point for your child" lede="From the first day of kindergarten to the choice of subject group after Class 10, we can help you understand the admission process." photo={photos.parentsMeeting} caption="Parents attending a meeting at Maruthi" primary={{label:'Admission Enquiry',href:'#enquire'}} secondary={visit}/>
+  <div class="school-pilot">
+    <div class="pilot-fact-band"><div class="container"><ul class="pilot-facts">
+      <li><strong>April</strong><span>Usual admission opening period</span></li>
+      <li><strong>Class 11</strong><span>Admission after SSLC results</span></li>
+      <li><strong>Pre-KG to Class 12</strong><span>Matriculation schooling</span></li>
+    </ul></div></div>
 
-<BaseLayout
-  title="Admissions"
-  description={`How to join ${inst.officialName}: eligibility, documents and admission steps.`}
-  institution="school"
-  crumbs={[{ label: 'Admissions' }]}
->
-  <PageHero
-    title="How to join the school"
-    lede={a.intro}
-    primary={{ label: 'Admission Enquiry', href: '#enquire' }}
-    image={photo.src}
-    imageAlt={photo.alt}
-  />
+    <section class="pilot-section" id="eligibility" aria-labelledby="eligibility-title">
+      <div class="container">
+        <p class="pilot-kicker">Choose the appropriate class</p>
+        <h2 id="eligibility-title">Who can apply?</h2>
+        <div class="pilot-enrol">
+          {a.eligibility.map((e,i)=><article>
+            <div><span class="pilot-entry">{i===0?'Early years':i===1?'Primary & secondary':'Higher secondary'}</span><h3>{e.route}</h3></div>
+            <div><p set:html={e.detail}/><p><a href={i===0?'/kindergarten/':i===1?'/academics/#learning-stages':'/higher-secondary/#subject-groups'}>{i===0?'Kindergarten learning':i===1?'Explore the learning stages':'Explore the four subject groups'}</a></p></div>
+            <nav aria-label={`Enquire about ${e.route}`}>
+              {i===1 && <><a href={schoolEnquiryHref('Classes 1–5')}>Enquire: Classes 1–5</a><a href={schoolEnquiryHref('Classes 6–10')}>Enquire: Classes 6–10</a></>}
+              {i!==1 && <a href={schoolEnquiryHref(i===0?'Pre-KG / LKG / UKG':'Class 11')}>{i===0?'Enquire: Kindergarten':'Enquire: Class 11'}</a>}
+            </nav>
+          </article>)}
+        </div>
+        <p class="pilot-quiet">{a.note}</p>
+      </div>
+    </section>
 
-  <Section tight id="eligibility" title="Who can apply">
-    <div class="admission-options">
-      {a.eligibility.map((e, i) => (
-        <article>
-          <h3>{e.route}</h3>
-          <p set:html={e.detail} />
-          <div class="admission-links">
-            {i === 0 && <a href="/kindergarten/">Kindergarten learning</a>}
-            {i === 1 && <><a href="/primary/">Primary (1–5)</a><a href="/middle-secondary/">Middle & Secondary (6–10)</a></>}
-            {i === 2 && <a href="/higher-secondary/#subject-groups">Explore the four groups</a>}
-            <a class="ask" href={schoolEnquiryHref(i === 0 ? 'Pre-KG / LKG / UKG' : i === 2 ? 'Class 11' : undefined)}>{i === 0 ? 'Ask about kindergarten' : i === 1 ? 'Ask about Classes 1–10' : 'Ask about Class 11'}</a>
+    <section class="pilot-section pilot-tint" aria-labelledby="steps-title">
+      <div class="container pilot-grid pilot-two">
+        <div>
+          <p class="pilot-kicker">A simple process</p>
+          <h2 id="steps-title">From enquiry to joining</h2>
+          <ol class="pilot-flow">
+            {a.steps.map(s=><li><div><strong>{s.title}</strong><span>{s.detail}</span></div></li>)}
+          </ol>
+        </div>
+        <aside class="pilot-panel">
+          <h3>Before you visit</h3>
+          <p>Tell us the class you are considering and your child’s age. Collect the application form and its document list from the school office.</p>
+          <p>Class-wise fee information is provided in writing. The Trust considers fee concessions case by case.</p>
+          <a class="link-arrow" href="/mandatory-disclosure/">School information and disclosures</a>
+          <h3 style="margin-top:1.2rem">Hostel and transport</h3>
+          <p>{hostel.school} {hostel.separate}</p>
+          <a class="link-arrow" href={hostel.href}>Hostel arrangements</a>
+          <p>For transport, <a href="/transport/#routes">find your bus route</a> or call <a href={`tel:${site.transportDesk.tel}`}>{site.transportDesk.display}</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="pilot-section pilot-album" id="enquire" aria-labelledby="enquire-heading">
+      <div class="container">
+        <p class="pilot-kicker">Speak to admissions</p>
+        <h2 id="enquire-heading">Make an admission enquiry</h2>
+        <p class="pilot-intro">Prepare a WhatsApp enquiry here, then send it in WhatsApp. You can also call the admissions office directly.</p>
+        <div class="pilot-grid pilot-two">
+          <div><EnquiryForm /></div>
+          <div>
+            <ContactBlock heading="School Admissions Office" institutionName={inst.officialName} />
+            <a class="link-arrow" href="/contact/">Directions to the school</a>
+            {secondary && <p><a class="link-arrow" href={secondary.href}>{secondary.label}</a></p>}
           </div>
-        </article>
-      ))}
-    </div>
-    <p class="fine">{a.note}</p>
-  </Section>
-
-  <Section variant="alt" title="Admission steps">
-    <div class="split">
-      <ol class="steps">
-        {a.steps.map((s) => <li><strong>{s.title}</strong><span>{s.detail}</span></li>)}
-      </ol>
-      <div class="card card--panel">
-        <h3>Documents for admission</h3>
-        <ul class="checklist">{a.documents.map((d) => <li>{d}</li>)}</ul>
-        <h3 class="fees-h">Fees</h3>
-        <p class="fees">Fees differ by class. Ask the school office for current fees in writing. For transport fees, <a href="/transport/#routes">find your village or town</a> and contact the transport desk.</p>
-        <p class="fees">The Trust considers fee concessions case by case.</p>
-        <h3 class="fees-h">Hostel accommodation</h3>
-        <p class="fees">{hostelFor('school')} <a href={hostel.href}>View hostel arrangements</a> and ask the admissions office to confirm availability, fees and residency details.</p>
+        </div>
       </div>
-    </div>
-  </Section>
-
-  <Section id="enquire" title="Make an admission enquiry" intro="Prepare a WhatsApp enquiry here, then send it in WhatsApp to contact the admissions office.">
-    <div class="split">
-      <div><EnquiryForm /></div>
-      <div>
-        <ContactBlock heading="School Admissions Office" institutionName={inst.officialName} />
-        {secondary && <p style="margin-top:1rem"><a class="link-arrow" href={secondary.href}>{secondary.label}</a></p>}
-      </div>
-    </div>
-  </Section>
+    </section>
+  </div>
 </BaseLayout>
-
-<style>
-  .admission-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
-  .admission-options article{border:1px solid var(--line);border-radius:var(--r-lg);padding:1.3rem;background:var(--paper-2);display:flex;flex-direction:column;gap:.65rem;min-width:0}
-  .admission-options h3{margin:0;font-size:1.2rem;line-height:1.25}
-  .admission-options p{color:var(--ink-2);margin:0;font-size:.94rem}
-  .admission-links{display:flex;flex-direction:column;gap:.25rem;margin-top:auto}
-  .admission-links a{min-height:44px;display:flex;align-items:center;font-size:.87rem;font-weight:600;text-underline-offset:.2em;color:var(--vest)}
-  .admission-links .ask{font-weight:700}
-  @media(max-width:760px){.admission-options{grid-template-columns:1fr;gap:.65rem}.admission-options article{padding:1rem}.admission-options h3{font-size:1.1rem}}
-
-  .fees-h {
-    margin-top: 1.5rem;
-  }
-  .fees {
-    margin: 0;
-    color: var(--ink-2);
-  }
-  .fine {
-    margin-top: 1rem;
-    font-size: var(--fs-xs);
-    color: var(--ink-3);
-    max-width: 48rem;
-  }
-  @media (min-width: 900px) {
-    :global(#enquire .split) {
-      grid-template-columns: 7fr 5fr;
-    }
-  }
-</style>
