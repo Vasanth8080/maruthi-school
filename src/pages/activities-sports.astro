@@ -1,0 +1,10 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import { schoolPages } from '../data/pages/school';
+import { publicArticles } from '../content/public-repository';
+import { publicHeaders } from '../content/public-api';
+export const prerender = false;
+publicHeaders(Astro.response);
+const news = await publicArticles(6);
+---
+<ContentPage page={schoolPages['activities-sports']!} news={news} />

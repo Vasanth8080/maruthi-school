@@ -19,14 +19,18 @@ import { institutionById } from '../data/institutions';
 import { downloads } from '../data/records';
 import BusRoutes from './BusRoutes.astro';
 import { getPublishedEditorial } from '../content/repository';
+import { selectArticles, selectPeople, type Snapshot } from '../content/public-repository';
+import type { EditorialItem, PersonRecord } from '../content/types';
 import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 import { isPublishable, publishable, showPending } from '../lib/verify';
 import type { PageContent } from '../data/pages/types';
 
 interface Props {
   page: PageContent;
+  news?: Snapshot<EditorialItem>;
+  leadership?: Snapshot<PersonRecord>;
 }
-const { page } = Astro.props;
+const { page, news, leadership } = Astro.props;
 const inst = institutionById(page.institution ?? 'school');
 const phone = contextualContact(page.path);
 const contactInstitution = enquiryInstitution(page.path);
@@ -76,6 +80,16 @@ const cta = page.cta ?? {
       };
       switch (b.kind) {
         case 'prose':
+          // The historical Principal's Desk prose is retained without CMS configuration.
+          // When connected, only the current approved Principal can fill this section.
+          if (page.path === '/about/' && b.title === 'From the Principal’s Desk' && leadership?.source === 'api') {
+            const heads = selectPeople(leadership.items, ['Principal'], 1);
+            return heads.length ? (
+              <Section {...head}>
+                <div class="prose">{heads[0]?.message?.map(p => <p>{p}</p>)}<p>{[heads[0]?.name, heads[0]?.qualification, heads[0]?.role].filter(Boolean).join(', ')}</p></div>
+              </Section>
+            ) : null;
+          }
           return (
             <Section {...head}>
               <div class="prose">{b.paras.map((p) => <p set:html={p} />)}</div>
@@ -300,11 +314,12 @@ const cta = page.cta ?? {
             </Section>
           );
         case 'editorial': {
-          const has = getPublishedEditorial({ institution: b.institution, kinds: b.kinds, limit: 1 }).length > 0;
+          const items = news ? selectArticles(news.items, b.kinds, b.limit ?? 12) : getPublishedEditorial({ institution: b.institution, kinds: b.kinds, limit: b.limit ?? 12 });
+          const has = items.length > 0;
           if (!has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
           return (
             <Section {...head}>
-              {has ? <EditorialList institution={b.institution} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
+              {has ? <EditorialList institution={b.institution} items={items} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
               <NeedNotes ids={b.needs} />
             </Section>
           );

@@ -1,5 +1,6 @@
 ---
 import type { InstitutionId } from '../data/types';
+import type { PersonRecord } from '../content/types';
 import { getCurrentPeople } from '../content/repository';
 
 interface Props {
@@ -7,9 +8,10 @@ interface Props {
   roles?: ('Chairman' | 'Secretary' | 'Treasurer' | 'Correspondent' | 'Principal' | 'Head of Institute' | 'Faculty' | 'Management')[];
   limit?: number;
   emptyText?: string;
+  items?: PersonRecord[];
 }
-const { institution, roles, limit, emptyText } = Astro.props;
-let people = getCurrentPeople({ institution, roles });
+const { institution, roles, limit, emptyText, items } = Astro.props;
+let people = items ?? getCurrentPeople({ institution, roles });
 if (typeof limit === 'number') people = people.slice(0, limit);
 ---
 

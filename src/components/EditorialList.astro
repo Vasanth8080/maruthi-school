@@ -1,4 +1,5 @@
 ---
+import type { EditorialItem } from '../content/types';
 import type { InstitutionId } from '../data/types';
 import { getPublishedEditorial } from '../content/repository';
 import { institutionById } from '../data/institutions';
@@ -9,11 +10,12 @@ interface Props {
   kinds?: ('news' | 'event' | 'achievement' | 'placement' | 'announcement')[];
   /** Leave a story out, for "more news" on its own page. */
   exclude?: string;
+  items?: EditorialItem[];
   /** Name the institution on each card; off where the page already says it. */
   showInstitution?: boolean;
 }
 const { institution, limit = 3, kinds, exclude, showInstitution = true } = Astro.props;
-const items = getPublishedEditorial({ institution, kinds })
+const items = (Astro.props.items ?? getPublishedEditorial({ institution, kinds }))
   .filter((item) => item.slug !== exclude)
   .slice(0, limit);
 const from = (id: InstitutionId | 'group') => (id === 'group' ? 'All institutions' : institutionById(id).shortName);

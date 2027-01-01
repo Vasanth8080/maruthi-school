@@ -475,7 +475,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'editorial',
         title: 'Latest from the school',
         institution: inst,
-        kinds: ['event', 'achievement', 'news'],
+        kinds: ['event', 'achievement', 'news', 'announcement', 'placement'],
         limit: 6,
         emptyText: 'School news and event photos will appear here as they are published.',
       },

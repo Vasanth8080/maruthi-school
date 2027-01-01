@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "maruthi-school-preview",
+  "main": "./src/cloudflare-preview.mjs",
+  "compatibility_date": "2026-12-31",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  "services": [{ "binding": "CONTENT_DESK", "service": "maruthi-content-desk-staging" }],
+  "vars": {
+    "MARUTHI_CONTENT_API_URL": "https://maruthi-content-desk-staging.maruthi-content-worker.workers.dev"
+  }
+}
