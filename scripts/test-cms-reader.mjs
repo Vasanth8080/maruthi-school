@@ -19,6 +19,8 @@ const base = () => ({ id:'school-test', slug:'fixture-event', state:'published',
   images:[{src:`${origin}/api/v1/media/fixture-photo`,alt:'Synthetic image'}], reviewNote:'PRIVATE_EVIDENCE_SENTINEL' });
 const head = () => ({id:'head-fixture',institution:'school',role:'Principal',name:revision === 1 ? 'Synthetic Principal' : 'New Synthetic Principal',state:'published',verification:'VERIFIED',message:['Synthetic principal message.']});
 const circular = () => ({ id:'circular-fixture',institution:'school',slug:'fixture-circular',kind:'circular',title:'Synthetic circular',summary:'A school circular',body:['Synthetic PDF notice'],publishedAt:stamp,updatedAt:stamp,state:'published',verification:'VERIFIED',attachments:[{src:`${origin}/api/v1/media/fixture-pdf`,name:'Notice PDF',mimeType:'application/pdf'}]});
+const sharedEvent = () => ({...base(),id:'shared-event',slug:'shared-event',institution:'group',distribution:'shared',title:'Shared event across all websites'});
+const sharedNotice = () => ({...circular(),id:'shared-notice',slug:'shared-notice',institution:'group',distribution:'shared',title:'Shared notice across all websites'});
 const fixture = createServer((req,res) => {
   requests += 1;
   const url = new URL(req.url,origin);
@@ -28,10 +30,13 @@ const fixture = createServer((req,res) => {
   if (state === 'outage' || state === 'auth') return send(state === 'auth' ? 401 : 503, { error:'synthetic' });
   if (url.pathname.endsWith('/foreign')) return send(200,{item:{...base(),slug:'foreign',institution:'polytechnic'}});
   if (url.pathname.endsWith('/draft')) return send(200,{item:{...base(),slug:'draft',state:'draft'}});
+  if (url.pathname.endsWith('/shared-event')) return state==='withdrawn'?send(404,{}):send(200,{item:sharedEvent()});
+  if (url.pathname.endsWith('/shared-notice')) return state==='withdrawn'?send(404,{}):send(200,{item:sharedNotice()});
+  if (url.pathname.endsWith('/group-only')) return send(200,{item:{...sharedEvent(),slug:'group-only',distribution:'single'}});
   if (url.pathname.endsWith('/fixture-event')) return state === 'withdrawn' ? send(404,{error:'not found'}) : send(200,{item:base()});
   if (url.pathname.endsWith('/fixture-circular')) return state === 'withdrawn' ? send(404,{error:'not found'}) : send(200,{item:circular()});
   assert.equal(url.searchParams.get('institution'),'school');
-  const items = state === 'withdrawn' ? [] : url.pathname.endsWith('articles') ? [state === 'mixed' ? {...base(),institution:'polytechnic'} : base()] : url.pathname.endsWith('leadership') ? [head()] : [circular()];
+  const items = state === 'withdrawn' ? [] : url.pathname.endsWith('articles') ? [state === 'mixed' ? {...base(),institution:'polytechnic'} : base(),...(url.searchParams.get('includeShared')==='1'?[sharedEvent()]:[])] : url.pathname.endsWith('leadership') ? [head()] : [circular(),...(url.searchParams.get('includeShared')==='1'?[sharedNotice()]:[])];
   return send(200,{items,total:items.length,offset:Number(url.searchParams.get('offset')),limit:Number(url.searchParams.get('limit'))});
 });
 fixture.listen(0,'127.0.0.1');
@@ -115,13 +120,14 @@ try {
   contains((await get('/notices/')).html,'Synthetic circular');
   contains((await get('/notices/fixture-circular/')).html,'Notice PDF');
   contains((await get('/sitemap-content.xml')).html,'/news/fixture-event/');
-  contains((await get('/sitemap-content.xml')).html,'/notices/fixture-circular/'); passes++;
+  contains((await get('/sitemap-content.xml')).html,'/notices/fixture-circular/');
+  contains((await get('/news/')).html,'Shared event across all websites');contains((await get('/notices/')).html,'Shared notice across all websites');contains((await get('/news/shared-event/')).html,'https://maruthiinstitutions.org/news/shared-event/');contains((await get('/notices/shared-notice/')).html,'https://maruthiinstitutions.org/notices/shared-notice/');missing((await get('/sitemap-content.xml')).html,'shared-event');await get('/news/group-only/',404);passes++;
   await browserChecks();
   revision=2;
   contains((await get('/news/fixture-event/')).html,'Updated School notice');
   contains((await get('/')).html,'New Synthetic Principal'); passes++;
   await get('/news/foreign/',404); missing((await get('/news/draft/',503)).html,'Synthetic School notice'); passes++;
-  state='withdrawn';
+  state='withdrawn';await get('/news/shared-event/',404);await get('/notices/shared-notice/',404);
   for (const path of ['/','/about/','/activities-sports/','/news/','/notices/']) { const html=(await get(path)).html; missing(html,'Updated School notice'); missing(html,'Mrs. M. Suganthi'); }
   await get('/news/fixture-event/',404); await get('/notices/fixture-circular/',404);
   missing((await get('/sitemap-content.xml')).html,'fixture-event'); passes++;

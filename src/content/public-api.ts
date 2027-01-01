@@ -12,7 +12,7 @@ export type ContentResult<T> =
   | { status: 'disabled' }
   | { status: 'unavailable' };
 export type PublicNotice = {
-  id: string; slug: string; institution: Institution; kind: 'notice' | 'circular';
+  id: string; slug: string; institution: Institution; distribution?: 'single' | 'shared'; kind: 'notice' | 'circular';
   title: string; summary: string; body: string[];
   publishedAt: string; updatedAt: string; startsAt?: string; endsAt?: string;
   attachments: { src: string; name: string; mimeType: string }[];
@@ -94,7 +94,7 @@ function listOf<T>(v: unknown, map: (value: unknown) => T, max = 100): T[] {
 }
 export function article(v: unknown, origin: URL): EditorialItem {
   const o = record(v); approved(o);
-  return { id: str(o.id, 128), slug: slug(o.slug), institution: oneOf(o.institution, INSTITUTIONS),
+  return { id: str(o.id, 128), slug: slug(o.slug), institution: o.institution==='group' && o.distribution==='shared' ? 'school' : oneOf(o.institution, INSTITUTIONS), distribution: o.institution==='group' && o.distribution==='shared'?'shared':'single',
     state: 'published', verification: 'VERIFIED', kind: oneOf(o.kind, KINDS),
     title: str(o.title, 500), summary: str(o.summary, 3000, true), body: strings(o.body, 250, 20000),
     eventDate: optDate(o.eventDate), publishedAt: date(o.publishedAt), updatedAt: date(o.updatedAt),
@@ -115,7 +115,7 @@ export function person(v: unknown, origin: URL): PersonRecord {
 }
 export function notice(v: unknown, origin: URL): PublicNotice {
   const o = record(v); approved(o);
-  return { id: str(o.id, 128), slug: slug(o.slug), institution: oneOf(o.institution, INSTITUTIONS),
+  return { id: str(o.id, 128), slug: slug(o.slug), institution: o.institution==='group' && o.distribution==='shared' ? 'school' : oneOf(o.institution, INSTITUTIONS), distribution: o.institution==='group' && o.distribution==='shared'?'shared':'single',
     kind: oneOf(o.kind, ['notice', 'circular']), title: str(o.title, 500), summary: str(o.summary, 3000, true),
     body: strings(o.body, 250, 20000), publishedAt: date(o.publishedAt), updatedAt: date(o.updatedAt),
     startsAt: optDate(o.startsAt), endsAt: optDate(o.endsAt),
@@ -161,6 +161,7 @@ async function list<T extends { id: string; institution: Institution }>(endpoint
       if (pageLimit <= 0) break;
       const url = new URL('/api/v1/' + endpoint, origin);
       url.searchParams.set('institution', 'school');
+      if (endpoint !== 'leadership') url.searchParams.set('includeShared','1');
       url.searchParams.set('limit', String(pageLimit)); url.searchParams.set('offset', String(items.length));
       const page = record(await readJson(url, signal));
       const n = page.total;
@@ -187,10 +188,11 @@ async function detail<T extends { slug: string; institution: Institution }>(endp
     if (!SLUG.test(requested) || requested.length > 180) return { status: 'ok', value: null };
     const url = new URL('/api/v1/' + endpoint + '/' + requested, origin);
     url.searchParams.set('institution', 'school');
+      if (endpoint !== 'leadership') url.searchParams.set('includeShared','1');
     const payload = await readJson(url, AbortSignal.timeout(TIMEOUT));
     if (payload === null) return { status:'ok', value:null };
     const raw = record(record(payload).item);
-    if (typeof raw.institution === 'string' && raw.institution !== 'school' && INSTITUTIONS.includes(raw.institution as Institution)) return { status: 'ok', value: null };
+    if (typeof raw.institution === 'string' && raw.institution !== 'school' && !(raw.institution==='group' && raw.distribution==='shared') && INSTITUTIONS.includes(raw.institution as Institution)) return { status: 'ok', value: null };
     const item = parse(raw, origin);
     check(item.slug === requested);
     return { status: 'ok', value: item.institution === 'school' ? item : null };

@@ -13,8 +13,8 @@ export const GET: APIRoute = async ({ site: canonical }) => {
   const entries: { path: string; lastmod?: string }[] = [];
   if (articles.items.length) entries.push({ path: '/news/' });
   if (notices.items.length) entries.push({ path: '/notices/' });
-  for (const item of articles.items) entries.push({ path: `/news/${item.slug}/`, lastmod: item.updatedAt });
-  for (const item of notices.items) entries.push({ path: `/notices/${item.slug}/`, lastmod: item.updatedAt });
+  for (const item of articles.items.filter(i=>i.distribution!=='shared')) entries.push({ path: `/news/${item.slug}/`, lastmod: item.updatedAt });
+  for (const item of notices.items.filter(i=>i.distribution!=='shared')) entries.push({ path: `/notices/${item.slug}/`, lastmod: item.updatedAt });
   const body = entries.map(({path,lastmod}) => `<url><loc>${xml(new URL(path, canonical ?? site.url).href)}</loc>${lastmod ? `<lastmod>${xml(lastmod)}</lastmod>` : ''}</url>`).join('');
   return new Response(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${body}</urlset>`, { headers });
 };

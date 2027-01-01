@@ -13,6 +13,7 @@ interface Props {
   description: string;
   seoTitle?: string;
   noindex?: boolean;
+  canonicalUrl?: string;
   institution?: InstitutionId;
   crumbs?: { label: string; href?: string }[];
   eligibilityHref?: string;
@@ -28,6 +29,7 @@ const {
   description,
   seoTitle,
   noindex = false,
+  canonicalUrl,
   institution = 'school',
   crumbs,
   eligibilityHref,
@@ -41,7 +43,7 @@ const {
 // Kept short so search results show the whole title (about 60 characters).
 const shortName = 'Maruthi School, Attur';
 const fullTitle = seoTitle ?? (title === site.name ? `${shortName} | Pre-KG to Class 12` : `${title} | ${shortName}`);
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
+const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
 <!doctype html>

@@ -16,7 +16,7 @@ const heading = item?.title ?? (notice.unavailable ? 'Notices temporarily unavai
 const lede = item?.summary ?? (notice.unavailable ? 'Please try again later.' : 'This notice is no longer available.');
 const day = (d: string) => new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 ---
-<BaseLayout title={heading} description={lede} noindex={!item} crumbs={[{label:'Notices & Circulars',href:'/notices/'},{label:heading}]}>
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={heading} description={lede} noindex={!item} crumbs={[{label:'Notices & Circulars',href:'/notices/'},{label:heading}]}>
   <PageHero title={heading} lede={lede} />
   <Section>
     {item && <article class="prose">
