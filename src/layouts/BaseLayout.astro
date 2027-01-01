@@ -17,6 +17,8 @@ interface Props {
   crumbs?: { label: string; href?: string }[];
   eligibilityHref?: string;
   jsonLd?: Record<string, unknown>;
+  socialImage?: { src: string; alt: string };
+  article?: boolean;
   overlayHeader?: boolean;
   crumbsInHero?: boolean;
 }
@@ -30,6 +32,8 @@ const {
   crumbs,
   eligibilityHref,
   jsonLd,
+  socialImage,
+  article = false,
   overlayHeader = false,
   crumbsInHero = false,
 } = Astro.props;
@@ -55,20 +59,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? "article" : "website"} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_IN" />
-    <meta property="og:image" content={new URL(ogImage, Astro.site ?? site.url).href} />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta property="og:image" content={new URL(socialImage?.src ?? ogImage, Astro.site ?? site.url).href} />
+    {!socialImage && <>
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+    </>}
+    <meta property="og:image:alt" content={socialImage?.alt ?? ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
   </head>
   <body data-institution={institution}>
     <a class="skip-link" href="#main">Skip to content</a>

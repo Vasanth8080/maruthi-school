@@ -11,18 +11,20 @@ interface Props {
   institution: InstitutionId;
   /** Limit which kinds of story count as this institution's own news. */
   kinds?: EditorialItem['kind'][];
+  items?: EditorialItem[];
 }
 const { institution, kinds } = Astro.props;
 const inst = institutionById(institution);
-const count = getPublishedEditorial({ institution, kinds }).length;
+const items = Astro.props.items ?? getPublishedEditorial({ institution, kinds });
+const count = items.length;
 ---
 
 {
   (count > 0 || inst.website) && (
-    <Section variant="alt" title={count > 0 ? `News from the ${inst.shortName === 'College of Education' ? 'college' : inst.shortName.toLowerCase()}` : 'College website'}>
-      {count > 0 && <EditorialList institution={institution} limit={3} kinds={kinds} showInstitution={false} />}
+    <Section variant="alt" title={count > 0 ? 'News from the school' : 'College website'}>
+      {count > 0 && <EditorialList institution={institution} items={items} limit={3} kinds={kinds} showInstitution={false} />}
       <p class="more">
-        {count > 3 && <a class="link-arrow" href={`/news/?from=${institution}`}>All {count} stories</a>}
+        {count > 0 && <a class="link-arrow" href="/news/">All school news &amp; events</a>}
         {inst.website && (
           <span>
             The college also runs its own website:{' '}

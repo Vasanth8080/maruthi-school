@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { publicNotice } from '../../content/public-repository';
+import { publicHeaders } from '../../content/public-api';
+export const prerender = false;
+const notice = await publicNotice(Astro.params.slug ?? '');
+const item = notice.item;
+publicHeaders(Astro.response, notice.unavailable);
+if (!item && !notice.unavailable) {
+  Astro.response.status = 404;
+  Astro.response.headers.set('X-Robots-Tag', 'noindex');
+}
+const heading = item?.title ?? (notice.unavailable ? 'Notices temporarily unavailable' : 'Notice not found');
+const lede = item?.summary ?? (notice.unavailable ? 'Please try again later.' : 'This notice is no longer available.');
+const day = (d: string) => new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+---
+<BaseLayout title={heading} description={lede} noindex={!item} crumbs={[{label:'Notices & Circulars',href:'/notices/'},{label:heading}]}>
+  <PageHero title={heading} lede={lede} />
+  <Section>
+    {item && <article class="prose">
+      <p class="notice-meta">Published <time datetime={item.publishedAt}>{day(item.publishedAt)}</time></p>
+      {item.body.map(paragraph => <p>{paragraph}</p>)}
+      {item.attachments.length > 0 && <aside aria-label="Attachments">
+        <h2>Attachments</h2><ul>{item.attachments.map(attachment => <li><a href={attachment.src} rel="noopener">{attachment.name}</a> <span class="notice-meta">({attachment.mimeType === 'application/pdf' ? 'PDF' : 'Image'})</span></li>)}</ul>
+      </aside>}
+    </article>}
+    <p><a class="link-arrow" href="/notices/">All school notices</a></p>
+  </Section>
+</BaseLayout>
+<style>.notice-meta { color: var(--ink-3); font-size: var(--fs-sm); } .prose { overflow-wrap: anywhere; }</style>

@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Section from '../../components/Section.astro';
+import { publicArticle } from '../../content/public-repository';
+import { publicHeaders } from '../../content/public-api';
+import { site } from '../../data/site';
+export const prerender = false;
+const story = await publicArticle(Astro.params.slug ?? '');
+const item = story.item;
+publicHeaders(Astro.response, story.unavailable);
+if (!item && !story.unavailable) {
+  Astro.response.status = 404;
+  Astro.response.headers.set('X-Robots-Tag', 'noindex');
+}
+const heading = item?.title ?? (story.unavailable ? 'School updates temporarily unavailable' : 'Story not found');
+const lede = item?.summary ?? (story.unavailable ? 'Please try again later.' : 'This story is no longer available.');
+const hero = item?.images?.find(image => image.isHero) ?? item?.images?.[0];
+const photoCaption = (image?: typeof hero) => [image?.caption, image?.credit].filter(Boolean).join(' · ') || undefined;
+const date = item?.eventDate ?? item?.publishedAt;
+const day = (value: string) => new Date(value).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const jsonLd = item ? {
+  '@context': 'https://schema.org', '@type': 'NewsArticle',
+  headline: item.title, description: item.summary, datePublished: item.publishedAt, dateModified: item.updatedAt,
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site ?? site.url).href,
+  publisher: { '@type': 'Organization', name: site.name },
+  ...(hero ? { image: new URL(hero.src, site.url).href } : {}),
+} : undefined;
+---
+<BaseLayout title={heading} description={lede} noindex={!item} article={Boolean(item)} socialImage={hero} jsonLd={jsonLd} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: heading }]}>
+  <PageHero title={heading} lede={lede} image={hero?.src} imageAlt={hero?.alt} imageCaption={photoCaption(hero)} imageFrame="wide" />
+  <Section>
+    {item && (
+      <article class="prose">
+        {date && <p class="article-date"><time datetime={date}>{day(date)}</time>{item.venue && <span> · {item.venue}</span>}</p>}
+        {item.body.map(paragraph => <p>{paragraph}</p>)}
+        {item.images?.filter(image => image !== hero).length ? <div class="grid grid-2 article-gallery">
+          {item.images.filter(image => image !== hero).map(image => <figure>
+            <img src={image.src} alt={image.alt} loading="lazy" decoding="async" />
+            {photoCaption(image) && <figcaption>{photoCaption(image)}</figcaption>}
+          </figure>)}
+        </div> : null}
+        {(item.tags?.length ?? 0) > 0 && <p class="article-date">{item.tags?.join(' · ')}</p>}
+        {item.sources.length > 0 && <aside aria-label="Sources">
+          <h2>Sources</h2>
+          <ul>{item.sources.map(source => <li>{source.url ? <a href={source.url} rel="noopener">{source.label}</a> : source.label}{source.publication && <span> · {source.publication}</span>}{source.publishedDate && <span> · {day(source.publishedDate)}</span>}</li>)}</ul>
+        </aside>}
+      </article>
+    )}
+    <p><a class="link-arrow" href="/news/">All school news &amp; events</a></p>
+  </Section>
+</BaseLayout>
+<style>
+  .article-date, figcaption { color: var(--ink-3); font-size: var(--fs-sm); }
+  .article-gallery { margin-block: 1.5rem; }
+  .article-gallery figure { margin: 0; }
+  .article-gallery img { width: 100%; border-radius: var(--r); height: auto; }
+  figcaption { margin-top: .45rem; }
+  .prose { overflow-wrap: anywhere; }
+</style>

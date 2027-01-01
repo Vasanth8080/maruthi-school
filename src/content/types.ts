@@ -48,8 +48,12 @@ export interface EditorialItem {
 
 export type PersonRole =
   | 'Chairman'
+  | 'Vice Chairman'
   | 'Secretary'
+  | 'Joint Secretary'
   | 'Treasurer'
+  | 'Joint Treasurer'
+  | 'Trustee'
   | 'Correspondent'
   | 'Principal'
   | 'Head of Institute'

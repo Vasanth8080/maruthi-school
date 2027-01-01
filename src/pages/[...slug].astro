@@ -11,7 +11,7 @@ import { schoolPages } from '../data/pages/school';
 import type { PageContent } from '../data/pages/types';
 
 export const getStaticPaths = (() =>
-  Object.values(schoolPages).map((page) => ({
+  Object.values(schoolPages).filter(page => !['/about/', '/activities-sports/'].includes(page.path)).map((page) => ({
     params: { slug: page.path.replace(/^\/|\/$/g, '') },
     props: { page },
   }))) satisfies GetStaticPaths;

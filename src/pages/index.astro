@@ -20,9 +20,15 @@ import { schoolStages } from '../data/programmes';
 import { photos } from '../data/media';
 import { classTenResults } from '../data/results';
 import { site, whatsappUrl } from '../data/site';
-import { getCurrentPeople } from '../content/repository';
+import { publicArticles, publicPeople, selectPeople } from '../content/public-repository';
+import { publicHeaders } from '../content/public-api';
 
-const hasHead = getCurrentPeople({ institution: 'school', roles: ['Principal', 'Correspondent'] }).length > 0;
+export const prerender = false;
+publicHeaders(Astro.response);
+const [news, leadership] = await Promise.all([publicArticles(3), publicPeople()]);
+const heads = selectPeople(leadership.items, ['Principal', 'Correspondent'], 2);
+
+const hasHead = heads.length > 0;
 
 // The home page keeps the questions a parent asks before a visit.
 const homeQuestions = [
@@ -164,7 +170,7 @@ const habits = [
     </div>
   </section>
 
-  <InstitutionNews institution="school" kinds={['news', 'event', 'achievement']} />
+  <InstitutionNews institution="school" items={news.items} />
 
   <section class="section" id="why" aria-labelledby="known-title">
     <div class="container split care-grid">
@@ -275,7 +281,7 @@ const habits = [
     <section class="section section--tight" aria-labelledby="principal-title">
       <div class="container principal">
         <h2 id="principal-title">From our principal</h2>
-        <PeopleBlock institution="school" roles={['Principal', 'Correspondent']} limit={2} />
+        <PeopleBlock institution="school" items={heads} limit={2} />
       </div>
     </section>
   )}

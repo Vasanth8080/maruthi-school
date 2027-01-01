@@ -1,0 +1,10 @@
+---
+import ContentPage from '../components/ContentPage.astro';
+import { schoolPages } from '../data/pages/school';
+import { publicPeople } from '../content/public-repository';
+import { publicHeaders } from '../content/public-api';
+export const prerender = false;
+publicHeaders(Astro.response);
+const leadership = await publicPeople();
+---
+<ContentPage page={schoolPages.about!} leadership={leadership} />
