@@ -122,11 +122,6 @@ export const academicOverview: DisclosureRow[] = [
     value: 'Student counts and Class 12 results awaiting school office verification.',
     status: 'PENDING',
   },
-  {
-    label: 'Teaching Staff & Qualification Summary',
-    value: 'Number of teachers by stage and their qualifications — awaiting office confirmation.',
-    status: 'PENDING',
-  },
 ];
 
 export const infrastructureAndSafety: InfrastructureItem[] = [
