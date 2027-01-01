@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { footerColumns, groupSite, site, whatsappUrl } from '../data/site';
+import { footerColumns, groupSite, site, contacts, whatsappUrl } from '../data/site';
 const year = new Date().getFullYear();
 ---
 
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
       </address>
       <p>
         <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
+        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp: {contacts.general.display}</a>
         {site.phones.slice(1).map((p, i) => <a href={`tel:${p.tel}`}>{i === 0 ? 'School office: ' : ''}{p.display}</a>)}
         <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>

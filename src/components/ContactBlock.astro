@@ -1,5 +1,5 @@
 ---
-import { site, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
+import { site, contacts, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 interface Props {
   heading?: string;
   institutionName?: string;
@@ -16,10 +16,10 @@ const message = institution ? 'Hello, I would like to enquire about admissions a
   {institutionName && <p class="inst">{institutionName}</p>}
   <ul>
     <li><span>{institution ? 'Admissions phone' : 'General enquiries'}</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
-    <li><span>WhatsApp</span><a href={whatsappUrl(message, institution)} target="_blank" rel="noopener">Message on WhatsApp</a></li>
+    <li><span>WhatsApp</span><a href={whatsappUrl(message, institution)} target="_blank" rel="noopener">{contacts.general.display}</a></li>
     <li><span>School office</span>{site.phones.slice(1).map((p, i) => <>{i > 0 && ', '}<a href={`tel:${p.tel}`}>{p.display}</a></>)}</li>
     <li><span>Email</span><a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></li>
-    <li><span>Admissions email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li><span>Group office email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
     {contactPerson && <li><span>Contact</span>{contactPerson}</li>}
     <li><span>Office hours</span>{site.officeHours}</li>
   </ul>

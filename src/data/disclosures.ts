@@ -25,14 +25,15 @@ export const generalInformation: DisclosureRow[] = [
   { label: 'Name of the School', value: 'Maruthi Matriculation Higher Secondary School', status: 'VERIFIED' },
   { label: 'Management / Trust', value: 'Maruthi Educational Trust (founded 1995)', status: 'VERIFIED' },
   { label: 'Year of Establishment (School)', value: '2001 (as Maruthi Higher Secondary School; Matriculation since 2020)', status: 'VERIFIED' },
-  { label: 'Complete Address', value: 'NH 79, Manivizhundhan South (PO), Thalaivasal Taluk, Attur, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
+  { label: 'Complete Address', value: 'NH 79, Manivizhundan South (PO), Thalaivasal Taluk, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
   { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'PENDING', note: 'Medium for each stage to be confirmed by the school office (needs: school-medium).' },
-  { label: 'Affiliating / Recognising Authority', value: 'Directorate of Matriculation Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
-  { label: 'Admissions Phone & WhatsApp', value: '+91 97511 33133', status: 'VERIFIED' },
+  { label: 'Affiliating / Recognising Authority', value: 'Directorate of Private Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
+  { label: 'Admissions Phone', value: '+91 97511 33133', status: 'VERIFIED' },
+  { label: 'General Enquiries & WhatsApp', value: '+91 98438 08104', status: 'VERIFIED' },
   { label: 'School Office Phone', value: '+91 98438 00102, +91 98438 08107', status: 'VERIFIED' },
   { label: 'School Office Email', value: 'maruthimatric20@gmail.com', status: 'VERIFIED' },
-  { label: 'Admissions Email', value: 'maruthigroupofinstitution@gmail.com', status: 'VERIFIED' },
+  { label: 'Group Office Email', value: 'maruthiedutrust1995@gmail.com', status: 'VERIFIED' },
   { label: 'Principal / Head of School', value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED' },
   { label: 'UDISE+ Code & Recognition Number', value: 'Maintained at the school office; published online once verified with office records', status: 'PENDING' },
 ];
@@ -47,7 +48,7 @@ export const statutoryDocuments: StatutoryDocument[] = [
   },
   {
     title: 'Matriculation Recognition & Renewal Certificate',
-    authority: 'Directorate of Matriculation Schools, Tamil Nadu',
+    authority: 'Directorate of Private Schools, Tamil Nadu',
     reference: 'Certificate number & validity period awaiting office upload',
     status: 'PENDING',
     availability: 'To be confirmed by the school office',
@@ -132,7 +133,7 @@ export const academicOverview: DisclosureRow[] = [
 export const infrastructureAndSafety: InfrastructureItem[] = [
   {
     facility: 'Campus & Location',
-    details: 'Located on the Maruthi campus along NH 79 at Manivizhundhan South, near Thalaivasal and Attur, Salem.',
+    details: 'Located on the Maruthi campus along NH 79 at Manivizhundan South, near Thalaivasal and Attur, Salem.',
     status: 'VERIFIED',
   },
   {

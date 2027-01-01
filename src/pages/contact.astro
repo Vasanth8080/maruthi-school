@@ -5,19 +5,19 @@ import Section from '../components/Section.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Pending from '../components/Pending.astro';
 import { photos } from '../data/media';
-import { site, groupSite, whatsappUrl } from '../data/site';
+import { site, groupSite, contacts, whatsappUrl } from '../data/site';
 
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with my child. When can we come?');
 ---
 
 <BaseLayout
   title="Contact"
-  description="Contact Maruthi Matriculation Higher Secondary School, NH 79, Manivizhundhan South, Thalaivasal, Attur, Salem. Phone, WhatsApp, email and directions."
+  description="Contact Maruthi Matriculation Higher Secondary School, NH 79, Manivizhundan South, Thalaivasal, Salem. Phone, WhatsApp, email and directions."
   crumbs={[{ label: 'Contact' }]}
 >
   <PageHero
     title="*Visit*, call or message the school"
-    lede="The school is on the Maruthi campus on NH 79 at Manivizhundhan South, near Thalaivasal and Attur. Call or WhatsApp to arrange a visit with your child."
+    lede="The school is on the Maruthi campus on NH 79 at Manivizhundan South, near Thalaivasal and Attur. Call or WhatsApp to arrange a visit with your child."
     image={photos.campusAerialWide.src}
     imageAlt={photos.campusAerialWide.alt}
     imageFrame="wide"
@@ -39,6 +39,7 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
         <h3>Call the school office</h3>
         <ul class="plain">
           {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
+          <li><span>General enquiries</span> <a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a></li>
         </ul>
         <p class="muted">{site.officeHours}</p>
         <Pending what="Office hours (days and times) from the school office." />
@@ -46,9 +47,9 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
       <div class="card">
         <h3>Message</h3>
         <ul class="plain">
-          <li><a href={visitUrl} target="_blank" rel="noopener">WhatsApp admissions</a></li>
+          <li><a href={visitUrl} target="_blank" rel="noopener">WhatsApp: {contacts.general.display}</a></li>
           <li><span>School office</span> <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></li>
-          <li><span>Admissions</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><span>Group office</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
         </ul>
         <h3 class="follow">Follow us</h3>
         <ul class="plain">
@@ -62,7 +63,7 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
   <Section tight>
     <div class="map">
       <iframe
-        title="Map showing Maruthi Matriculation Higher Secondary School, Manivizhundhan South, Attur"
+        title="Map showing Maruthi Matriculation Higher Secondary School, Manivizhundan South, Attur"
         src={site.address.mapEmbed}
         loading="lazy"
         referrerpolicy="no-referrer-when-downgrade"></iframe>

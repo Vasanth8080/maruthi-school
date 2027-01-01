@@ -6,17 +6,17 @@
  * Stops are in the order the list gives them, the first stop in bold on the sheet.
  * Spellings follow the list, except Manivizhndan -> Manivizhundan (as in the campus address)
  * and Attur Bye Pass -> Attur Bypass. Bus 22's column repeats Bus 23's stops under a stray
- * "BUS NO.23" line; that line is dropped, the stops kept. Bus 32 lists Keeripatti twice; shown once.
+ * "BUS NO.23" line. Preserve the supplied data below, but do not expose Bus 22 or 23 until the transport desk resolves the duplicated stops. Bus 32 lists Keeripatti twice; shown once.
  * Bus numbers are not consecutive on the list (no 5-8, 10-13, 16-18, 30-31, 34, 37).
  */
-export const transportPhoneNote = 'Stops and pickup times can change each academic year. Call the transport desk to confirm yours.';
+export const transportPhoneNote = 'The office supplied 25 routes. The list shows 23; for Bus 22 or 23, or to confirm pickup times and stops, call the transport desk.';
 
 export interface BusRoute {
   bus: number;
   stops: string[];
 }
 
-export const busRoutes: BusRoute[] = [
+const listedBusRoutes: BusRoute[] = [
   { bus: 1, stops: ['Kondayampalli', 'Sentharappatti', 'Koodamalai', '74 Krishnapuram', 'Anayampatti', 'Gangavalli', 'Pallakkadu', 'Manjini', 'Valkaradu', 'Attur'] },
   { bus: 2, stops: ['Kallanatham', 'Unathur', 'Siruvachur', 'Anna Nagar', 'Navakkurichi', 'Pattuthurai', 'Thalaivasal'] },
   { bus: 3, stops: ['Elavur', 'Melur', 'Varathappanur', 'Thorasalur', 'Ulagiyanallur', 'Amankalathur', 'Esanthai', 'Pethanur', 'Chinnasalem', 'Ammaiyagaram'] },
@@ -43,3 +43,5 @@ export const busRoutes: BusRoute[] = [
   { bus: 39, stops: ['Eriyur', 'Orathur', 'Asakalathur', 'Adari', 'Vinayanthal', 'Mangalur', 'Kudikadu', 'Siruppakkam', 'Arasangudi', 'Keelkuppam', 'Nainarapalayam', 'V. Alambalam', 'V. Kootroad'] },
   { bus: 40, stops: ['Othiyathur', 'Naduvalur', 'Thedavur', 'Anayampatti Pudhur', 'Chinnapunalvasal', 'Periyapunalvasal', 'Sathappadi', 'Thenkumarai', 'Vadakumarai', 'Sarvoy', 'Sarvoy Pudhur'] },
 ];
+
+export const busRoutes = listedBusRoutes.filter(({ bus }) => bus !== 22 && bus !== 23);

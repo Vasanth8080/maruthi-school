@@ -21,15 +21,15 @@ export interface SchoolFaq {
   a: Verified<string>;
 }
 
-const phone = site.primaryPhone.display;
+const phone = site.transportDesk.display;
 
 export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'My child is small. Which class should they join?',
     a: {
-      value: `Tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will tell you which class fits this year.`,
+      value: `For LKG, children must have completed 3 years by 31 July. For other classes, tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will guide you on the right class.`,
       status: 'VERIFIED',
-      source: 'Interim wording from the Dec 31 content audit, until the office confirms the age rules',
+      source: 'LKG age from the school team’s mock site, 30 Dec 2026; other ages pending',
     },
   },
   {
@@ -44,7 +44,7 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'Is there a school bus near us?',
     a: {
-      value: `Maruthi has 25 listed bus routes. Find your village or town on the School Transport page, or ask on WhatsApp or ${phone}.`,
+      value: `Maruthi lists 25 bus routes; 23 are shown on the School Transport page. For Bus 22 or 23, or to confirm your stop, call the transport desk on ${phone}.`,
       status: 'VERIFIED',
       source: 'Transport page',
     },
