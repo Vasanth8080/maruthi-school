@@ -9,7 +9,7 @@
  * "BUS NO.23" line. Preserve the supplied data below, but do not expose Bus 22 or 23 until the transport desk resolves the duplicated stops. Bus 32 lists Keeripatti twice; shown once.
  * Bus numbers are not consecutive on the list (no 5-8, 10-13, 16-18, 30-31, 34, 37).
  */
-export const transportPhoneNote = 'The office supplied 25 routes. The list shows 23; for Bus 22 or 23, or to confirm pickup times and stops, call the transport desk.';
+export const transportPhoneNote = 'Check pickup time, stop and current transport arrangements with the transport desk.';
 
 export interface BusRoute {
   bus: number;

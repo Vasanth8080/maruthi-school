@@ -1,9 +1,8 @@
 /**
  * Everything the site still needs from the institutions before it can be
- * called complete and correct. Pages reference these ids; production shows
- * nothing for a missing fact, preview builds show a "Pending" note, and
- * scripts/content-status.mjs turns this list into the checklist handed to
- * the Trust office.
+ * called complete and correct. Keep missing and unverified facts as internal
+ * follow-up records; editorial public pages should not expose them as requests.
+ * Reconcile with the existing office checklist before requesting anything again.
  *
  * When a detail arrives: put the fact in the right data file (records.ts,
  * institutions.ts, programmes.ts, site.ts…) as VERIFIED with its source, then

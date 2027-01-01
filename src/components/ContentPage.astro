@@ -4,11 +4,11 @@
  */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Faq from './Faq.astro';
-import PageHero from './PageHero.astro';
+import PilotHero from './PilotHero.astro';
+import '../styles/school-pilot.css';
 import FramedPhoto from './FramedPhoto.astro';
 import Section from './Section.astro';
 import CtaBand from './CtaBand.astro';
-import NeedNotes from './NeedNotes.astro';
 import PeopleBlock from './PeopleBlock.astro';
 import EditorialList from './EditorialList.astro';
 import AdmissionBanner from './AdmissionBanner.astro';
@@ -21,8 +21,7 @@ import BusRoutes from './BusRoutes.astro';
 import { getPublishedEditorial } from '../content/repository';
 import { selectArticles, selectPeople, type Snapshot } from '../content/public-repository';
 import type { EditorialItem, PersonRecord } from '../content/types';
-import { contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
-import { isPublishable, publishable, showPending } from '../lib/verify';
+import { contextualContact, enquiryInstitution, whatsappUrl, site } from '../data/site';
 import type { PageContent } from '../data/pages/types';
 
 interface Props {
@@ -32,13 +31,22 @@ interface Props {
 }
 const { page, news, leadership } = Astro.props;
 const inst = institutionById(page.institution ?? 'school');
-const phone = contextualContact(page.path);
+const phone = page.path === '/student-support/' || page.path === '/parents/' ? site.schoolOffice : contextualContact(page.path);
 const contactInstitution = enquiryInstitution(page.path);
 const title = page.title ?? page.heading;
 const currentStage = schoolDecisionStages.find(s => s.path === page.path);
 const contextualLink = (link?: { label: string; href: string }) => link && currentStage && link.href === '/admissions/#enquire' ? { ...link, href: schoolEnquiryHref(currentStage.enquiryClass) } : link;
 const crumbs = [{ label: title }];
-const cta = page.cta ?? {
+const parentOffice = { label: 'Contact the school office', href: '/contact/' };
+const audienceActions: Record<string, {primary: {label:string;href:string}; secondary: {label:string;href:string}; headline: string}> = {
+  '/transport/': {primary:{label:'Find your stop',href:'#routes'},secondary:{label:'Call the transport desk',href:'tel:'+site.transportDesk.tel},headline:'Confirm your pickup stop'},
+  '/parents/': {primary:parentOffice,secondary:{label:'Notices & Circulars',href:'/notices/'},headline:'Talk to the school'},
+  '/student-support/': {primary:parentOffice,secondary:{label:'Guidance for parents',href:'/parents/'},headline:'Speak to the school about your child'},
+  '/activities-sports/': {primary:{label:'School news & events',href:'/news/'},secondary:{label:'Visit the school',href:'/contact/'},headline:'See school life at Maruthi'},
+  '/student-development/': {primary:{label:'Activities & sports',href:'/activities-sports/'},secondary:{label:'Visit the school',href:'/contact/'},headline:'Explore life beyond marks'},
+};
+const actions = audienceActions[page.path];
+const cta = actions ? {headline:actions.headline,primary:actions.primary,secondary:actions.secondary} : page.cta ?? {
   headline: 'Have a question?',
   text: 'Our school office can answer it by phone or WhatsApp.',
   primary: { label: 'Admission Enquiry', href: '/admissions/#enquire' },
@@ -51,42 +59,40 @@ const cta = page.cta ?? {
   description={page.description}
   institution={page.institution ?? 'school'}
   crumbs={crumbs}
+  crumbsInHero
   noindex={page.noindex}
 >
-  <PageHero
-    title={page.heading}
-    lede={page.lede}
-    image={page.photo?.src}
-    imageAlt={page.photo?.alt}
-    imageSrcset={page.photo?.srcset}
-    imagePos={page.photoPos}
-    imageFrame={page.photoFrame}
-    imageCaption={page.photoCaption}
-    primary={contextualLink(page.primary)}
-    secondary={contextualLink(page.secondary)}
-  />
+  <PilotHero label={title} eyebrow={currentStage ? currentStage.range + ' · Maruthi learning experience' : page.path === '/transport/' ? 'Maruthi School · Getting here' : page.path === '/activities-sports/' ? 'Maruthi School · Campus life' : page.path === '/about/' ? 'Maruthi School · Since 2001' : 'Maruthi School · Student & family life'} title={page.heading.replace(/\*/g,'')} lede={page.lede} photo={page.photo} position={page.photoPos} caption={page.photoCaption} primary={actions?.primary ?? contextualLink(page.primary)} secondary={actions?.secondary ?? contextualLink(page.secondary)} />
+  <div class="school-pilot editorial-inner">
   {(page.path === '/academics/' || currentStage) && <LearningStages current={page.path} />}
 
   {
     page.blocks.map((b, i) => {
-      const variant = b.variant ?? 'default';
+      const variant = b.variant ?? (b.kind === 'photos' || b.kind === 'links' || b.kind === 'highlights' ? 'alt' : 'default');
       const head = {
         id: b.id,
         title: b.title,
         intro: b.intro,
         variant,
-        tight: i === 0 && !b.title,
+        tight: true,
         srTitle: ['cards', 'links', 'people', 'editorial'].includes(b.kind) ? title : undefined,
       };
       switch (b.kind) {
         case 'prose':
           // The historical Principal's Desk prose is retained without CMS configuration.
           // When connected, only the current approved Principal can fill this section.
-          if (page.path === '/about/' && b.title === 'From the Principal’s Desk' && leadership?.source === 'api') {
+          if (page.path === '/about/' && b.title === 'From the Principal’s Desk' && leadership) {
             const heads = selectPeople(leadership.items, ['Principal'], 1);
-            return heads.length ? (
-              <Section {...head}>
-                <div class="prose">{heads[0]?.message?.map(p => <p>{p}</p>)}<p>{[heads[0]?.name, heads[0]?.qualification, heads[0]?.role].filter(Boolean).join(', ')}</p></div>
+            const principal = heads[0];
+            return principal ? (
+              <Section {...head} variant="alt">
+                <div class:list={['principal-feature', {'principal-feature--photo': Boolean(principal.photo)}]}>
+                  {principal.photo && <figure><img src={principal.photo.src} alt={principal.photo.alt || principal.name} width="360" height="450" loading="lazy" decoding="async" /></figure>}
+                  <div>
+                    {principal.message?.map(p => <p>{p}</p>)}
+                    <p class="principal-byline"><strong>{principal.name}</strong><br />{[principal.qualification, principal.role].filter(Boolean).join(' · ')}</p>
+                  </div>
+                </div>
               </Section>
             ) : null;
           }
@@ -94,13 +100,13 @@ const cta = page.cta ?? {
             <Section {...head}>
               <div class="prose">{b.paras.map((p) => <p set:html={p} />)}</div>
               {page.path === '/higher-secondary/' && b.id === 'subject-groups' && <SubjectGroupChoices />}
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'cards':
           return (
             <Section {...head}>
-              <div class:list={['grid', `grid-${b.cols ?? 3}`]}>
+              <div class:list={['grid editorial-ruled', `grid-${b.cols ?? 3}`]}>
                 {b.items.map((c) => (
                   <div class:list={['card', { 'card--link': c.href }]}>
                     {c.photo && <div class="card-img"><FramedPhoto photo={c.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" /></div>}
@@ -109,7 +115,7 @@ const cta = page.cta ?? {
                   </div>
                 ))}
               </div>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'list':
@@ -119,7 +125,7 @@ const cta = page.cta ?? {
                 <ul class:list={[{ checklist: (b.style ?? 'check') === 'check' }]}>{b.items.map((t) => <li set:html={t} />)}</ul>
                 {b.note && <p class="notice" set:html={b.note} />}
               </div>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'steps':
@@ -133,7 +139,7 @@ const cta = page.cta ?? {
                   </li>
                 ))}
               </ol>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'split':
@@ -147,13 +153,13 @@ const cta = page.cta ?? {
                   {b.link && <p><a class="link-arrow" href={b.link.href}>{b.link.label}</a></p>}
                 </div>
               </div>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'photos':
           return (
             <Section {...head}>
-              <div class="grid grid-3 photo-grid">
+              <div class:list={["grid grid-3 photo-grid", {"photo-grid--feature": b.photos.length >= 5}]}>
                 {b.photos.map((p) => (
                   <figure>
                     <FramedPhoto photo={p.photo} ratio="3 / 2" sizes="(min-width: 900px) 30vw, 100vw" />
@@ -161,20 +167,20 @@ const cta = page.cta ?? {
                   </figure>
                 ))}
               </div>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'faq':
           return (
             <Section {...head}>
               <Faq items={b.items} name={b.id ?? `faq-${i}`} />
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'facts': {
-          const rows = b.rows.filter((r) => isPublishable(r.value.status) && r.value.value);
-          const pendingRows = showPending ? b.rows.filter((r) => r.value.status === 'PENDING' || !r.value.value) : [];
-          return rows.length || pendingRows.length || b.needs?.length ? (
+          const rows = b.rows.filter((r) => r.value.status === 'VERIFIED' && r.value.value);
+
+          return rows.length ? (
             <Section {...head}>
               {rows.length > 0 && (
                 <div class="table-wrap">
@@ -190,12 +196,8 @@ const cta = page.cta ?? {
                   </table>
                 </div>
               )}
-              {pendingRows.map((r) => (
-                <p class="notice">
-                  <span class="pending">Pending</span> {r.label}: {r.value.source}
-                </p>
-              ))}
-              <NeedNotes ids={b.needs} />
+
+
             </Section>
           ) : null;
         }
@@ -241,13 +243,13 @@ const cta = page.cta ?? {
                 </table>
               </div>
               {b.note && <p class="table-note" set:html={b.note} />}
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'links':
           return (
             <Section {...head}>
-              <div class="grid grid-3">
+              <div class="grid grid-3 editorial-link-grid">
                 {b.items.map((l) => (
                   <div class="card card--link">
                     <h3>
@@ -273,11 +275,7 @@ const cta = page.cta ?? {
             </Section>
           );
         case 'needs':
-          return showPending && b.needs?.length ? (
-            <Section {...head}>
-              <NeedNotes ids={b.needs} />
-            </Section>
-          ) : null;
+          return null;
         case 'contact':
           return (
             <Section {...head}>
@@ -303,24 +301,24 @@ const cta = page.cta ?? {
                   </li>
                 ))}
               </ul>
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'people':
           return (
             <Section {...head}>
               <PeopleBlock institution={b.institution} emptyText={b.emptyText} />
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'editorial': {
           const items = news ? selectArticles(news.items, b.kinds, b.limit ?? 12) : getPublishedEditorial({ institution: b.institution, kinds: b.kinds, limit: b.limit ?? 12 });
           const has = items.length > 0;
-          if (!has && page.blocks.length > 1 && !(showPending && b.needs?.length)) return null;
+          if (!has && page.blocks.length > 1) return null;
           return (
             <Section {...head}>
               {has ? <EditorialList institution={b.institution} items={items} kinds={b.kinds} limit={b.limit ?? 12} /> : <p class="empty">{b.emptyText}</p>}
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         }
@@ -328,11 +326,11 @@ const cta = page.cta ?? {
           return (
             <Section {...head}>
               <BusRoutes />
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         case 'downloads': {
-          const items = publishable(downloads);
+          const items = downloads.filter(d => d.status === 'VERIFIED');
           return (
             <Section {...head}>
               {items.length > 0 && (
@@ -357,7 +355,7 @@ const cta = page.cta ?? {
                   </table>
                 </div>
               )}
-              <NeedNotes ids={b.needs} />
+
             </Section>
           );
         }
@@ -365,10 +363,46 @@ const cta = page.cta ?? {
     })
   }
 
+  </div>
   {cta && <CtaBand headline={cta.headline} text={cta.text} primary={contextualLink(cta.primary) ?? cta.primary} secondary={contextualLink(cta.secondary)} />}
 </BaseLayout>
 
 <style>
+  .editorial-inner :global(.section){padding-block:clamp(2rem,1.5rem + 2.1vw,3.4rem);border-bottom:1px solid var(--line)}
+  .editorial-inner :global(.section-head){max-width:58rem;margin-bottom:1.15rem}
+  .editorial-inner :global(.section-head p){font-size:var(--fs-base);line-height:1.5}
+  .editorial-inner :global(.prose){max-width:60rem}
+  .editorial-inner :global(.stage-nav){padding-top:1rem;padding-bottom:1rem;background:var(--paper-2)}
+  .editorial-inner :global(.stage-nav h2){font-size:1.25rem}
+  .editorial-inner :global(.stage-nav li a){background:var(--paper);border-top:0;border-bottom:2px solid var(--mint)}
+  .editorial-inner :global(.stage-nav li a[aria-current="page"]){background:var(--vest);color:#fff}
+  .principal-feature{display:grid;gap:1.25rem;max-width:61rem}
+  .principal-feature figure{margin:0;max-width:15rem}
+  .principal-feature img{width:100%;aspect-ratio:4/5;object-fit:cover;border:5px solid var(--paper);border-radius:var(--r-lg)}
+  .principal-byline{font-size:.94rem;color:var(--ink-3);margin-bottom:0}
+  .principal-byline strong{color:var(--vest-deep);font-size:1.1rem}
+  @media(min-width:720px){.principal-feature--photo{grid-template-columns:minmax(0,12rem) 1fr;gap:2rem;align-items:start}}
+  .editorial-ruled{gap:0 1.5rem}
+  .editorial-ruled .card{border:0;border-radius:0;border-top:1px solid var(--line-2);padding:1rem .2rem .9rem;background:transparent;box-shadow:none}
+  .editorial-ruled .card p{font-size:1rem;line-height:1.5}
+  .editorial-ruled .card--link:hover{transform:none;border-color:var(--vest);text-decoration:none}
+  .editorial-link-grid{gap:.65rem}
+  .editorial-link-grid .card{background:var(--paper);padding:1rem;border-radius:var(--r-sm)}
+  .editorial-link-grid h3{font-size:1.12rem}
+  .editorial-inner :global(.steps){gap:0}
+  .editorial-inner :global(.steps li){border-radius:0;border:0;border-top:1px solid var(--line-2);background:transparent;padding:1rem 1rem 1rem 3.1rem}
+  .editorial-inner :global(.steps li::before){left:.1rem;top:1rem;background:var(--vest)}
+  .editorial-inner :global(.steps li span){font-size:1rem}
+  .editorial-inner .highlights{gap:0 1.4rem}
+  .editorial-inner .highlights li{background:transparent;border:0;border-radius:0;border-top:1px solid var(--line-2);padding:1rem 0}
+  .editorial-inner .highlights li span{font-size:1rem}
+  @media(min-width:900px){
+    .photo-grid--feature{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+    .photo-grid--feature figure:first-child{grid-column:span 2}
+    .photo-grid--feature figure:first-child :global(img){aspect-ratio:32/10!important}
+  }
+  @media(max-width:599px){.editorial-inner :global(.section){padding-block:1.65rem}.editorial-ruled{grid-template-columns:1fr!important}.editorial-link-grid{grid-template-columns:1fr!important}}
+
   .split--reverse > :first-child {
     order: 2;
   }

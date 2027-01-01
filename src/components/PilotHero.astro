@@ -8,17 +8,18 @@ interface Props {
   eyebrow: string;
   title: string;
   lede: string;
-  photo: Photo;
+  photo?: Photo;
+  crumbs?: { label: string; href?: string }[];
   caption?: string;
   position?: string;
   primary?: Cta;
   secondary?: Cta;
 }
-const { label, eyebrow, title, lede, photo, caption, position = '50% 50%', primary, secondary } = Astro.props;
+const { label, eyebrow, title, lede, photo, crumbs, caption, position = '50% 50%', primary, secondary } = Astro.props;
 ---
-<header class="pilot-hero on-dark">
+<header class:list={["pilot-hero on-dark", {"pilot-hero--text": !photo}]}>
   <div class="container">
-    <Breadcrumbs items={[{label}]} />
+    <Breadcrumbs items={crumbs ?? [{label}]} />
     <div class="pilot-hero-grid">
       <div class="pilot-hero-copy">
         <p class="pilot-overline">{eyebrow}</p>
@@ -26,10 +27,10 @@ const { label, eyebrow, title, lede, photo, caption, position = '50% 50%', prima
         <p class="pilot-hero-lede">{lede}</p>
         <CtaLinks primary={primary} secondary={secondary} />
       </div>
-      <figure class="pilot-hero-frame">
+      {photo && <figure class="pilot-hero-frame">
         <img src={photo.src} alt={photo.alt} width="1200" height="800" loading="eager" fetchpriority="high" style={`object-position:${position}`} />
         {caption && <figcaption>{caption}</figcaption>}
-      </figure>
+      </figure>}
     </div>
   </div>
 </header>
@@ -41,8 +42,12 @@ const { label, eyebrow, title, lede, photo, caption, position = '50% 50%', prima
 .pilot-hero :global(.crumbs a:hover){color:white}
 .pilot-hero-grid{display:grid;align-items:center;gap:1.5rem;margin-top:clamp(1rem,2.5vw,2rem)}
 .pilot-hero-copy{min-width:0;max-width:44rem}
+.pilot-hero--text .pilot-hero-copy{max-width:62rem}
+.pilot-hero--text .pilot-hero-grid{grid-template-columns:1fr!important;gap:0}
+.pilot-hero--text .pilot-hero-lede{max-width:52rem;margin-bottom:.25rem}
+.pilot-hero--text .pilot-hero-copy :global(.btn-row){margin-top:1rem}
 .pilot-overline{font-weight:700;font-size:.82rem;letter-spacing:.09em;text-transform:uppercase;color:var(--mint);margin-bottom:.55rem}
-.pilot-hero h1{font-size:clamp(2.05rem,1.55rem + 2.15vw,3.5rem);line-height:1.08;color:white;letter-spacing:-.025em;margin:0 0 .8rem;text-wrap:balance}
+.pilot-hero h1{font-size:clamp(2.05rem,1.55rem + 2.15vw,3.5rem);line-height:1.08;color:white;letter-spacing:-.025em;margin:0 0 .8rem;text-wrap:balance;overflow-wrap:anywhere}
 .pilot-hero-lede{color:#f0f3f8;max-width:37rem;font-size:clamp(1rem,.94rem + .35vw,1.25rem);line-height:1.6;margin:0 0 1.15rem}
 .pilot-hero-frame{margin:0;min-width:0;border:1px solid #7180a0;border-radius:var(--r-lg);padding:.4rem;background:var(--vest);box-shadow:0 12px 32px rgb(0 0 0 / 15%)}
 .pilot-hero-frame img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:calc(var(--r-lg) - .4rem)}

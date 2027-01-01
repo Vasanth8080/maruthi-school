@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PilotHero from '../../components/PilotHero.astro';
+import '../../styles/school-pilot.css';
 import Section from '../../components/Section.astro';
 import EditorialList from '../../components/EditorialList.astro';
 import { publicArticles } from '../../content/public-repository';
@@ -9,13 +10,15 @@ export const prerender = false;
 const news = await publicArticles();
 publicHeaders(Astro.response, news.unavailable);
 ---
-<BaseLayout title="News & Events" description="News, school programmes and achievements at Maruthi Matriculation Higher Secondary School." crumbs={[{ label: 'News & Events' }]} noindex={news.unavailable || news.items.length === 0}>
-  <PageHero title="News & Events" lede="School programmes, celebrations, achievements and announcements." />
-  <Section title="Latest from the school">
+<BaseLayout title="News & Events" description="News, school programmes and achievements at Maruthi Matriculation Higher Secondary School." crumbs={[{ label: 'News & Events' }]} crumbsInHero noindex={news.unavailable || news.items.length === 0}>
+  <PilotHero label="News & Events" eyebrow="Maruthi School · Campus news" title="News & Events" lede="School programmes, celebrations, achievements and announcements." />
+  <div class="school-pilot">
+  <Section tight title="Latest from the school">
     {news.unavailable ? <p class="notice">School updates are temporarily unavailable. Please try again later.</p> :
       news.items.length ? <EditorialList items={news.items} limit={news.items.length} showInstitution={false} /> :
-      <p class="notice">School news and event photos will appear here as they are published.</p>}
+      <p class="notice">No new stories are published at present. Explore school activities and sports below.</p>}
     <p><a class="link-arrow" href="/notices/">Notices &amp; circulars</a></p>
     <p><a class="link-arrow" href="/activities-sports/">Activities &amp; sports</a></p>
   </Section>
+  </div>
 </BaseLayout>

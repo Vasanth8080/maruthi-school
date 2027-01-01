@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PilotHero from '../../components/PilotHero.astro';
+import '../../styles/school-pilot.css';
 import Section from '../../components/Section.astro';
 import { publicNotices } from '../../content/public-repository';
 import { publicHeaders } from '../../content/public-api';
@@ -9,17 +10,19 @@ const notices = await publicNotices();
 publicHeaders(Astro.response, notices.unavailable);
 const day = (d: string) => new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
 ---
-<BaseLayout title="Notices & Circulars" description="Current notices and official circulars from Maruthi School." crumbs={[{ label: 'Notices & Circulars' }]} noindex={notices.unavailable || notices.items.length === 0}>
-  <PageHero title="Notices & Circulars" lede="Current notices and circulars for school families." />
-  <Section title="School notices">
+<BaseLayout title="Notices & Circulars" description="Current notices and official circulars from Maruthi School." crumbs={[{ label: 'Notices & Circulars' }]} crumbsInHero noindex={notices.unavailable || notices.items.length === 0}>
+  <PilotHero label="Notices & Circulars" eyebrow="Maruthi School · Official updates" title="Notices & Circulars" lede="Current notices and circulars for school families." />
+  <div class="school-pilot">
+  <Section tight title="School notices">
     {notices.unavailable ? <p class="notice">School notices are temporarily unavailable. Please try again later.</p> :
       notices.items.length ? <div class="grid grid-3">
         {notices.items.map(item => <article class="card card--link">
           <p class="notice-meta"><time datetime={item.publishedAt}>{day(item.publishedAt)}</time> · {item.kind === 'circular' ? 'Circular' : 'Notice'}</p>
           <h3><a class="stretched" href={`/notices/${item.slug}/`}>{item.title}</a></h3><p>{item.summary}</p>
         </article>)}
-      </div> : <p class="notice">Current notices and circulars will appear here as they are published.</p>}
+      </div> : <p class="notice">There are no current notices published here.</p>}
     <p><a class="link-arrow" href="/news/">School news &amp; events</a></p>
   </Section>
+  </div>
 </BaseLayout>
 <style>.notice-meta { color: var(--ink-3); font-size: var(--fs-sm); }</style>
