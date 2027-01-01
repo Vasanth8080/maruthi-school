@@ -48,3 +48,29 @@ No production environment, DNS, live site or storage change is included here.
 
 For local tests only, `http://127.0.0.1` / `localhost` HTTP fixture origins are
 allowed in development. Production runtime accepts HTTPS origins only.
+
+### Cloudflare preview only
+
+The separate Astro/Workers configuration keeps the existing Vercel build and
+production domain unchanged. The server reads the staging CMS directly via the
+HTTPS origin in `wrangler.preview.jsonc` (no credentials, no `/api/v1` suffix).
+The Cloudflare build uses a preview-only service binding to the staging
+Worker and permits only the School-scoped published read API paths; the normal
+Vercel reader still uses ordinary HTTPS fetch.
+The seven editorial routes remain SSR; non-editorial pages remain prerendered.
+
+This preview is not a production cutover. The Workers entrypoint sets
+`X-Robots-Tag: noindex, nofollow, noarchive` on every response, serves a
+disallow-all robots file, and preserves the existing legacy redirects on the
+preview origin. The unchanged public-site canonical domain remains in HTML.
+
+```bash
+npm ci
+npm run build:cloudflare-preview
+npm run deploy:cloudflare-preview
+node scripts/check-cloudflare-preview.mjs
+```
+
+Deploy only to the designated Maruthi staging Cloudflare account and
+`maruthi-school-preview` Worker. No DNS/routes or production deployment are
+performed by these commands.

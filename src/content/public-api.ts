@@ -5,6 +5,7 @@
  */
 import type { EditorialItem, EditorialImage, EditorialSource, PersonRecord } from './types';
 import type { InstitutionId } from '../data/types';
+import { publicFetch } from './public-transport';
 
 export type Institution = InstitutionId | 'group';
 export type ContentResult<T> =
@@ -128,7 +129,7 @@ const PER_PAGE = 100;
 const MAX_ITEMS = 10000;
 const JSON_LIMIT = 8 * 1024 * 1024;
 async function readJson(url: URL, signal: AbortSignal): Promise<unknown> {
-  const res = await fetch(url, { signal, headers: { Accept: 'application/json' }, cache: 'no-store', redirect: 'error' });
+  const res = await publicFetch(url, { signal, headers: { Accept: 'application/json' }, cache: 'no-store', redirect: 'error' });
   if (res.status === 404) return null;
   check(res.ok && (res.headers.get('content-type') ?? '').startsWith('application/json'));
   check(Number(res.headers.get('content-length') ?? 0) <= JSON_LIMIT);
