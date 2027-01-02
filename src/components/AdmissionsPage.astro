@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import '../styles/school-pilot.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from './PilotHero.astro';
@@ -60,7 +61,7 @@ const visit = {label:'Visit the school',href:'/contact/'};
           <h3 style="margin-top:1.2rem">Hostel and transport</h3>
           <p>{hostel.school} {hostel.separate}</p>
           <a class="link-arrow" href={hostel.href}>Hostel arrangements</a>
-          <p>For transport, <a href="/transport/#routes">find your bus route</a> or call <a href={`tel:${site.transportDesk.tel}`}>{site.transportDesk.display}</a>.</p>
+          <p>For transport, <a href="/transport/#routes">find your bus route</a> or call <a {...contactAttrs(`tel:${site.transportDesk.tel}`)}>{site.transportDesk.display}</a>.</p>
         </aside>
       </div>
     </section>

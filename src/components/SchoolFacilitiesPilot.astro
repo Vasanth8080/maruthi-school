@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import '../styles/school-pilot.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from './PilotHero.astro';
@@ -72,7 +73,7 @@ const visit = {label:'Visit the school',href:'/contact/'};
             <h3>School bus service</h3>
             <p>Maruthi runs buses to nearby towns and villages. Check your area on the route finder, then call the transport desk to confirm your pickup stop.</p>
             <a class="link-arrow" href="/transport/#routes">Find your village or town</a>
-            <p>Transport desk: <a class="pilot-inline-link" href={`tel:${site.transportDesk.tel}`}>{site.transportDesk.display}</a></p>
+            <p>Transport desk: <a class="pilot-inline-link" {...contactAttrs(`tel:${site.transportDesk.tel}`)}>{site.transportDesk.display}</a></p>
           </article>
         </div>
       </div>

@@ -1,4 +1,5 @@
 ---
+import { contactAttrs, CONTACT_DIRECTORY_ENABLED } from '../content/contact-directory-attrs';
 /**
  * School admission enquiry form. Opens WhatsApp with the enquiry pre-filled.
  */
@@ -11,7 +12,7 @@ const classes = schoolClassChoices;
 const schoolName = institutions[0].officialName;
 ---
 
-<form class="enquiry" data-enquiry data-whatsapp={phone.whatsapp} data-school={schoolName} novalidate>
+<form class="enquiry" data-enquiry data-contact-form data-whatsapp={CONTACT_DIRECTORY_ENABLED ? undefined : phone.whatsapp} data-school={schoolName} novalidate>
   <div class="progress full" aria-hidden="true" hidden>
     <span class="progress-label">Step <b data-step-now>1</b> of 2</span>
     <span class="progress-bar"><span data-step-bar></span></span>
@@ -57,17 +58,18 @@ const schoolName = institutions[0].officialName;
     <button class="btn btn--secondary back" type="button" data-back hidden>Back</button>
     <button class="btn btn--primary next" type="button" data-next hidden>Next</button>
     <button class="btn btn--primary send" type="submit" disabled>Continue to WhatsApp</button>
-    <p class="hint">Your enquiry opens as a WhatsApp draft. Send it there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Prefer to call? <a data-call href={`tel:${phone.tel}`}>{phone.display}</a></p>
+    <p class="hint">Your enquiry opens as a WhatsApp draft. Send it there to contact us. Do not include Aadhaar, certificates or other sensitive documents. Prefer to call? <a data-call {...contactAttrs(`tel:${phone.tel}`)}>{phone.display}</a></p>
   </div>
   <div class="sent full" role="status" tabindex="-1" hidden>
     <p><strong>Not sent yet.</strong> Press Send in WhatsApp to finish. If WhatsApp did not open, use one of these.</p>
     <div class="btn-row">
-      <a class="btn" data-wa-link href={`https://wa.me/${phone.whatsapp}`} target="_blank" rel="noopener">Open WhatsApp</a>
-      <a class="btn btn--secondary" data-call href={`tel:${phone.tel}`}>Call {phone.display}</a>
+      <a class="btn" data-wa-link {...contactAttrs(`https://wa.me/${phone.whatsapp}`)} target="_blank" rel="noopener">Open WhatsApp</a>
+      <a class="btn btn--secondary" data-call {...contactAttrs(`tel:${phone.tel}`)}>Call {phone.display}</a>
     </div>
   </div>
-  <noscript><p class="full">This form needs JavaScript. Please call {phone.display} or <a href={`https://wa.me/${phone.whatsapp}`}>message us on WhatsApp</a>.</p></noscript>
+  <noscript><p class="full">This form needs JavaScript. See the <a href="/contact/">school contact directory</a>.</p></noscript>
 </form>
+<p data-contact-form-unavailable hidden>Online enquiries are temporarily unavailable. See the <a href="/contact/">school contact directory</a> for available options.</p>
 
 <style>
   .enquiry {
@@ -297,9 +299,10 @@ const schoolName = institutions[0].officialName;
     syncChips();
 
     const syncSubmit = () => {
-      submitBtn.disabled = !nameInput.value.trim();
+      submitBtn.disabled = !nameInput.value.trim() || !/^91\d{10}$/.test(form.dataset.whatsapp ?? '');
     };
     nameInput.addEventListener('input', syncSubmit);
+    document.addEventListener('maruthi:contacts-updated', syncSubmit);
 
     nextBtn.addEventListener('click', () => showStep(2, true));
     backBtn.addEventListener('click', () => showStep(1, true));
@@ -340,8 +343,14 @@ const schoolName = institutions[0].officialName;
       ];
 
       const waNumber = form.dataset.whatsapp ?? '';
+      if (!/^91\d{10}$/.test(waNumber)) {
+        error.textContent = 'Online enquiries are temporarily unavailable.';
+        error.hidden = false;
+        return;
+      }
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
       waLink.href = url;
+      waLink.dataset.contactWaText = lines.join('\n');
       sent.hidden = false;
       sent.focus();
       window.open(url, '_blank', 'noopener');

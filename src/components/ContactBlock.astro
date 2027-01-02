@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import { site, contacts, contextualContact, enquiryInstitution, whatsappUrl } from '../data/site';
 interface Props {
   heading?: string;
@@ -15,11 +16,11 @@ const message = institution ? 'Hello, I would like to enquire about admissions a
   <h3>{heading}</h3>
   {institutionName && <p class="inst">{institutionName}</p>}
   <ul>
-    <li><span>Admissions calls (shared)</span><a href={`tel:${phone.tel}`}>{phone.display}</a></li>
-    <li><span>General enquiries (shared)</span><a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a><a href={whatsappUrl(message, institution)} target="_blank" rel="noopener">WhatsApp</a></li>
-    <li><span>School office</span>{site.phones.slice(1).map((p) => <a href={`tel:${p.tel}`}>{p.display}</a>)}</li>
-    <li><span>School email</span><a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></li>
-    <li><span>Trust office email</span><a href={`mailto:${site.email}`}>{site.email}</a></li>
+    <li data-contact-group><span>Admissions calls (shared)</span><a {...contactAttrs(`tel:${phone.tel}`)}>{phone.display}</a></li>
+    <li data-contact-group><span>General enquiries (shared)</span><a {...contactAttrs(`tel:${contacts.general.tel}`)}>{contacts.general.display}</a><a {...contactAttrs(whatsappUrl(message, institution))} target="_blank" rel="noopener">WhatsApp</a></li>
+    <li data-contact-group><span>School office</span>{site.phones.slice(1).map((p) => <a {...contactAttrs(`tel:${p.tel}`)}>{p.display}</a>)}</li>
+    <li data-contact-group><span>School email</span><a {...contactAttrs(`mailto:${site.schoolEmail}`)}>{site.schoolEmail}</a></li>
+    <li data-contact-group><span>Trust office email</span><a {...contactAttrs(`mailto:${site.email}`)}>{site.email}</a></li>
     {contactPerson && <li><span>Contact</span>{contactPerson}</li>}
     <li><span>Arrange a visit</span>{site.officeHours}</li>
   </ul>

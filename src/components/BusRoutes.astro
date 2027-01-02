@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 /**
  * The Maruthi bus routes, with a box to find a village or town. Every route is in
  * the HTML, so the list works without JavaScript; the box only hides the others.
@@ -15,7 +16,7 @@ const t = site.transportDesk;
       <input type="search" placeholder="e.g. Attur, Thammampatti, Chinnasalem" autocomplete="off" data-br-input />
     </label>
     <p class="br-call">
-      Transport desk <a href={`tel:${t.tel}`}>{t.display}</a>
+      Transport desk <a {...contactAttrs(`tel:${t.tel}`)}>{t.display}</a>
     </p>
   </div>
   <p class="br-status" aria-live="polite" data-br-status>{busRoutes.length} listed routes. Each card shows the stops in order.</p>
@@ -31,7 +32,7 @@ const t = site.transportDesk;
     ))}
   </ul>
   <p class="br-none" hidden data-br-none>
-    No bus in this list names that place. Call the transport desk on <a href={`tel:${t.tel}`}>{t.display}</a>: a bus may still stop near you.
+    No bus in this list names that place. Call the transport desk on <a {...contactAttrs(`tel:${t.tel}`)}>{t.display}</a>: a bus may still stop near you.
   </p>
   <p class="br-note">{transportPhoneNote}</p>
 </div>

@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from '../components/PilotHero.astro';
 import { site, whatsappUrl } from '../data/site';
@@ -17,7 +18,7 @@ import { site, whatsappUrl } from '../data/site';
           <li><a href="/transport/">School transport</a></li>
           <li><a href="/contact/">Contact and directions</a></li>
         </ul>
-        <p class="lost-ask">Still stuck? Call the school office on <a href={`tel:${site.schoolOffice.tel}`}>{site.schoolOffice.display}</a> or <a href={whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.')} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
+        <p class="lost-ask">Still stuck? Call the school office on <a {...contactAttrs(`tel:${site.schoolOffice.tel}`)}>{site.schoolOffice.display}</a> or <a {...contactAttrs(whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.'))} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
       </div>
     </div>
   </section>

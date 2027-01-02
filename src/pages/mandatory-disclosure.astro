@@ -1,5 +1,6 @@
 ---
 /** Publish verified facts and actual document records; pending requirements stay in the internal register. */
+import { CONTACT_FALLBACKS, contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from '../components/PilotHero.astro';
 import '../styles/school-pilot.css';
@@ -16,7 +17,7 @@ const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIE
       <div class="container">
         <h2 id="general-title">General information</h2>
         <dl class="disclosure-facts">
-          {general.map(r => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+          {general.map(r => <div data-contact-group={r.contactKeys?.length ? '' : undefined}><dt>{r.label}</dt><dd>{r.contactKeys?.length ? r.contactKeys.map(key => <a style="display:block" {...contactAttrs((key.endsWith('email') ? 'mailto:' : 'tel:') + CONTACT_FALLBACKS[key].value)}>{CONTACT_FALLBACKS[key].display}</a>) : r.value}</dd></div>)}
         </dl>
       </div>
     </section>

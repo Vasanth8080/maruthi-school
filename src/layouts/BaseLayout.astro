@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import { CONTACT_DIRECTORY_ENABLED } from '../content/contact-directory-attrs';
+import { apiOrigin } from '../content/public-api';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import BottomBar from '../components/BottomBar.astro';
@@ -43,6 +45,10 @@ const {
 // Kept short so search results show the whole title (about 60 characters).
 const shortName = 'Maruthi School, Attur';
 const fullTitle = seoTitle ?? (title === site.name ? `${shortName} | Pre-KG to Class 12` : `${title} | ${shortName}`);
+let contactEndpoint: string | undefined;
+if (CONTACT_DIRECTORY_ENABLED) {
+  try { const origin = apiOrigin(); if (origin) contactEndpoint = new URL('/api/v1/contacts', origin).href; } catch { /* activation fails closed on invalid origin */ }
+}
 const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site.url).href;
 ---
 
@@ -77,16 +83,28 @@ const canonical = canonicalUrl ?? new URL(Astro.url.pathname, Astro.site ?? site
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+      {CONTACT_DIRECTORY_ENABLED && <style is:inline>
+      [data-contact-directory-active] [data-contact-key]:not([data-contact-available]),
+      [data-contact-directory-active] [data-contact-form]:not([data-contact-available]),
+      [data-contact-directory-active] [data-contact-group]:not([data-contact-group-ready]),
+      [data-contact-directory-active] [data-contact-feedback][hidden],
+      [data-contact-directory-active] [data-contact-form-unavailable][hidden] { display: none !important; }
+    </style>}
   </head>
-  <body data-institution={institution}>
+  <body data-institution={institution} data-contact-directory-active={CONTACT_DIRECTORY_ENABLED ? "" : undefined} data-contact-directory-url={contactEndpoint}>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header overlay={overlayHeader} />
     {crumbs && !crumbsInHero && <Breadcrumbs items={crumbs} strip />}
     <main id="main">
       <slot />
     </main>
+    {CONTACT_DIRECTORY_ENABLED && <noscript><p class="container">Enable JavaScript to view the current approved contact details.</p></noscript>}
     <Footer />
     <BottomBar eligibilityHref={eligibilityHref} admissionsHref="/admissions/" />
+    <script>
+      import { refreshContacts } from "../content/contact-directory-client.mjs";
+      void refreshContacts();
+    </script>
     <script>
       const io = new IntersectionObserver(
         (entries) =>

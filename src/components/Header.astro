@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import Logo from './Logo.astro';
 import { primaryNav, mobilePriority, mobileSecondary, site, admissionEnquiryHref, contextualCall } from '../data/site';
 
@@ -107,8 +108,8 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
         }
       </ul>
       <p class="drawer-contact">
-        <a href={`tel:${call.tel}`}>{call.label}: {call.display}</a>
-        <a href={`mailto:${site.schoolEmail}`}>Email the school</a>
+        <a {...contactAttrs(`tel:${call.tel}`)}>{call.label}: {call.display}</a>
+        <a {...contactAttrs(`mailto:${site.schoolEmail}`)}>Email the school</a>
       </p>
     </nav>
   </div>

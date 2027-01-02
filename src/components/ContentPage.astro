@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 /**
  * Renders a data-driven page (src/data/pages/school.ts).
  */
@@ -282,8 +283,8 @@ const cta = actions ? {headline:actions.headline,primary:actions.primary,seconda
               <div class="prose">
                 {b.text && <p set:html={b.text} />}
                 <div class="btn-row">
-                  <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.label}: {phone.display}</a>
-                  <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
+                  <a class="btn btn--secondary" {...contactAttrs(`tel:${phone.tel}`)}>Call {phone.label}: {phone.display}</a>
+                  <a class="btn btn--secondary" {...contactAttrs(whatsappUrl(b.whatsappText, contactInstitution))} target="_blank" rel="noopener">WhatsApp us</a>
                 </div>
               </div>
             </Section>

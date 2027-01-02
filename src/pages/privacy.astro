@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from '../components/PilotHero.astro';
 import '../styles/school-pilot.css';
@@ -48,7 +49,7 @@ import { site } from '../data/site';
       <h2>Changes to this policy</h2>
       <p>If the school changes how it collects or uses information through this website, this page will be updated first.</p>
 
-      <p class="contact-note"><strong>Website contact:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="contact-note"><strong>Website contact:</strong> <a {...contactAttrs(`mailto:${site.email}`)}>{site.email}</a></p>
     </div>
   </Section></div>
 </BaseLayout>

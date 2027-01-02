@@ -1,3 +1,4 @@
+import type { ContactKey } from '../content/contact-directory-attrs';
 import type { Verification } from './types';
 
 export interface DisclosureRow {
@@ -5,6 +6,7 @@ export interface DisclosureRow {
   value: string;
   status: Verification;
   note?: string;
+  contactKeys?: ContactKey[];
 }
 
 export interface StatutoryDocument {
@@ -29,11 +31,11 @@ export const generalInformation: DisclosureRow[] = [
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
   { label: 'Medium of Instruction', value: 'English (Tamil Nadu Matriculation curriculum)', status: 'PENDING', note: 'Medium for each stage to be confirmed by the school office (needs: school-medium).' },
   { label: 'Affiliating / Recognising Authority', value: 'Directorate of Private Schools, School Education Department, Government of Tamil Nadu (public exams by DGE, Tamil Nadu)', status: 'VERIFIED' },
-  { label: 'Admissions Calls (shared)', value: '+91 97511 33133', status: 'VERIFIED' },
-  { label: 'General Enquiries & WhatsApp (shared)', value: '+91 98438 08104', status: 'VERIFIED' },
-  { label: 'School Office Phone', value: '+91 98438 00102, +91 98438 08107', status: 'VERIFIED' },
-  { label: 'School Office Email', value: 'maruthimatric20@gmail.com', status: 'VERIFIED' },
-  { label: 'Trust Office Email (shared)', value: 'maruthiedutrust1995@gmail.com', status: 'VERIFIED' },
+  { label: 'Admissions Calls (shared)', contactKeys: ['group-admissions'], value: '+91 97511 33133', status: 'VERIFIED' },
+  { label: 'General Enquiries & WhatsApp (shared)', contactKeys: ['group-general'], value: '+91 98438 08104', status: 'VERIFIED' },
+  { label: 'School Office Phone', contactKeys: ['school-office-1', 'school-office-2'], value: '+91 98438 00102, +91 98438 08107', status: 'VERIFIED' },
+  { label: 'School Office Email', contactKeys: ['school-email'], value: 'maruthimatric20@gmail.com', status: 'VERIFIED' },
+  { label: 'Trust Office Email (shared)', contactKeys: ['group-email'], value: 'maruthiedutrust1995@gmail.com', status: 'VERIFIED' },
   { label: 'Principal / Head of School', value: 'Mrs. M. Suganthi, M.A., B.Ed.', status: 'VERIFIED' },
   { label: 'UDISE+ Code & Recognition Number', value: 'Maintained at the school office; published online once verified with office records', status: 'PENDING' },
 ];

@@ -5,7 +5,6 @@ import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
 import { photos } from '../media';
 import { schoolHistory } from '../schoolStatus';
-import { site } from '../site';
 
 // Published cross-site pathway links use working production aliases until the
 // group custom-domain cutover. Recheck destinations then.
@@ -607,7 +606,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Contact the school office',
         paras: [
-          'For questions about a current pupil, call <a href="tel:' + site.schoolOffice.tel + '">' + site.schoolOffice.display + '</a> or email <a href="mailto:' + site.schoolEmail + '">' + site.schoolEmail + '</a>.',
+          'For questions about a current pupil, use the <a href="/contact/">school office phone or email</a>.',
           'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a>.',
         ],
       },
@@ -656,7 +655,7 @@ export const schoolPages: Record<string, PageContent> = {
         id: 'route-enquiry',
         title: 'Confirm your pickup stop',
         paras: [
-          'Call the transport desk on <a href="tel:' + site.transportDesk.tel + '">' + site.transportDesk.display + '</a> with your area and the class your child is joining. Ask about the pickup time and current transport fee. No name or full address is needed.',
+          'Call the <a href="/contact/">transport desk</a> with your area and the class your child is joining. Ask about the pickup time and current transport fee. No name or full address is needed.',
           'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a> and include the area you need a bus from.',
         ],
         variant: 'alt',
