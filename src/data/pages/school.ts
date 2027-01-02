@@ -68,7 +68,7 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'Teaching children from around Attur since 2001',
         paras: [
           schoolHistory,
-          'Maruthi Matriculation Higher Secondary School is part of <a href="https://maruthiinstitutions.org/" target="_blank" rel="noopener">Maruthi Institutions</a>, run by Maruthi Educational Trust, founded in 1995.',
+          'Maruthi Matriculation Higher Secondary School is part of <a href="https://maruthiinstitutions.org/" target="_blank" rel="noopener">Maruthi Institutions</a>, run by Maruthi Educational Trust. Maruthi Institutions has been serving since 1996.',
         ],
         photo: photos.schoolBuilding,
         link: { label: 'Mandatory Disclosures', href: '/mandatory-disclosure/' },

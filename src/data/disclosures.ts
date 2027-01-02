@@ -23,7 +23,7 @@ export interface InfrastructureItem {
 
 export const generalInformation: DisclosureRow[] = [
   { label: 'Name of the School', value: 'Maruthi Matriculation Higher Secondary School', status: 'VERIFIED' },
-  { label: 'Management / Trust', value: 'Maruthi Educational Trust (founded 1995)', status: 'VERIFIED' },
+  { label: 'Management / Trust', value: 'Maruthi Educational Trust', status: 'VERIFIED' },
   { label: 'Year of Establishment (School)', value: '2001 (as Maruthi Higher Secondary School; Matriculation since 2020)', status: 'VERIFIED' },
   { label: 'Complete Address', value: 'NH 79, Manivizhundan South (PO), Thalaivasal Taluk, Salem, Tamil Nadu 636 121', status: 'VERIFIED' },
   { label: 'Classes Offered', value: 'Pre-KG, LKG, UKG and Classes 1 to 12', status: 'VERIFIED' },
@@ -41,7 +41,7 @@ export const generalInformation: DisclosureRow[] = [
 export const statutoryDocuments: StatutoryDocument[] = [
   {
     title: 'Trust Deed / Registration Certificate',
-    authority: 'Maruthi Educational Trust (founded 1995)',
+    authority: 'Maruthi Educational Trust',
     reference: 'Registration number and date awaiting office upload',
     status: 'PENDING',
     availability: 'To be confirmed by the Trust office',

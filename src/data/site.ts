@@ -32,7 +32,7 @@ export const groupSite = {
   name: 'Maruthi Institutions',
   url: 'https://maruthiinstitutions.org',
   trustName: 'Maruthi Educational Trust',
-  trustEst: '1995',
+  heritageSince: '1996',
 };
 
 export const site = {

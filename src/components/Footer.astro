@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
         <p>{site.descriptor}</p>
         <p class="motto">Empathy, Emulate, Excel</p>
         <p class="group-note">
-          Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}, est. {groupSite.trustEst}).
+          Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}). Since {groupSite.heritageSince}.
         </p>
         <ul class="social" aria-label="Social media">
           {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
