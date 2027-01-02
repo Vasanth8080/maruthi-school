@@ -1,14 +1,16 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PilotHero from '../components/PilotHero.astro';
 import { site, whatsappUrl } from '../data/site';
 ---
 
-<BaseLayout title="Page not found" description="This page could not be found on the Maruthi School website." noindex>
+<BaseLayout title="Page not found" description="This page could not be found on the Maruthi School website." noindex crumbsInHero>
+  <PilotHero label="Page not found" eyebrow="Maruthi School" title="This page isn’t here" lede="The link may be old, or the page may have moved. Choose one of the school pages below." />
   <section class="lost">
     <div class="container lost-grid">
       <div>
-        <h1>This page isn’t here.</h1>
-        <p>The link may be old, or the page may have moved. These are the pages parents look for most.</p>
+        <h2>Find what you need</h2>
         <ul class="lost-links">
           <li><a href="/">Home</a></li>
           <li><a href="/admissions/">Admissions</a></li>
@@ -16,7 +18,7 @@ import { site, whatsappUrl } from '../data/site';
           <li><a href="/transport/">School transport</a></li>
           <li><a href="/contact/">Contact and directions</a></li>
         </ul>
-        <p class="lost-ask">Still stuck? Call <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a> or <a href={whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.')} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
+        <p class="lost-ask">Still stuck? Call the school office on <a {...contactAttrs(`tel:${site.schoolOffice.tel}`)}>{site.schoolOffice.display}</a> or <a {...contactAttrs(whatsappUrl('Hello, I was looking for a page on the Maruthi School website and could not find it.'))} target="_blank" rel="noopener">ask on WhatsApp</a>.</p>
       </div>
     </div>
   </section>
@@ -24,7 +26,7 @@ import { site, whatsappUrl } from '../data/site';
 
 <style>
   .lost {
-    padding-block: clamp(3rem, 2rem + 5vw, 7rem);
+    padding-block: clamp(2rem, 1rem + 3vw, 4rem);
   }
   .lost-grid {
     display: grid;

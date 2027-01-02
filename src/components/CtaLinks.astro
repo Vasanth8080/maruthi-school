@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 /**
  * Up to two buttons. Gold belongs to "Admission Enquiry" alone, so its place
  * is decided here and not page by page: the enquiry comes first in gold, and
@@ -19,7 +20,7 @@ const out = (c: Cta) => (c.href.startsWith('http') ? { target: '_blank', rel: 'n
   ctas.length > 0 && (
     <div class="btn-row">
       {ctas.map((c) => (
-        <a class:list={['btn', isEnquiry(c) ? 'btn--primary' : 'btn--secondary']} href={c.href} {...out(c)}>{c.label}</a>
+        <a class:list={['btn', isEnquiry(c) ? 'btn--primary' : 'btn--secondary']} {...contactAttrs(c.href)} {...out(c)}>{c.label}</a>
       ))}
     </div>
   )

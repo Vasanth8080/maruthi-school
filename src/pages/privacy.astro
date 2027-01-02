@@ -1,6 +1,8 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import PilotHero from '../components/PilotHero.astro';
+import '../styles/school-pilot.css';
 import Section from '../components/Section.astro';
 import { site } from '../data/site';
 ---
@@ -9,13 +11,14 @@ import { site } from '../data/site';
   title="Privacy Policy"
   description="How Maruthi School handles information submitted through this website and through linked communication services."
   crumbs={[{ label: 'Privacy Policy' }]}
+  crumbsInHero
 >
-  <PageHero
-    title="Privacy Policy"
+  <PilotHero
+    label="Privacy Policy" eyebrow="Maruthi School · Website information" title="Privacy Policy"
     lede="This page explains what information the Maruthi School website handles, why it is used and the choices available to you."
   />
 
-  <Section variant="alt">
+  <div class="school-pilot"><Section tight>
     <div class="prose legal">
       <p><strong>Last updated:</strong> 29 December 2026</p>
 
@@ -46,9 +49,9 @@ import { site } from '../data/site';
       <h2>Changes to this policy</h2>
       <p>If the school changes how it collects or uses information through this website, this page will be updated first.</p>
 
-      <p class="contact-note"><strong>Website contact:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></p>
+      <p class="contact-note"><strong>Website contact:</strong> <a {...contactAttrs(`mailto:${site.email}`)}>{site.email}</a></p>
     </div>
-  </Section>
+  </Section></div>
 </BaseLayout>
 
 <style>

@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 /** Closing band of an institution page: come and see it, with the enquiry in gold. */
 import { admissionContact, institutionFromPath } from '../data/site';
 interface Props {
@@ -22,8 +23,8 @@ const phone = admissionContact(institutionFromPath(enquireHref));
       <p>{text}</p>
       <div class="btn-row">
         <a class="btn btn--primary" href={enquireHref}>Admission Enquiry</a>
-        <a class="btn btn--secondary" href={visitHref} target="_blank" rel="noopener">Plan a visit</a>
-        <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Admissions: {phone.display}</a>
+        <a class="btn btn--secondary" {...contactAttrs(visitHref)} target="_blank" rel="noopener">Plan a visit</a>
+        <a class="btn btn--secondary" {...contactAttrs(`tel:${phone.tel}`)}>Admissions: {phone.display}</a>
       </div>
     </div>
     <img src={photo.src} alt={photo.alt} loading="lazy" decoding="async" style={`object-position:${pos}`} />

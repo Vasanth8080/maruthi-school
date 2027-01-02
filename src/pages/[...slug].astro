@@ -7,6 +7,8 @@
  */
 import type { GetStaticPaths } from 'astro';
 import ContentPage from '../components/ContentPage.astro';
+import SchoolAcademicPilot from '../components/SchoolAcademicPilot.astro';
+import SchoolFacilitiesPilot from '../components/SchoolFacilitiesPilot.astro';
 import { schoolPages } from '../data/pages/school';
 import type { PageContent } from '../data/pages/types';
 
@@ -22,4 +24,6 @@ interface Props {
 const { page } = Astro.props;
 ---
 
-<ContentPage page={page} />
+{page.path === '/academics/' ? <SchoolAcademicPilot page={page} /> :
+  page.path === '/facilities/' ? <SchoolFacilitiesPilot page={page} /> :
+  <ContentPage page={page} />}

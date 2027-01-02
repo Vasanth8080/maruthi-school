@@ -1,5 +1,4 @@
 import type { Verified } from './types';
-import { site, admissionContact } from './site';
 
 export const schoolHistory =
   'The school began in 2001 as Maruthi Higher Secondary School and became Maruthi Matriculation School in 2020.';
@@ -21,13 +20,12 @@ export interface SchoolFaq {
   a: Verified<string>;
 }
 
-const phone = site.transportDesk.display;
 
 export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'My child is small. Which class should they join?',
     a: {
-      value: `For LKG, children must have completed 3 years by 31 July. For other classes, tell us your child’s age in years and months, or call ${admissionContact('school').display}, and the office will guide you on the right class.`,
+      value: `For LKG, children must have completed 3 years by 31 July. For other classes, tell us your child’s age in years and months, or call admissions using the school contact directory, and the office will guide you on the right class.`,
       status: 'VERIFIED',
       source: 'LKG age from the school team’s mock site, 30 Dec 2026; other ages pending',
     },
@@ -44,7 +42,7 @@ export const schoolFaqs: SchoolFaq[] = [
   {
     q: 'Is there a school bus near us?',
     a: {
-      value: `Maruthi lists 25 bus routes; 23 are shown on the School Transport page. For Bus 22 or 23, or to confirm your stop, call the transport desk on ${phone}.`,
+      value: `Maruthi lists 25 bus routes; 23 are shown on the School Transport page. For Bus 22 or 23, or to confirm your stop, call the transport desk listed on the School Transport page.`,
       status: 'VERIFIED',
       source: 'Transport page',
     },

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PilotHero from '../../components/PilotHero.astro';
+import '../../styles/school-pilot.css';
 import Section from '../../components/Section.astro';
 import { publicNotice } from '../../content/public-repository';
 import { publicHeaders } from '../../content/public-api';
@@ -16,9 +17,9 @@ const heading = item?.title ?? (notice.unavailable ? 'Notices temporarily unavai
 const lede = item?.summary ?? (notice.unavailable ? 'Please try again later.' : 'This notice is no longer available.');
 const day = (d: string) => new Date(d).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
 ---
-<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={heading} description={lede} noindex={!item} crumbs={[{label:'Notices & Circulars',href:'/notices/'},{label:heading}]}>
-  <PageHero title={heading} lede={lede} />
-  <Section>
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/notices/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={heading} description={lede} noindex={!item} crumbsInHero crumbs={[{label:'Notices & Circulars',href:'/notices/'},{label:heading}]}>
+  <PilotHero label={heading} eyebrow="Maruthi School · Official updates" title={heading} lede={lede} crumbs={[{label:"Notices & Circulars",href:"/notices/"},{label:heading}]} />
+  <div class="school-pilot"><Section tight>
     {item && <article class="prose">
       <p class="notice-meta">Published <time datetime={item.publishedAt}>{day(item.publishedAt)}</time></p>
       {item.body.map(paragraph => <p>{paragraph}</p>)}
@@ -27,6 +28,6 @@ const day = (d: string) => new Date(d).toLocaleDateString('en-IN',{day:'numeric'
       </aside>}
     </article>}
     <p><a class="link-arrow" href="/notices/">All school notices</a></p>
-  </Section>
+  </Section></div>
 </BaseLayout>
 <style>.notice-meta { color: var(--ink-3); font-size: var(--fs-sm); } .prose { overflow-wrap: anywhere; }</style>

@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 import Logo from './Logo.astro';
 import { footerColumns, groupSite, site, contacts, whatsappUrl } from '../data/site';
 const year = new Date().getFullYear();
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
         <p>{site.descriptor}</p>
         <p class="motto">Empathy, Emulate, Excel</p>
         <p class="group-note">
-          Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}, est. {groupSite.trustEst}).
+          Part of <a href={groupSite.url} target="_blank" rel="noopener">{groupSite.name}</a> ({groupSite.trustName}). Since {groupSite.heritageSince}.
         </p>
         <ul class="social" aria-label="Social media">
           {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
@@ -40,11 +41,11 @@ const year = new Date().getFullYear();
         <a href={site.address.directionsUrl} target="_blank" rel="noopener">Directions</a>
       </address>
       <p>
-        <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp: {contacts.general.display}</a>
-        {site.phones.slice(1).map((p, i) => <a href={`tel:${p.tel}`}>{i === 0 ? 'School office: ' : ''}{p.display}</a>)}
-        <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a {...contactAttrs(`tel:${site.primaryPhone.tel}`)}>Admissions: {site.primaryPhone.display}</a>
+        <a {...contactAttrs(`tel:${contacts.general.tel}`)}>General enquiries: {contacts.general.display}</a>
+        <a {...contactAttrs(whatsappUrl())} target="_blank" rel="noopener">WhatsApp</a>
+        {site.phones.slice(1).map((p, i) => <a {...contactAttrs(`tel:${p.tel}`)}>{i === 0 ? 'School office: ' : ''}{p.display}</a>)}
+        <a {...contactAttrs(`mailto:${site.schoolEmail}`)}>School email: {site.schoolEmail}</a>
       </p>
     </div>
 

@@ -32,7 +32,7 @@ export const groupSite = {
   name: 'Maruthi Institutions',
   url: 'https://maruthiinstitutions.org',
   trustName: 'Maruthi Educational Trust',
-  trustEst: '1995',
+  heritageSince: '1996',
 };
 
 export const site = {
@@ -72,6 +72,18 @@ export const site = {
     { label: 'YouTube', href: 'https://www.youtube.com/@maruthigroupofinstitutions/' },
   ],
 } as const;
+
+/** Route quick calls by the visitor's task without changing the admission enquiry target. */
+export const contextualCall = (path: string) => {
+  const route = path.replace(/\/?$/, '/');
+  if (route === '/transport/') {
+    return { ...site.transportDesk, label: 'Transport desk', shortLabel: 'Transport' };
+  }
+  if (['/parents/', '/student-support/', '/contact/', '/news/', '/notices/', '/mandatory-disclosure/', '/privacy/'].includes(route) || /^(\/news\/|\/notices\/)/.test(route)) {
+    return { ...site.schoolOffice, label: 'School office', shortLabel: 'School office' };
+  }
+  return { ...contacts.admissions.school, label: 'Admissions', shortLabel: 'Admissions' };
+};
 
 export const whatsappUrl = (
   text = 'Hello, I have an enquiry about Maruthi Matriculation Higher Secondary School.',

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import PageHero from '../../components/PageHero.astro';
+import PilotHero from '../../components/PilotHero.astro';
+import '../../styles/school-pilot.css';
 import Section from '../../components/Section.astro';
 import { publicArticle } from '../../content/public-repository';
 import { publicHeaders } from '../../content/public-api';
@@ -27,9 +28,9 @@ const jsonLd = item ? {
   ...(hero ? { image: new URL(hero.src, site.url).href } : {}),
 } : undefined;
 ---
-<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={heading} description={lede} noindex={!item} article={Boolean(item)} socialImage={hero} jsonLd={jsonLd} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: heading }]}>
-  <PageHero title={heading} lede={lede} image={hero?.src} imageAlt={hero?.alt} imageCaption={photoCaption(hero)} imageFrame="wide" />
-  <Section>
+<BaseLayout canonicalUrl={item?.distribution==='shared' ? new URL('/news/'+item.slug+'/', 'https://maruthiinstitutions.org').href : undefined} title={heading} description={lede} noindex={!item} crumbsInHero article={Boolean(item)} socialImage={hero} jsonLd={jsonLd} crumbs={[{ label: 'News & Events', href: '/news/' }, { label: heading }]}>
+  <PilotHero label={heading} eyebrow="Maruthi School · Campus news" title={heading} lede={lede} photo={hero ? {src: hero.src, alt: hero.alt} : undefined} caption={photoCaption(hero)} crumbs={[{label: "News & Events",href:"/news/"},{label: heading}]} />
+  <div class="school-pilot"><Section tight>
     {item && (
       <article class="prose">
         {date && <p class="article-date"><time datetime={date}>{day(date)}</time>{item.venue && <span> · {item.venue}</span>}</p>}
@@ -48,7 +49,7 @@ const jsonLd = item ? {
       </article>
     )}
     <p><a class="link-arrow" href="/news/">All school news &amp; events</a></p>
-  </Section>
+  </Section></div>
 </BaseLayout>
 <style>
   .article-date, figcaption { color: var(--ink-3); font-size: var(--fs-sm); }

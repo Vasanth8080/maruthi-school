@@ -1,9 +1,8 @@
 /**
  * Everything the site still needs from the institutions before it can be
- * called complete and correct. Pages reference these ids; production shows
- * nothing for a missing fact, preview builds show a "Pending" note, and
- * scripts/content-status.mjs turns this list into the checklist handed to
- * the Trust office.
+ * called complete and correct. Keep missing and unverified facts as internal
+ * follow-up records; editorial public pages should not expose them as requests.
+ * Reconcile with the existing office checklist before requesting anything again.
  *
  * When a detail arrives: put the fact in the right data file (records.ts,
  * institutions.ts, programmes.ts, site.ts…) as VERIFIED with its source, then
@@ -52,6 +51,7 @@ export const needs: Need[] = [
   n('group-stats', 'Group', 'When available', 'Headline numbers you are happy to publish, each with year and source (e.g. students enrolled 2026–27 per institution)', 'The IA forbids any number without its year and source, so the stats row is hidden.', 'Trust office'),
 
   // SCHOOL
+  n('school-statutory-records', 'School', 'Before launch', 'Current UDISE+ and recognition identifiers; Trust registration, recognition/renewal, building safety, fire safety, sanitation/water certificates; approved class-wise fee schedule; class and medium-wise seats, current aggregate teaching/non-teaching staff and pupil strength; academic calendar and applicable committee records. Confirm which Rule 17(3) records are displayed on the school noticeboard or website.', 'Preserve genuine compliance gaps internally. Publish verified information; no individual faculty biographies or fabricated counts. Noticeboard or website is permitted under Rule 17(3); retain evidence of the chosen compliant publication method and meet any separate applicable requirements.', 'School office and Trust office — current official documents and counts only'),
   n('school-medium', 'School', 'Before launch', 'Medium of instruction (English / Tamil / both) for each stage', 'Basic question every parent asks.', 'School office'),
   n('school-hsc-groups', 'School', 'Before launch', 'The four Class 11–12 groups (Biology, Computer Science, Science, Arts) are now shown. Send the subjects in each group and the seats per group for 2026–27', 'Parents compare groups by their subjects.', 'School office'),
   n('school-kg-age', 'School', 'Before launch', 'One confirmed list: which classes take admission (including Classes 10 and 12), the age rule for Pre-KG, UKG and Class 1 (LKG age already known), and the papers needed for each class. The group site and the school team’s mock site differ, so the site uses the confirmed LKG rule and otherwise directs parents to the office', 'Parents need one answer, the same on both sites.', 'School office'),

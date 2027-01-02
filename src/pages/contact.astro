@@ -1,139 +1,79 @@
 ---
+import { contactAttrs, CONTACT_DIRECTORY_ENABLED, optionalContactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Section from '../components/Section.astro';
+import PilotHero from '../components/PilotHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
-import Pending from '../components/Pending.astro';
+import '../styles/school-pilot.css';
 import { photos } from '../data/media';
 import { site, groupSite, contacts, whatsappUrl } from '../data/site';
-
 const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with my child. When can we come?');
 ---
-
-<BaseLayout
-  title="Contact"
-  description="Contact Maruthi Matriculation Higher Secondary School, NH 79, Manivizhundan South, Thalaivasal, Salem. Phone, WhatsApp, email and directions."
-  crumbs={[{ label: 'Contact' }]}
->
-  <PageHero
-    title="*Visit*, call or message the school"
-    lede="The school is on the Maruthi campus on NH 79 at Manivizhundan South, near Thalaivasal and Attur. Call or WhatsApp to arrange a visit with your child."
-    image={photos.campusAerialWide.src}
-    imageAlt={photos.campusAerialWide.alt}
-    imageFrame="wide"
-  />
-  <Section tight srTitle="Ways to reach us">
-    <div class="grid grid-3">
-      <div class="card">
-        <h3>Visit</h3>
-        <address>{site.address.lines.map((l) => <>{l}<br /></>)}</address>
-        <p><a class="link-arrow" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a></p>
-        <p><a class="link-arrow" href={site.address.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a></p>
-        <figure class="entrance-landmark">
-          <img src={photos.entrance.src} alt={photos.entrance.alt} loading="lazy" decoding="async" width="1600" height="1067" />
-          <figcaption>Campus entrance from NH 79</figcaption>
-        </figure>
-        <Pending what="How a visitor reaches the school building from the NH 79 gate, with a landmark (school office)." />
+<BaseLayout title="Contact" description="Contact Maruthi Matriculation Higher Secondary School, NH 79, Manivizhundan South, Thalaivasal, Salem. Phone, WhatsApp, email and directions." crumbs={[{label:'Contact'}]} crumbsInHero>
+  <PilotHero label="Contact" eyebrow="Maruthi School · Visit & enquiries" title="Come and see the school" lede="Visit our campus on NH 79 at Manivizhundan South, near Attur and Thalaivasal. Speak to the school office to arrange a tour with your child." photo={photos.campusAerialWide} caption="Maruthi campus on NH 79" primary={{label:'Admission Enquiry',href:'#enquire'}} secondary={{label:'Get directions',href:site.address.directionsUrl}} />
+  <div class="school-pilot">
+    <section class="pilot-section" aria-labelledby="contact-details">
+      <div class="container pilot-grid pilot-two">
+        <div>
+          <p class="pilot-kicker">Find us</p>
+          <h2 id="contact-details">Visit the campus</h2>
+          <address>{site.address.lines.map(l => <>{l}<br /></>)}</address>
+          <div class="btn-row"><a class="btn btn--secondary" href={site.address.directionsUrl} target="_blank" rel="noopener">Get directions</a><a class="link-arrow" href={site.address.mapsUrl} target="_blank" rel="noopener">Open in Google Maps</a></div>
+          <figure class="pilot-figure" style="margin-top:1rem"><img class="pilot-photo" src={photos.entrance.src} alt={photos.entrance.alt} loading="lazy" decoding="async" width="1600" height="1067" style="object-position:50% 70%;aspect-ratio:16/6"/><figcaption>Campus entrance from NH 79</figcaption></figure>
+        </div>
+        <aside class="pilot-panel">
+          <p class="pilot-kicker">Speak to the right team</p><h3>School contact directory</h3>
+          <dl class="contact-list">
+            <div data-contact-group><dt>Admissions calls <small data-admissions-source>Shared group admissions</small></dt><dd><a {...contactAttrs(`tel:${contacts.admissions.school.tel}`)}>{contacts.admissions.school.display}</a></dd></div>
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>School admissions email</dt><dd><a {...optionalContactAttrs("school-admissions-email", "email")}></a></dd></div>}
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>Shared admissions email</dt><dd><a {...optionalContactAttrs("group-admissions-email", "email")}></a></dd></div>}
+            <div data-contact-group><dt>School office <small>Current pupils, parents and school enquiries</small></dt><dd class="contact-channels">{site.phones.slice(1).map(p => <a {...contactAttrs(`tel:${p.tel}`)}>{p.display}</a>)}<a {...contactAttrs(`mailto:${site.schoolEmail}`)}>{site.schoolEmail}</a></dd></div>
+            <div data-contact-group><dt>Transport desk <small>Bus routes, stops and timings</small></dt><dd class="contact-channels"><a {...contactAttrs(`tel:${site.transportDesk.tel}`)}>{site.transportDesk.display}</a>{CONTACT_DIRECTORY_ENABLED && <a {...optionalContactAttrs("group-transport-email", "email")}></a>}</dd></div>
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>Hostel enquiries <small>Shared hostel contacts</small></dt><dd class="contact-channels"><a {...optionalContactAttrs("group-hostel-phone", "tel")}></a><a {...optionalContactAttrs("group-hostel-email", "email")}></a></dd></div>}
+            <div data-contact-group><dt>General enquiries <small>Shared phone and WhatsApp</small></dt><dd class="contact-channels contact-channels--inline"><a {...contactAttrs(`tel:${contacts.general.tel}`)}>{contacts.general.display}</a><a data-contact-whatsapp-number {...contactAttrs(whatsappUrl('Hello, I have an enquiry about Maruthi School.'))} target="_blank" rel="noopener">WhatsApp</a></dd></div>
+            <div data-contact-group><dt>Trust office <small>Shared group contact</small></dt><dd class="contact-channels"><a {...contactAttrs(`mailto:${site.email}`)}>{site.email}</a></dd></div>
+          </dl>
+          <p><a href={groupSite.url+'/contact/'} target="_blank" rel="noopener">Group contact directory</a></p>
+          <p data-contact-feedback hidden>Contact details are temporarily unavailable. Please try again later.</p>
+          <p class="pilot-quiet">{site.officeHours}</p>
+          <div class="btn-row"><a class="btn btn--primary" {...contactAttrs(visitUrl)} target="_blank" rel="noopener">Arrange a visit on WhatsApp</a></div>
+        </aside>
       </div>
-      <div class="card">
-        <h3>Call the school office</h3>
-        <ul class="plain">
-          {site.phones.map((p) => <li><span>{p.label}</span> <a href={`tel:${p.tel}`}>{p.display}</a></li>)}
-          <li><span>General enquiries</span> <a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a></li>
-        </ul>
-        <p class="muted">{site.officeHours}</p>
-        <Pending what="Office hours (days and times) from the school office." />
+    </section>
+    <section class="pilot-section pilot-tint" aria-labelledby="map-title">
+      <div class="container">
+        <h2 id="map-title">Location and directions</h2>
+        <div class="map"><iframe title="Map showing Maruthi Matriculation Higher Secondary School, Manivizhundan South, Attur" src={site.address.mapEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <p><a class="link-arrow" href="/transport/#routes">Find your school bus route</a></p>
       </div>
-      <div class="card">
-        <h3>Message</h3>
-        <ul class="plain">
-          <li><a href={visitUrl} target="_blank" rel="noopener">WhatsApp: {contacts.general.display}</a></li>
-          <li><span>School office</span> <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></li>
-          <li><span>Group office</span> <a href={`mailto:${site.email}`}>{site.email}</a></li>
-        </ul>
-        <h3 class="follow">Follow us</h3>
-        <ul class="plain">
-          {site.social.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}
-        </ul>
-        <h3 class="follow">Part of {groupSite.name}</h3>
-        <p class="muted">The school is one of four Maruthi institutions on the same campus. <a href={groupSite.url} target="_blank" rel="noopener">Visit the group website</a>.</p>
+    </section>
+    <section class="pilot-section pilot-album" id="enquire" aria-labelledby="enquire-title">
+      <div class="container pilot-grid pilot-two">
+        <div>
+          <h2 id="enquire-title">Ask about admission</h2>
+          <p>Tell us the class you are considering and your question. The form prepares your message for you to send on WhatsApp.</p>
+          <EnquiryForm />
+        </div>
+        <div>
+          <h3>Follow school updates</h3>
+          <ul class="pilot-jumps">{site.social.map(s => <li><a href={s.href} target="_blank" rel="noopener">{s.label}</a></li>)}</ul>
+          <h3>Part of Maruthi Institutions</h3>
+          <p>Our school shares a campus with the other Maruthi institutions. <a href={groupSite.url} target="_blank" rel="noopener">Visit the group website</a>.</p>
+          <a class="link-arrow" href="/news/">School news & events</a>
+        </div>
       </div>
-    </div>
-  </Section>
-  <Section tight>
-    <div class="map">
-      <iframe
-        title="Map showing Maruthi Matriculation Higher Secondary School, Manivizhundan South, Attur"
-        src={site.address.mapEmbed}
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-  </Section>
-  <Section variant="alt" title="Ask about admission" id="enquire">
-    <div style="max-width:48rem"><EnquiryForm /></div>
-  </Section>
+    </section>
+  </div>
 </BaseLayout>
-
 <style>
-  address {
-    font-style: normal;
-    color: var(--ink-2);
-    margin-bottom: 1rem;
-  }
-  .plain {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 1rem;
-    display: grid;
-    gap: 0.5rem;
-    overflow-wrap: anywhere;
-  }
-  .plain span {
-    display: inline-block;
-    min-width: 6rem;
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-  }
-  .follow {
-    margin-top: 1.25rem;
-    font-size: var(--fs-base);
-  }
-  .entrance-landmark {
-    margin: 1rem 0 0;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: var(--r);
-    background: var(--paper-2);
-  }
-  .entrance-landmark img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 3 / 1;
-    object-fit: cover;
-    object-position: 50% 70%;
-    border-radius: calc(var(--r) - 4px);
-  }
-  .entrance-landmark figcaption {
-    padding: 0.5rem 0.25rem 0.15rem;
-    font-size: var(--fs-sm);
-    color: var(--ink-3);
-  }
-  .map {
-    border-radius: var(--r-lg);
-    overflow: hidden;
-    border: 1px solid var(--line);
-    height: clamp(280px, 38vw, 440px);
-    background: var(--paper-2);
-  }
-  .map iframe {
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: block;
-  }
-  .muted {
-    color: var(--ink-3);
-    font-size: var(--fs-sm);
-  }
+  address{font-style:normal;color:var(--ink-2);margin:1rem 0}
+  .contact-list{margin:1rem 0 0}
+  .contact-list div{display:grid;gap:.15rem;padding:.7rem 0;border-top:1px solid var(--line)}
+  .contact-list dt{font-size:.9rem;font-weight:600;color:var(--ink-3)}
+  .contact-list dd{margin:0;overflow-wrap:anywhere}
+  .contact-list dt small{display:block;font-size:.8rem;font-weight:400;line-height:1.4;margin:.1rem 0 .3rem}
+  .contact-channels{display:grid;gap:.25rem}
+  .contact-channels--inline{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.25rem}
+  .contact-list a{display:inline-block;padding:.2rem 0;font-weight:600;text-underline-offset:.2em}
+  .map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);height:clamp(280px,38vw,440px);background:var(--paper-2);margin-top:1rem}
+  .map iframe{width:100%;height:100%;border:0;display:block}
 </style>

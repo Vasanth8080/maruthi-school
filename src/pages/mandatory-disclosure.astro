@@ -1,112 +1,56 @@
 ---
-/**
- * Statutory information for parents and inspecting authorities. Every row is
- * listed, so the page always shows what is disclosed. A row still awaiting the
- * school office says "Not yet published online" on the live
- * site; only local development can show the working text with a Pending tag.
- */
+/** Publish verified facts and actual document records; pending requirements stay in the internal register. */
+import { CONTACT_FALLBACKS, contactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import Section from '../components/Section.astro';
-import { showPending } from '../lib/verify';
-import { site } from '../data/site';
+import PilotHero from '../components/PilotHero.astro';
+import '../styles/school-pilot.css';
 import { generalInformation, statutoryDocuments, academicOverview, infrastructureAndSafety } from '../data/disclosures';
-import type { Verification } from '../data/types';
-
-const onRequest = 'Not yet published online.';
-const shown = (value: string, status: Verification) => (status === 'VERIFIED' || showPending ? value : onRequest);
-const pending = (status: Verification) => status !== 'VERIFIED' && showPending;
+const documents = statutoryDocuments.filter(row => row.status === 'VERIFIED');
+const general = generalInformation.filter(row => row.status === 'VERIFIED');
+const academic = academicOverview.filter(row => row.status === 'VERIFIED');
+const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIED');
 ---
-
-<BaseLayout
-  title="Mandatory Disclosures"
-  description="Statutory information for Maruthi Matriculation Higher Secondary School: recognition, management, certificates, academics, infrastructure and safety."
-  crumbs={[{ label: 'Mandatory Disclosures' }]}
->
-  <PageHero
-    title="Mandatory disclosures"
-    lede="Statutory information about the school for parents and authorities. For details not yet published online, please contact the school office."
-  />
-
-  <Section tight title="General information" id="general">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="General information table">
-      <table>
-        <tbody>
-          {generalInformation.map((r) => (
-            <tr>
-              <th scope="row">{r.label}</th>
-              <td>{shown(r.value, r.status)} {pending(r.status) && <span class="pending">Pending</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </Section>
-
-  <Section variant="alt" title="Recognition, certificates and records" id="documents">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Recognition, certificates and records table">
-      <table>
-        <thead>
-          <tr><th scope="col">Document</th><th scope="col">Issued by</th><th scope="col">Reference</th><th scope="col">Where to see it</th></tr>
-        </thead>
-        <tbody>
-          {statutoryDocuments.map((d) => (
-            <tr>
-              <th scope="row">{d.title}</th>
-              <td>{d.authority}</td>
-              <td>{shown(d.reference, d.status)} {pending(d.status) && <span class="pending">Pending</span>}</td>
-              <td>{d.status === 'VERIFIED' || showPending ? d.availability : d.title.startsWith('Trust Deed') ? 'Contact the Trust office' : 'Contact the school office'}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </Section>
-
-  <Section title="Academics" id="academics">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Academics table">
-      <table>
-        <tbody>
-          {academicOverview.map((r) => (
-            <tr>
-              <th scope="row">{r.label}</th>
-              <td>{shown(r.value, r.status)} {pending(r.status) && <span class="pending">Pending</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </Section>
-
-  <Section variant="alt" title="Infrastructure and safety" id="infrastructure">
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Infrastructure and safety table">
-      <table>
-        <thead>
-          <tr><th scope="col">Facility</th><th scope="col">Details</th></tr>
-        </thead>
-        <tbody>
-          {infrastructureAndSafety.map((i) => (
-            <tr>
-              <th scope="row">{i.facility}</th>
-              <td>{shown(i.details, i.status)} {pending(i.status) && <span class="pending">Pending</span>}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-  </Section>
-
-  <Section tight>
-    <p class="fine">For certificate references and other details not published here, call the school office on <a href={`tel:${site.schoolOffice.tel}`}>{site.schoolOffice.display}</a> or write to <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>.</p>
-  </Section>
+<BaseLayout title="Mandatory Disclosures" description="Statutory information for Maruthi Matriculation Higher Secondary School: recognition, management, certificates, academics, infrastructure and safety." crumbs={[{label:'Mandatory Disclosures'}]} crumbsInHero>
+  <PilotHero label="Mandatory Disclosures" eyebrow="Maruthi School · Statutory information" title="Mandatory disclosures" lede="School information, recognition, academic records and facilities for families and inspecting authorities." primary={{label:'School information',href:'#general'}} secondary={documents.length ? {label:'Document records',href:'#documents'} : {label:'Academic information',href:'#academics'}} />
+  <div class="school-pilot">
+    <section class="pilot-section" id="general" aria-labelledby="general-title">
+      <div class="container">
+        <h2 id="general-title">General information</h2>
+        <dl class="disclosure-facts">
+          {general.map(r => <div data-contact-group={r.contactKeys?.length ? '' : undefined}><dt>{r.label}</dt><dd>{r.contactKeys?.length ? r.contactKeys.map(key => <a style="display:block" {...contactAttrs((key.endsWith('email') ? 'mailto:' : 'tel:') + CONTACT_FALLBACKS[key].value)}>{CONTACT_FALLBACKS[key].display}</a>) : r.value}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+    {documents.length > 0 && <section class="pilot-section pilot-tint" id="documents" aria-labelledby="documents-title">
+      <div class="container">
+        <h2 id="documents-title">Recognition, certificates and records</h2>
+        <ul class="record-list">
+          {documents.map(d => <li>
+            <div><h3>{d.title}</h3><p>{d.authority}</p></div>
+            <div><p>{d.reference}</p><p>{d.availability}</p></div>
+          </li>)}
+        </ul>
+      </div>
+    </section>}
+    <section class="pilot-section" id="academics" aria-labelledby="academic-title">
+      <div class="container">
+        <h2 id="academic-title">Academic information</h2>
+        <dl class="disclosure-facts">{academic.map(r => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}</dl>
+      </div>
+    </section>
+    <section class="pilot-section pilot-tint" id="infrastructure" aria-labelledby="facility-title">
+      <div class="container">
+        <h2 id="facility-title">Infrastructure and safety</h2>
+        <dl class="disclosure-facts">{facilities.map(r => <div><dt>{r.facility}</dt><dd>{r.details}</dd></div>)}</dl>
+      </div>
+    </section>
+  </div>
 </BaseLayout>
-
 <style>
-  th[scope='row'] {
-    min-width: 12rem;
-  }
-  .fine {
-    color: var(--ink-2);
-    max-width: 48rem;
-  }
+  .disclosure-facts,.record-list{margin:1.1rem 0 0;padding:0;list-style:none;border-top:1px solid var(--line-2)}
+  .disclosure-facts div,.record-list li{display:grid;gap:.35rem;align-items:start;padding:.85rem 0;border-bottom:1px solid var(--line-2);min-width:0}
+  .disclosure-facts dt,.record-list h3{font-weight:700;color:var(--vest-deep);font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+  .disclosure-facts dd,.record-list p{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
+  .record-list h3{margin-bottom:.3rem}
+  @media(min-width:760px){.disclosure-facts div{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem}.record-list li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem}}
 </style>

@@ -5,7 +5,6 @@ import type { PageContent } from './types';
 import { hostelFacilityBlock } from '../hostel';
 import { photos } from '../media';
 import { schoolHistory } from '../schoolStatus';
-import { site } from '../site';
 
 // Published cross-site pathway links use working production aliases until the
 // group custom-domain cutover. Recheck destinations then.
@@ -20,8 +19,9 @@ export const schoolPages: Record<string, PageContent> = {
     description:
       'Why families around Attur choose Maruthi School: classes of about 30, the Tamil Nadu Matriculation curriculum, Maruthi’s own STEM lab and one school from Pre-KG to Class 12.',
     heading: 'A school where your child is known',
-    lede: 'Your child can stay at one school from Pre-KG to Class 12, in classes of about 30, where teachers know each child’s work.',
-    photo: photos.schoolReading,
+    lede: 'Tamil Nadu Matriculation curriculum, a dedicated STEM lab and classes of about 30 students, from Pre-KG to Class 12.',
+    photo: photos.schoolStudentsHero,
+    photoPos: '50% 18%',
     institution: inst,
     primary: enquiry,
     secondary: visit,
@@ -37,8 +37,8 @@ export const schoolPages: Record<string, PageContent> = {
             href: '/facilities/#stem-lab',
           },
           {
-            title: 'Tamil Nadu Matriculation curriculum',
-            text: 'Lessons follow the Matriculation curriculum. Resources from i-Matriq, part of Discover Learning, support the teachers.',
+            title: 'A broader learning experience',
+            text: 'Children learn to understand ideas, communicate clearly, solve problems and relate subjects to their lives while following the Tamil Nadu Matriculation curriculum.',
             href: '/academics/',
           },
           {
@@ -57,6 +57,9 @@ export const schoolPages: Record<string, PageContent> = {
           { title: 'About 30 children in a class', text: 'Teachers have more opportunity to check notebooks and listen to children read.' },
           { title: 'Good habits', text: 'Punctuality, a neat uniform, respect for teachers and friends, and finishing work on time.' },
           { title: 'Learning by doing', text: 'Young children learn through rhymes, stories, play and hands-on work, not only by copying from the board.' },
+          { title: 'Confidence in English', text: 'Listening, speaking, reading and writing develop together, with opportunities to express ideas in their own words.' },
+          { title: 'Steady academic progress', text: 'Regular written work, assessment, feedback and revision help teachers identify where a child needs more practice.' },
+          { title: 'Preparation for what comes next', text: 'Life skills, values and age-appropriate digital awareness complement subject learning and public-exam preparation.' },
         ],
       },
       {
@@ -64,7 +67,7 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'Teaching children from around Attur since 2001',
         paras: [
           schoolHistory,
-          'Maruthi Matriculation Higher Secondary School is part of <a href="https://maruthiinstitutions.org/" target="_blank" rel="noopener">Maruthi Institutions</a>, run by Maruthi Educational Trust, founded in 1995.',
+          'Maruthi Matriculation Higher Secondary School is part of <a href="https://maruthiinstitutions.org/" target="_blank" rel="noopener">Maruthi Institutions</a>, run by Maruthi Educational Trust. Maruthi Institutions has been serving since 1996.',
         ],
         photo: photos.schoolBuilding,
         link: { label: 'Mandatory Disclosures', href: '/mandatory-disclosure/' },
@@ -100,8 +103,8 @@ export const schoolPages: Record<string, PageContent> = {
     description:
       'Pre-KG, LKG and UKG at Maruthi Matriculation Higher Secondary School near Attur: play, stories, counting and early handwriting, in classes of about 30.',
     heading: 'A happy, gentle start to school',
-    lede: 'In kindergarten your child learns to enjoy school through songs, stories, play and counting, in a class of about 30 children.',
-    photo: photos.nurseryBuilding,
+    lede: 'Our early-years programme introduces language, number sense, curiosity, play and good habits together, in a class of about 30 children.',
+    photo: photos.kgRoom,
     photoFrame: 'wide',
     photoPos: '50% 42%',
     institution: inst,
@@ -112,10 +115,10 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'split',
         title: 'Play, stories and counting',
         paras: [
-          'A child sorts beads by colour and size, tells the class about a picture, counts seeds into a cup or retells a story. Each activity builds language, number sense and the hand control needed for writing.',
+          'In an illustrative activity, a child might sort objects by colour and size, describe a picture, count seeds or retell a story. Alongside early letters, numbers and handwriting, guided play builds language, number sense and coordination.',
           'Progress shows in small steps: a shy child starts to tell a story, or a child who counted by rote starts matching numbers to objects.',
         ],
-        photo: photos.kgRoom,
+        photo: photos.blueDay2,
       },
       { kind: 'admissionBanner' },
       {
@@ -139,7 +142,7 @@ export const schoolPages: Record<string, PageContent> = {
           { q: 'Which class should my child join?', a: 'For LKG, children must have completed 3 years of age by 31 July. For Pre-KG or UKG, tell us your child’s age and whether they have attended preschool, and the office will guide you.' },
           { q: 'My child has never been away from home. Will they cope?', a: 'Most children feel shy in the first few days. Teachers help them settle gently, and you can talk to the teacher about how your child is doing.' },
           { q: 'Can we visit before deciding?', a: 'Yes. Arrange a visit with the office to see the kindergarten classrooms and meet the teachers.' },
-          { q: 'Is there a school bus near us?', a: 'Maruthi lists 25 bus routes, with 23 shown on the School Transport page. Ask the transport desk about Bus 22 or 23 or to confirm your stop.' },
+          { q: 'Is there a school bus near us?', a: 'Maruthi lists 25 bus routes, with 23 shown on the School Transport page. Call the transport desk about Bus 22 or 23 or to confirm your stop.' },
         ],
         needs: ['school-kg-age', 'school-timings'],
       },
@@ -164,7 +167,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Primary (Classes 1–5)',
     description: 'Classes 1–5 at Maruthi Matriculation Higher Secondary School: reading, writing, arithmetic, science and study habits, in classes of about 30.',
     heading: 'Strong basics that last a lifetime',
-    lede: 'In Classes 1 to 5 your child learns to read with understanding, write neatly, work with numbers and look after their own work.',
+    lede: 'Classes 1 to 5 build confident English, conceptual mathematics, scientific curiosity and independent study habits alongside strong reading and handwriting.',
     photo: photos.schoolReading,
     institution: inst,
     primary: enquiry,
@@ -172,17 +175,30 @@ export const schoolPages: Record<string, PageContent> = {
     blocks: [
       {
         kind: 'cards',
-        title: 'Six skills we build in Classes 1 to 5',
+        title: 'How the primary years build understanding',
         intro: 'Each year builds on what the child learnt the year before.',
         cols: 3,
         items: [
           { title: 'Reading with understanding', text: 'A child reads a story, then explains it in their own words or answers a question about it.' },
           { title: 'Neat, correct writing', text: 'Regular handwriting, spelling and sentence practice in the languages they study.' },
           { title: 'Numbers that make sense', text: 'Children work a problem with objects or pictures first, then with sums, such as the cost of a few familiar items.' },
-          { title: 'Science and the world around', text: 'Observing plants, animals, the body and the surroundings, asking questions and comparing results.' },
+          { title: 'Science and the world around', text: 'Observe plants, animals and familiar surroundings, ask questions and compare results. Our curriculum-integrated STEM lab supports practical exploration.', href: '/facilities/#stem-lab' },
+          { title: 'Culture and community', text: 'Connect social learning with Indian heritage, everyday communities and shared responsibility.' },
+          { title: 'Technology and logical thinking', text: 'Build age-appropriate digital awareness, follow instructions and think step by step.' },
           { title: 'Study habits', text: 'A daily routine of homework and revision. Children learn to organise their books and check their work.' },
           { title: 'Speaking up', text: 'Reciting, answering in class and taking part in programmes.' },
         ],
+      },
+      {
+        kind: 'split',
+        title: 'Learning that becomes visible',
+        paras: [
+          'A child who reads a story and can explain it in their own words shows understanding. A child who works out a familiar price problem using objects, a drawing or a calculation is connecting numbers with life. These are examples of the skills we aim to build.',
+          'Teachers use questions, regular written work and feedback to see what a child understands and where further practice will help.',
+        ],
+        photo: photos.schoolStudentCorridor,
+        link: { label: 'The Maruthi learning experience', href: '/academics/' },
+        variant: 'alt',
       },
       {
         kind: 'links',
@@ -203,7 +219,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Middle & Secondary (Classes 6–10)',
     description: 'Classes 6–10 at Maruthi Matriculation Higher Secondary School: subject depth in Classes 6–8, then steady preparation for the Class 10 (SSLC) public exam.',
     heading: 'Deeper subjects, steady preparation',
-    lede: 'From Class 6 children study each subject in more depth. Classes 9 and 10 prepare them for the SSLC public exam, step by step.',
+    lede: 'From Class 6 children learn to explain ideas, investigate problems and develop life skills. Classes 9 and 10 build the understanding and revision habits needed for the SSLC public exam.',
     photo: photos.schoolStudentCorridor,
     institution: inst,
     primary: enquiry,
@@ -214,9 +230,10 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'Classes 6 to 8',
         cols: 3,
         items: [
-          { title: 'Subjects in more depth', text: 'Students learn to explain a science idea with an example and choose a method for a new maths problem.' },
+          { title: 'Concepts and communication', text: 'Students learn to explain a science idea with an example, choose a method for a new maths problem and organise ideas clearly in English.' },
           { title: 'STEM in lessons', text: 'In the STEM lab a student might compare two solutions, test one and explain the result.', href: '/facilities/#stem-lab' },
           { title: 'Life skills', text: 'Giving an opinion politely, working towards a shared goal, planning study time and using phones and the internet sensibly.' },
+          { title: 'Responsible independence', text: 'Students practise checking their own work, discussing different viewpoints and connecting social learning to Indian heritage and daily life.' },
         ],
       },
       {
@@ -259,7 +276,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Higher Secondary (Classes 11–12)',
     description: 'Classes 11 and 12 at Maruthi Matriculation Higher Secondary School: four subject groups, the HSC public exam and the routes after school.',
     heading: 'Two years that shape what comes next',
-    lede: 'The subject group your child chooses in Class 11 decides which courses they can apply for after school. We help you choose.',
+    lede: 'Choose a Class 11 subject group with your next course in mind, build independent study habits and prepare steadily for the Class 12 HSC public examination.',
     photo: photos.schoolStudentsHero,
     photoFrame: 'wide',
     photoPos: '50% 0%',
@@ -293,7 +310,8 @@ export const schoolPages: Record<string, PageContent> = {
         title: 'Class 11 and 12: subjects and exam preparation',
         cols: 3,
         items: [
-          { title: 'Regular tests and revision', text: 'Students find weak topics early, practise model questions and learn from their mistakes.' },
+          { title: 'Regular tests and revision', text: 'Students identify topics that need more practice, work through model questions and learn from feedback.' },
+          { title: 'Independent study and application', text: 'Organise notes and revision, connect concepts with problems, and practise explaining answers clearly in writing.' },
           { title: 'Class 11 examinations', text: 'The 2026–27 public examination timetable includes Class 11 only for arrear candidates from earlier years. Regular Class 11 pupils do not sit that public examination.' },
           { title: 'Class 12 public exam', text: 'Higher Secondary ends with the Tamil Nadu HSC public exam in Class 12.' },
         ],
@@ -390,7 +408,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'Beyond Marks',
     description: 'Beyond marks at Maruthi School: confidence, communication, discipline, creativity, responsibility and good character.',
     heading: 'Marks matter. So does the kind of person your child becomes.',
-    lede: 'Alongside lessons, we help children grow in confidence, speak up, work with others and build habits that serve them for life.',
+    lede: 'Maruthi develops academic understanding alongside confidence, communication, creativity, discipline and responsibility. Children learn to participate, cooperate and care for others.',
     photo: photos.schoolStudentCorridor,
     institution: inst,
     primary: enquiry,
@@ -536,7 +554,7 @@ export const schoolPages: Record<string, PageContent> = {
     title: 'For Parents',
     description: 'How Maruthi School works with parents: talking to teachers, following your child’s progress and helping at home.',
     heading: 'You are part of your child’s learning',
-    lede: 'When school and home work together, children do better. Here is how you can stay close to your child’s progress.',
+    lede: 'Understand what your child is learning, speak with teachers about progress and build practical habits at home. School and family can work together at every stage.',
     photo: photos.parentsMeeting,
     institution: inst,
     primary: enquiry,
@@ -588,7 +606,7 @@ export const schoolPages: Record<string, PageContent> = {
         kind: 'prose',
         title: 'Contact the school office',
         paras: [
-          'For questions about a current pupil, call <a href="tel:' + site.schoolOffice.tel + '">' + site.schoolOffice.display + '</a> or email <a href="mailto:' + site.schoolEmail + '">' + site.schoolEmail + '</a>.',
+          'For questions about a current pupil, use the <a href="/contact/">school office phone or email</a>.',
           'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a>.',
         ],
       },
@@ -637,7 +655,7 @@ export const schoolPages: Record<string, PageContent> = {
         id: 'route-enquiry',
         title: 'Confirm your pickup stop',
         paras: [
-          'Call the transport desk on <a href="tel:' + site.transportDesk.tel + '">' + site.transportDesk.display + '</a> with your area and the class your child is joining. Ask about the pickup time and current transport fee. No name or full address is needed.',
+          'Call the <a href="/contact/">transport desk</a> with your area and the class your child is joining. Ask about the pickup time and current transport fee. No name or full address is needed.',
           'For a new admission, use the <a href="/admissions/#enquire">admission enquiry form</a> and include the area you need a bus from.',
         ],
         variant: 'alt',

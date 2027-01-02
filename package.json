@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "build:cloudflare-preview": "astro build --config astro.config.cloudflare.ts",
-    "deploy:cloudflare-preview": "wrangler deploy --config dist/server/wrangler.json"
+    "deploy:cloudflare-preview": "wrangler deploy --config dist/server/wrangler.json",
+    "test:contacts": "node --test tests/contact-directory*.test.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "14.3.4",

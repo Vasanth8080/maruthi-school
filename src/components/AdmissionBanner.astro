@@ -1,4 +1,5 @@
 ---
+import { contactAttrs } from '../content/contact-directory-attrs';
 /** Current admission campaign for an institution (see src/data/campaigns.ts). */
 import { activeCampaign } from '../data/campaigns';
 import { admissionContact, whatsappUrl } from '../data/site';
@@ -22,8 +23,8 @@ const phone = admissionContact(Astro.props.institution);
         </div>
         <div class="actions">
           <a class="btn btn--secondary" href={c.primary.href}>{c.primary.label}</a>
-          <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
-          <a class="wa" href={whatsappUrl(`Hello, I would like to know about ${c.label} at Maruthi.`, Astro.props.institution)} target="_blank" rel="noopener">Ask on WhatsApp</a>
+          <a class="btn btn--secondary" {...contactAttrs(`tel:${phone.tel}`)}>Call {phone.display}</a>
+          <a class="wa" {...contactAttrs(whatsappUrl(`Hello, I would like to know about ${c.label} at Maruthi.`, Astro.props.institution))} target="_blank" rel="noopener">Ask on WhatsApp</a>
         </div>
       </div>
     </section>
