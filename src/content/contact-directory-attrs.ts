@@ -3,7 +3,8 @@ import { contacts, site } from '../data/site';
 export const CONTACT_DIRECTORY_ENABLED = import.meta.env.PUBLIC_CONTACT_DIRECTORY_ENABLED === 'true';
 export const CONTACT_FALLBACKS = {
   'group-general': { value: contacts.general.tel, display: contacts.general.display },
-  'group-admissions': { value: contacts.admissions.school.tel, display: contacts.admissions.school.display },
+  'school-admissions': { value: contacts.admissions.school.tel, display: contacts.admissions.school.display },
+  'group-whatsapp': { value: contacts.general.tel, display: contacts.general.display },
   'group-transport': { value: site.transportDesk.tel, display: site.transportDesk.display },
   'group-email': { value: site.email, display: site.email },
   'school-office-1': { value: site.phones[1].tel, display: site.phones[1].display },
@@ -25,7 +26,7 @@ export function contactAttrs(href: string) {
     mode = 'wa';
     const url = new URL(href);
     if (url.pathname === '/' + contacts.general.whatsapp) {
-      key = 'group-general';
+      key = 'group-whatsapp';
       text = url.searchParams.get('text') ?? undefined;
     }
   }
@@ -41,4 +42,9 @@ export function contactAttrs(href: string) {
     'data-contact-fallback': CONTACT_FALLBACKS[key].display,
     'data-contact-wa-text': text,
   };
+}
+
+/** Optional approved values have no static fallback and render only after cutover. */
+export function optionalContactAttrs(key: 'school-admissions-email' | 'group-admissions-email' | 'group-transport-email' | 'group-hostel-phone' | 'group-hostel-email', mode: 'email' | 'tel') {
+  return { 'data-contact-key': key, 'data-contact-mode': mode, 'data-contact-only-value': '' };
 }

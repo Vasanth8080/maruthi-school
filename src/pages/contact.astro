@@ -1,5 +1,5 @@
 ---
-import { contactAttrs } from '../content/contact-directory-attrs';
+import { contactAttrs, CONTACT_DIRECTORY_ENABLED, optionalContactAttrs } from '../content/contact-directory-attrs';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from '../components/PilotHero.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
@@ -23,10 +23,13 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
         <aside class="pilot-panel">
           <p class="pilot-kicker">Speak to the right team</p><h3>School contact directory</h3>
           <dl class="contact-list">
-            <div data-contact-group><dt>Admissions calls <small>Shared group admissions</small></dt><dd><a {...contactAttrs(`tel:${contacts.admissions.school.tel}`)}>{contacts.admissions.school.display}</a></dd></div>
+            <div data-contact-group><dt>Admissions calls <small data-admissions-source>Shared group admissions</small></dt><dd><a {...contactAttrs(`tel:${contacts.admissions.school.tel}`)}>{contacts.admissions.school.display}</a></dd></div>
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>School admissions email</dt><dd><a {...optionalContactAttrs("school-admissions-email", "email")}></a></dd></div>}
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>Shared admissions email</dt><dd><a {...optionalContactAttrs("group-admissions-email", "email")}></a></dd></div>}
             <div data-contact-group><dt>School office <small>Current pupils, parents and school enquiries</small></dt><dd class="contact-channels">{site.phones.slice(1).map(p => <a {...contactAttrs(`tel:${p.tel}`)}>{p.display}</a>)}<a {...contactAttrs(`mailto:${site.schoolEmail}`)}>{site.schoolEmail}</a></dd></div>
-            <div data-contact-group><dt>Transport desk <small>Bus routes, stops and timings</small></dt><dd><a {...contactAttrs(`tel:${site.transportDesk.tel}`)}>{site.transportDesk.display}</a></dd></div>
-            <div data-contact-group><dt>General enquiries <small>Shared phone and WhatsApp</small></dt><dd class="contact-channels contact-channels--inline"><a {...contactAttrs(`tel:${contacts.general.tel}`)}>{contacts.general.display}</a><a {...contactAttrs(whatsappUrl('Hello, I have an enquiry about Maruthi School.'))} target="_blank" rel="noopener">WhatsApp</a></dd></div>
+            <div data-contact-group><dt>Transport desk <small>Bus routes, stops and timings</small></dt><dd class="contact-channels"><a {...contactAttrs(`tel:${site.transportDesk.tel}`)}>{site.transportDesk.display}</a>{CONTACT_DIRECTORY_ENABLED && <a {...optionalContactAttrs("group-transport-email", "email")}></a>}</dd></div>
+            {CONTACT_DIRECTORY_ENABLED && <div data-contact-group><dt>Hostel enquiries <small>Shared hostel contacts</small></dt><dd class="contact-channels"><a {...optionalContactAttrs("group-hostel-phone", "tel")}></a><a {...optionalContactAttrs("group-hostel-email", "email")}></a></dd></div>}
+            <div data-contact-group><dt>General enquiries <small>Shared phone and WhatsApp</small></dt><dd class="contact-channels contact-channels--inline"><a {...contactAttrs(`tel:${contacts.general.tel}`)}>{contacts.general.display}</a><a data-contact-whatsapp-number {...contactAttrs(whatsappUrl('Hello, I have an enquiry about Maruthi School.'))} target="_blank" rel="noopener">WhatsApp</a></dd></div>
             <div data-contact-group><dt>Trust office <small>Shared group contact</small></dt><dd class="contact-channels"><a {...contactAttrs(`mailto:${site.email}`)}>{site.email}</a></dd></div>
           </dl>
           <p><a href={groupSite.url+'/contact/'} target="_blank" rel="noopener">Group contact directory</a></p>

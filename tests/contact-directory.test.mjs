@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseContacts, contactDestination, displayContact, readCachedContacts, CACHE_TTL } from '../src/content/contact-directory-model.mjs';
+import { parseContacts, resolveContact, contactDestination, displayContact, readCachedContacts, CACHE_TTL } from '../src/content/contact-directory-model.mjs';
 const row = {key:'group-general',institution:'group',channel:'phone',label:'General',value:'+919000000001'};
-const payload = items => ({version:1,ready:true,items});
+const payload = (items, retiredKeys=[]) => ({version:1,ready:true,items,retiredKeys});
 test('authoritative snapshot accepts only ready version 1, including empty withdrawals', () => {
-  assert.equal(parseContacts(payload([row])).get(row.key).value,row.value);
-  assert.equal(parseContacts(payload([])).size,0);
+  assert.equal(parseContacts(payload([row])).items.get(row.key).value,row.value);
+  assert.equal(parseContacts(payload([])).items.size,0);
   assert.throws(()=>parseContacts({...payload([row]),ready:false}));
   assert.throws(()=>parseContacts({...payload([row]),version:2}));
 });
@@ -28,8 +28,28 @@ test('validated phone/email formatting and WhatsApp query preservation', () => {
 });
 test('cache preserves latest valid response including withdrawal; age or malformed data fails closed', () => {
   const now=123456789;
-  assert.equal(readCachedContacts(JSON.stringify({savedAt:now,payload:payload([])}),now).size,0);
-  assert.equal(readCachedContacts(JSON.stringify({savedAt:now,payload:payload([row])}),now).get(row.key).value,row.value);
+  assert.equal(readCachedContacts(JSON.stringify({savedAt:now,payload:payload([])}),now).items.size,0);
+  assert.equal(readCachedContacts(JSON.stringify({savedAt:now,payload:payload([row])}),now).items.get(row.key).value,row.value);
   assert.throws(()=>readCachedContacts(JSON.stringify({savedAt:now,payload:payload([row])}),now+CACHE_TTL+1));
   assert.throws(()=>readCachedContacts(JSON.stringify({savedAt:now,payload:{...payload([row]),ready:false}}),now));
+});
+
+test('school admissions and WhatsApp overrides inherit only before first publication', () => {
+  const sharedAdmissions={...row,key:'group-admissions',value:'+919000000002'};
+  const schoolAdmissions={...row,key:'school-admissions',institution:'school',value:'+919000000003'};
+  const dedicatedWhatsApp={...row,key:'group-whatsapp',value:'+919000000004'};
+  let snapshot=parseContacts(payload([row,sharedAdmissions]));
+  assert.equal(resolveContact(snapshot,'school-admissions').value, sharedAdmissions.value);
+  assert.equal(resolveContact(snapshot,'group-whatsapp').value, row.value);
+  snapshot=parseContacts(payload([row,sharedAdmissions,schoolAdmissions,dedicatedWhatsApp]));
+  assert.equal(resolveContact(snapshot,'school-admissions').value,schoolAdmissions.value);
+  assert.equal(resolveContact(snapshot,'group-whatsapp').value,dedicatedWhatsApp.value);
+  snapshot=parseContacts(payload([row,sharedAdmissions],['school-admissions','group-whatsapp']));
+  assert.equal(resolveContact(snapshot,'school-admissions'),undefined);
+  assert.equal(resolveContact(snapshot,'group-whatsapp'),undefined);
+  assert.equal(resolveContact(snapshot,'group-admissions').value,sharedAdmissions.value);
+  assert.throws(()=>parseContacts(payload([schoolAdmissions],['school-admissions'])));
+  assert.throws(()=>parseContacts(payload([],['__proto__'])));
+  assert.throws(()=>parseContacts(payload([],['school-admissions','school-admissions'])));
+  assert.throws(()=>parseContacts({...payload([]),retiredKeys:undefined}));
 });

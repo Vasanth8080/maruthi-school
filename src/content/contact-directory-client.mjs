@@ -1,9 +1,9 @@
 /** Runtime only: no credentials or HTML injection. A successful empty response replaces the cache. */
-import { parseContacts, readCachedContacts, contactDestination, displayContact } from './contact-directory-model.mjs';
+import { parseContacts, readCachedContacts, contactDestination, displayContact, resolveContact, emptyContacts } from './contact-directory-model.mjs';
 
-function applyContacts(map) {
+function applyContacts(snapshot) {
   for (const node of document.querySelectorAll('[data-contact-key]')) {
-    const row = map.get(node.dataset.contactKey);
+    const row = resolveContact(snapshot, node.dataset.contactKey);
     const mode = node.dataset.contactMode;
     if (!row) { node.removeAttribute('href'); node.removeAttribute('data-contact-available'); continue; }
     if (mode !== 'text') {
@@ -23,6 +23,11 @@ function applyContacts(map) {
       if (label?.includes(fallback)) node.setAttribute('aria-label', label.split(fallback).join(replacement));
       node.dataset.contactFallback = replacement;
     }
+    if (node.hasAttribute('data-contact-only-value')) node.textContent = displayContact(row.value, row.channel);
+    if (node.hasAttribute('data-contact-whatsapp-number')) {
+      const common = resolveContact(snapshot, 'group-general');
+      node.textContent = common?.value === row.value ? 'WhatsApp' : 'WhatsApp: ' + displayContact(row.value, row.channel);
+    }
     node.setAttribute('data-contact-available', '');
   }
   for (const group of document.querySelectorAll('[data-contact-group]')) {
@@ -30,7 +35,11 @@ function applyContacts(map) {
     group.hidden = !hasContacts;
     group.toggleAttribute('data-contact-group-ready', hasContacts);
   }
-  const wa = map.get('group-general');
+  const admissions = resolveContact(snapshot, 'school-admissions');
+  for (const note of document.querySelectorAll('[data-admissions-source]')) {
+    note.textContent = admissions?.key === 'school-admissions' ? 'School admissions' : admissions ? 'Shared group admissions' : '';
+  }
+  const wa = resolveContact(snapshot, 'group-whatsapp');
   for (const form of document.querySelectorAll('[data-contact-form]')) {
     if (wa) {
       form.dataset.whatsapp = wa.value.slice(1);
@@ -49,9 +58,9 @@ export async function refreshContacts() {
   const body = document.body;
   if (!body.hasAttribute('data-contact-directory-active')) return;
   const endpoint = body.dataset.contactDirectoryUrl;
-  if (!endpoint) { applyContacts(new Map()); return; }
+  if (!endpoint) { applyContacts(emptyContacts()); return; }
   const storageKey = 'maruthi-contacts-v1:' + endpoint;
-  let map;
+  let snapshot;
   try {
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 5000);
@@ -61,10 +70,10 @@ export async function refreshContacts() {
       if (!response.ok) throw new Error('Contact directory unavailable');
       payload = await response.json();
     } finally { clearTimeout(timer); }
-    map = parseContacts(payload);
-    try { localStorage.removeItem(storageKey); localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), payload: { version: 1, ready: true, items: [...map.values()] } })); } catch { /* storage may be unavailable */ }
+    snapshot = parseContacts(payload);
+    try { localStorage.removeItem(storageKey); localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), payload: { version: 1, ready: true, items: [...snapshot.items.values()], retiredKeys: [...snapshot.retiredKeys] } })); } catch { /* storage may be unavailable */ }
   } catch {
-    try { map = readCachedContacts(localStorage.getItem(storageKey)); } catch { map = new Map(); }
+    try { snapshot = readCachedContacts(localStorage.getItem(storageKey)); } catch { snapshot = emptyContacts(); }
   }
-  applyContacts(map);
+  applyContacts(snapshot);
 }
