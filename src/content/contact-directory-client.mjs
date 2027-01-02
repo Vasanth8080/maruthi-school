@@ -62,7 +62,7 @@ export async function refreshContacts() {
       payload = await response.json();
     } finally { clearTimeout(timer); }
     map = parseContacts(payload);
-    try { localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), payload: { version: 1, ready: true, items: [...map.values()] } })); } catch { /* storage may be unavailable */ }
+    try { localStorage.removeItem(storageKey); localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), payload: { version: 1, ready: true, items: [...map.values()] } })); } catch { /* storage may be unavailable */ }
   } catch {
     try { map = readCachedContacts(localStorage.getItem(storageKey)); } catch { map = new Map(); }
   }

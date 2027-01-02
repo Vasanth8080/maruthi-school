@@ -26,7 +26,7 @@ test('runtime refresh: mock endpoint, changed link and WA prefill, withdrawal, t
     '[data-contact-feedback]':[feedback]
   };
   const store = new Map();
-  globalThis.localStorage={setItem:(k,v)=>store.set(k,v),getItem:k=>store.get(k)??null};
+  globalThis.localStorage={setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k),getItem:k=>store.get(k)??null};
   globalThis.NodeFilter={SHOW_TEXT:4};
   globalThis.document={body,querySelectorAll:selector=>selector.startsWith('main ')?[link,wa].filter(n=>n.hasAttribute('data-contact-available')):selectors[selector]??[],createTreeWalker: el=>{let i=0; return {nextNode:()=>i++===0?el.text:null}},dispatchEvent:()=>{}};
   let calls=0, payload=fixture([value()]), offline=false;
@@ -55,4 +55,10 @@ test('runtime refresh: mock endpoint, changed link and WA prefill, withdrawal, t
   assert.equal(link.hasAttribute('href'),false,'withdrawal persists through outage');
   store.clear(); await refreshContacts();
   assert.equal(link.hasAttribute('href'),false,'no cached contact means no static resurrection');
+  offline=false; payload=fixture([value()]); await refreshContacts();
+  assert.equal(link.getAttribute('href'),'tel:+919000000001');
+  localStorage.setItem=()=>{throw new Error('quota')};
+  payload=fixture([]); await refreshContacts();
+  offline=true; await refreshContacts();
+  assert.equal(link.hasAttribute('href'),false,'an old cache cannot reappear when withdrawal cache write fails');
 });
