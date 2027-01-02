@@ -20,13 +20,13 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
           <figure class="pilot-figure" style="margin-top:1rem"><img class="pilot-photo" src={photos.entrance.src} alt={photos.entrance.alt} loading="lazy" decoding="async" width="1600" height="1067" style="object-position:50% 70%;aspect-ratio:16/6"/><figcaption>Campus entrance from NH 79</figcaption></figure>
         </div>
         <aside class="pilot-panel">
-          <p class="pilot-kicker">Speak to the team</p><h3>Admissions and school office</h3>
+          <p class="pilot-kicker">Speak to the right team</p><h3>School contact directory</h3>
           <dl class="contact-list">
-            {site.phones.map(p => <div><dt>{p.label}</dt><dd><a href={`tel:${p.tel}`}>{p.display}</a></dd></div>)}
-            <div><dt>General enquiries</dt><dd><a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a></dd></div>
-            <div><dt>WhatsApp</dt><dd><a href={visitUrl} target="_blank" rel="noopener">{contacts.general.display}</a></dd></div>
-            <div><dt>School office email</dt><dd><a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></dd></div>
-            <div><dt>Group office email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+            <div><dt>Admissions calls <small>Shared group admissions</small></dt><dd><a href={`tel:${contacts.admissions.school.tel}`}>{contacts.admissions.school.display}</a></dd></div>
+            <div><dt>School office <small>Current pupils, parents and school enquiries</small></dt><dd class="contact-channels">{site.phones.slice(1).map(p => <a href={`tel:${p.tel}`}>{p.display}</a>)}<a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></dd></div>
+            <div><dt>Transport desk <small>Bus routes, stops and timings</small></dt><dd><a href={`tel:${site.transportDesk.tel}`}>{site.transportDesk.display}</a></dd></div>
+            <div><dt>General enquiries <small>Shared phone and WhatsApp</small></dt><dd class="contact-channels contact-channels--inline"><a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a><a href={whatsappUrl('Hello, I have an enquiry about Maruthi School.')} target="_blank" rel="noopener">WhatsApp</a></dd></div>
+            <div><dt>Trust office <small>Shared group contact</small></dt><dd class="contact-channels"><a href={`mailto:${site.email}`}>{site.email}</a><a href={groupSite.url+'/contact/'} target="_blank" rel="noopener">Group contact directory</a></dd></div>
           </dl>
           <p class="pilot-quiet">{site.officeHours}</p>
           <div class="btn-row"><a class="btn btn--primary" href={visitUrl} target="_blank" rel="noopener">Arrange a visit on WhatsApp</a></div>
@@ -64,6 +64,10 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
   .contact-list div{display:grid;gap:.15rem;padding:.7rem 0;border-top:1px solid var(--line)}
   .contact-list dt{font-size:.9rem;font-weight:600;color:var(--ink-3)}
   .contact-list dd{margin:0;overflow-wrap:anywhere}
+  .contact-list dt small{display:block;font-size:.8rem;font-weight:400;line-height:1.4;margin:.1rem 0 .3rem}
+  .contact-channels{display:grid;gap:.25rem}
+  .contact-channels--inline{display:flex;flex-wrap:wrap;column-gap:1rem;row-gap:.25rem}
+  .contact-list a{display:inline-block;padding:.2rem 0;font-weight:600;text-underline-offset:.2em}
   .map{border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);height:clamp(280px,38vw,440px);background:var(--paper-2);margin-top:1rem}
   .map iframe{width:100%;height:100%;border:0;display:block}
 </style>

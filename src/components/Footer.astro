@@ -41,10 +41,10 @@ const year = new Date().getFullYear();
       </address>
       <p>
         <a href={`tel:${site.primaryPhone.tel}`}>Admissions: {site.primaryPhone.display}</a>
-        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp: {contacts.general.display}</a>
+        <a href={`tel:${contacts.general.tel}`}>General enquiries: {contacts.general.display}</a>
+        <a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a>
         {site.phones.slice(1).map((p, i) => <a href={`tel:${p.tel}`}>{i === 0 ? 'School office: ' : ''}{p.display}</a>)}
-        <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`mailto:${site.schoolEmail}`}>School email: {site.schoolEmail}</a>
       </p>
     </div>
 

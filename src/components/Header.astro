@@ -1,12 +1,13 @@
 ---
 import Logo from './Logo.astro';
-import { primaryNav, mobilePriority, mobileSecondary, site, admissionEnquiryHref } from '../data/site';
+import { primaryNav, mobilePriority, mobileSecondary, site, admissionEnquiryHref, contextualCall } from '../data/site';
 
 interface Props {
   overlay?: boolean;
 }
 const { overlay = false } = Astro.props;
 const current = Astro.url.pathname;
+const call = contextualCall(current);
 const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
 const byLabel = (label: string) => primaryNav.find((n) => n.label === label)!;
 const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLabel)];
@@ -106,8 +107,8 @@ const mobileOrder = [...mobilePriority.map(byLabel), ...mobileSecondary.map(byLa
         }
       </ul>
       <p class="drawer-contact">
-        <a href={`tel:${site.primaryPhone.tel}`}>{site.primaryPhone.display}</a>
-        <a href={`mailto:${site.email}`}>Email us</a>
+        <a href={`tel:${call.tel}`}>{call.label}: {call.display}</a>
+        <a href={`mailto:${site.schoolEmail}`}>Email the school</a>
       </p>
     </nav>
   </div>

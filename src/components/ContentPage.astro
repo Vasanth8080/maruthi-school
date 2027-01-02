@@ -21,7 +21,7 @@ import BusRoutes from './BusRoutes.astro';
 import { getPublishedEditorial } from '../content/repository';
 import { selectArticles, selectPeople, type Snapshot } from '../content/public-repository';
 import type { EditorialItem, PersonRecord } from '../content/types';
-import { contextualContact, enquiryInstitution, whatsappUrl, site } from '../data/site';
+import { contextualCall, enquiryInstitution, whatsappUrl, site } from '../data/site';
 import type { PageContent } from '../data/pages/types';
 
 interface Props {
@@ -31,7 +31,7 @@ interface Props {
 }
 const { page, news, leadership } = Astro.props;
 const inst = institutionById(page.institution ?? 'school');
-const phone = page.path === '/student-support/' || page.path === '/parents/' ? site.schoolOffice : contextualContact(page.path);
+const phone = contextualCall(page.path);
 const contactInstitution = enquiryInstitution(page.path);
 const title = page.title ?? page.heading;
 const currentStage = schoolDecisionStages.find(s => s.path === page.path);
@@ -282,7 +282,7 @@ const cta = actions ? {headline:actions.headline,primary:actions.primary,seconda
               <div class="prose">
                 {b.text && <p set:html={b.text} />}
                 <div class="btn-row">
-                  <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.display}</a>
+                  <a class="btn btn--secondary" href={`tel:${phone.tel}`}>Call {phone.label}: {phone.display}</a>
                   <a class="btn btn--secondary" href={whatsappUrl(b.whatsappText, contactInstitution)} target="_blank" rel="noopener">WhatsApp us</a>
                 </div>
               </div>
