@@ -1,17 +1,16 @@
 ---
-/** Current verified facts and the document inventory remain separate from marketing content.
- * Unpublished regulatory records retain their titles and a clear neutral status, not editorial notes. */
+/** Publish verified facts and actual document records; pending requirements stay in the internal register. */
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PilotHero from '../components/PilotHero.astro';
 import '../styles/school-pilot.css';
-import { site } from '../data/site';
 import { generalInformation, statutoryDocuments, academicOverview, infrastructureAndSafety } from '../data/disclosures';
+const documents = statutoryDocuments.filter(row => row.status === 'VERIFIED');
 const general = generalInformation.filter(row => row.status === 'VERIFIED');
 const academic = academicOverview.filter(row => row.status === 'VERIFIED');
 const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIED');
 ---
 <BaseLayout title="Mandatory Disclosures" description="Statutory information for Maruthi Matriculation Higher Secondary School: recognition, management, certificates, academics, infrastructure and safety." crumbs={[{label:'Mandatory Disclosures'}]} crumbsInHero>
-  <PilotHero label="Mandatory Disclosures" eyebrow="Maruthi School · Statutory information" title="Mandatory disclosures" lede="School information, recognition, academic records and facilities for families and inspecting authorities." primary={{label:'School information',href:'#general'}} secondary={{label:'Document records',href:'#documents'}} />
+  <PilotHero label="Mandatory Disclosures" eyebrow="Maruthi School · Statutory information" title="Mandatory disclosures" lede="School information, recognition, academic records and facilities for families and inspecting authorities." primary={{label:'School information',href:'#general'}} secondary={documents.length ? {label:'Document records',href:'#documents'} : {label:'Academic information',href:'#academics'}} />
   <div class="school-pilot">
     <section class="pilot-section" id="general" aria-labelledby="general-title">
       <div class="container">
@@ -21,18 +20,17 @@ const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIE
         </dl>
       </div>
     </section>
-    <section class="pilot-section pilot-tint" id="documents" aria-labelledby="documents-title">
+    {documents.length > 0 && <section class="pilot-section pilot-tint" id="documents" aria-labelledby="documents-title">
       <div class="container">
         <h2 id="documents-title">Recognition, certificates and records</h2>
-        <p class="pilot-intro">The document inventory is retained here for reference. Ask the school office for current official records where a public copy has not been published.</p>
         <ul class="record-list">
-          {statutoryDocuments.map(d => <li>
+          {documents.map(d => <li>
             <div><h3>{d.title}</h3><p>{d.authority}</p></div>
-            <div>{d.status === 'VERIFIED' ? <><p>{d.reference}</p><p>{d.availability}</p></> : <p class="document-status">No online copy published</p>}</div>
+            <div><p>{d.reference}</p><p>{d.availability}</p></div>
           </li>)}
         </ul>
       </div>
-    </section>
+    </section>}
     <section class="pilot-section" id="academics" aria-labelledby="academic-title">
       <div class="container">
         <h2 id="academic-title">Academic information</h2>
@@ -45,12 +43,6 @@ const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIE
         <dl class="disclosure-facts">{facilities.map(r => <div><dt>{r.facility}</dt><dd>{r.details}</dd></div>)}</dl>
       </div>
     </section>
-    <section class="pilot-section" aria-labelledby="records-contact">
-      <div class="container">
-        <h2 id="records-contact">School office</h2>
-        <p>For official school records, contact <a href={`tel:${site.schoolOffice.tel}`}>{site.schoolOffice.display}</a> or <a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a>.</p>
-      </div>
-    </section>
   </div>
 </BaseLayout>
 <style>
@@ -59,6 +51,5 @@ const facilities = infrastructureAndSafety.filter(row => row.status === 'VERIFIE
   .disclosure-facts dt,.record-list h3{font-weight:700;color:var(--vest-deep);font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
   .disclosure-facts dd,.record-list p{margin:0;color:var(--ink-2);font-size:1rem;line-height:1.5;overflow-wrap:anywhere}
   .record-list h3{margin-bottom:.3rem}
-  .record-list .document-status{font-size:.91rem;font-weight:600;color:var(--ink-3)}
   @media(min-width:760px){.disclosure-facts div{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:1.5rem}.record-list li{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:2rem}}
 </style>

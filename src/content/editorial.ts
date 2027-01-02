@@ -24,6 +24,8 @@ export const people: PersonRecord[] = [
     state: 'published',
     verification: 'VERIFIED',
     message: [
+      'Every morning at Maruthi brings a new opportunity, not just to complete a syllabus, but to spark a question, encourage an experiment and help a young mind grow with confidence. While strong academics give students direction, it is curiosity, character and real-world experience that stay with them for life.',
+      'Behind every successful student is a dedicated mentor. That is why we build our teaching team carefully, looking for educators who genuinely love to learn themselves and know how to pass that enthusiasm on to children. We view discipline not as strictness, but as guiding a child’s natural energy toward focus, responsibility and achievement.',
       'Every learner carries unique potential, and our role is to help them recognise their own strengths and step forward with pride.',
       'We know how deeply parents trust us with their children’s formative years, and we honour that trust every day by making sure every student feels valued, supported and challenged to do their best.',
     ],

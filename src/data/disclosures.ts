@@ -77,9 +77,9 @@ export const statutoryDocuments: StatutoryDocument[] = [
   {
     title: 'Fee Structure (Class-wise)',
     authority: 'School Management / Tamil Nadu Fee Regulation',
-    reference: 'Class-wise fees are given in writing by the school office',
-    status: 'VERIFIED',
-    availability: 'Provided in writing at the school admissions office',
+    reference: 'Current approved class-wise fee schedule required',
+    status: 'PENDING',
+    availability: 'Written fee information is provided to families; approved schedule not yet verified',
   },
   {
     title: 'Academic Calendar',
@@ -124,8 +124,8 @@ export const academicOverview: DisclosureRow[] = [
     status: 'PENDING',
   },
   {
-    label: 'Teaching Staff & Qualification Summary',
-    value: 'Number of teachers by stage and their qualifications — awaiting office confirmation.',
+    label: 'Teaching staff strength',
+    value: 'Current aggregate teaching staff count not yet verified.',
     status: 'PENDING',
   },
 ];

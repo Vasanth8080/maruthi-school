@@ -23,7 +23,8 @@ const visitUrl = whatsappUrl('Hello, I would like to visit Maruthi School with m
           <p class="pilot-kicker">Speak to the team</p><h3>Admissions and school office</h3>
           <dl class="contact-list">
             {site.phones.map(p => <div><dt>{p.label}</dt><dd><a href={`tel:${p.tel}`}>{p.display}</a></dd></div>)}
-            <div><dt>General enquiries & WhatsApp</dt><dd><a href={visitUrl} target="_blank" rel="noopener">{contacts.general.display}</a></dd></div>
+            <div><dt>General enquiries</dt><dd><a href={`tel:${contacts.general.tel}`}>{contacts.general.display}</a></dd></div>
+            <div><dt>WhatsApp</dt><dd><a href={visitUrl} target="_blank" rel="noopener">{contacts.general.display}</a></dd></div>
             <div><dt>School office email</dt><dd><a href={`mailto:${site.schoolEmail}`}>{site.schoolEmail}</a></dd></div>
             <div><dt>Group office email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
           </dl>
